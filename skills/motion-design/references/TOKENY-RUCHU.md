@@ -1,8 +1,8 @@
 # Tokeny ruchu — jedno źródło prawdy
 
 Kanoniczny zestaw tokenów ruchu dla stron REKSIO. **Źródło w kodzie:**
-`site/css/reels.css` (blok `/* TOKENY RUCHU */` w `:root`) — plik powstanie
-wraz ze stroną, układ katalogów: [`../../../STRUKTURA.md`](../../../STRUKTURA.md). Ten plik opisuje, co który token znaczy i jak dodawać nowe — nie
+`site/css/style.css` (blok `/* TOKENY RUCHU */` w `:root`) — jedyny arkusz
+strony, układ katalogów: [`../../../STRUKTURA.md`](../../../STRUKTURA.md). Ten plik opisuje, co który token znaczy i jak dodawać nowe — nie
 duplikuj tu wartości, zmianę rób w CSS i zaktualizuj opis poniżej.
 
 ## Zestaw (stan na 2026-12-24)
@@ -45,14 +45,14 @@ do `transition: all`:
 ## Jak dodać nowy token
 
 1. Sprawdź, czy któryś istniejący pasuje — w 90% przypadków tak.
-2. Jeśli naprawdę nie: dodaj w `:root` w `site/css/reels.css` obok pozostałych,
+2. Jeśli naprawdę nie: dodaj w `:root` w `site/css/style.css` obok pozostałych,
    z nazwą mówiącą, **do czego** służy (`--dur-drawer`, nie `--dur-7`).
 3. Dopisz wiersz w tabeli powyżej.
 4. Użyj w regule. Zero wartości wpisanych na sztywno.
 
 ## Ograniczony ruch (reduced-motion)
 
-W `site/css/reels.css` blok `@media (prefers-reduced-motion: reduce)`:
+W `site/css/style.css` blok `@media (prefers-reduced-motion: reduce)`:
 
 - `animation-duration: .01ms` + `transition-duration: .01ms` — stany zmieniają
   się **natychmiast**, ale nic nie znika i nie zostaje w połowie animacji;

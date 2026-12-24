@@ -64,7 +64,7 @@ potrzebujesz, włącz je z nazwy, nie po opisie. Lista i uzasadnienie:
 
 **Zero czasów i krzywych wpisanych na sztywno w regułach.** Każda animacja
 sięga po token z `:root`. W tym repo kanoniczny zestaw siedzi
-w `site/css/reels.css` (sekcja `/* TOKENY RUCHU */`):
+w `site/css/style.css` (sekcja `/* TOKENY RUCHU */`):
 
 ```css
 --ease-out: cubic-bezier(.23,1,.32,1);      /* wejścia, hover, press */
