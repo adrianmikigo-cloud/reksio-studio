@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REKSIO Fight Team — kickboxing, boks, kettlebell | Skarszewy i Starogard Gdański</title>
+  <meta name="description" content="REKSIO Fight Team Skarszewy — licencjonowany klub PZKb. Kickboxing, boks, fitness &amp; kettlebell i grupy dziecięce w Skarszewach i Starogardzie Gdańskim. Grafik, trenerzy, zapisy.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://adrianmikigo-cloud.github.io/reksio-studio/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="REKSIO Fight Team">
+  <meta property="og:title" content="REKSIO Fight Team — kickboxing, boks, kettlebell">
+  <meta property="og:description" content="Licencjonowany klub PZKb. Skarszewy i Starogard Gdański. Kickboxing, boks, fitness &amp; kettlebell, grupy dziecięce.">
+  <meta property="og:url" content="https://adrianmikigo-cloud.github.io/reksio-studio/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#start">Przejdź do treści</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a class="brand" href="#start" aria-label="REKSIO Fight Team — strona główna">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        <span class="brand__text">
+          <span class="brand__name">REKSIO</span>
+          <span class="brand__sub">Fight Team</span>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Nawigacja główna">
+        <a href="#o-klubie">O klubie</a>
+        <a href="#dyscypliny">Dyscypliny</a>
+        <a href="#trenerzy">Trenerzy</a>
+        <a href="#grafik">Grafik</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#media">Media</a>
+      </nav>
+
+      <a class="btn btn--primary btn--sm nav__cta" href="#kontakt">Zapisy</a>
+
+      <button class="nav__burger" id="burger" type="button"
+              aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE DRAWER ============ -->
+  <div class="drawer" id="mobileDrawer" hidden>
+    <nav class="drawer__panel" aria-label="Menu mobilne">
+      <a href="#o-klubie">O klubie</a>
+      <a href="#dyscypliny">Dyscypliny</a>
+      <a href="#trenerzy">Trenerzy</a>
+      <a href="#grafik">Grafik</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#media">Media</a>
+      <a href="#kontakt" class="btn btn--primary btn--block">Zapisy</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="start">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="eyebrow" data-field="hero.eyebrow">Klub PZKb</p>
+        <h1 class="hero__title" data-field="hero.title">REKSIO Fight Team</h1>
+        <p class="hero__lead" data-field="hero.lead"></p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#grafik" data-field="hero.primaryCta">Zobacz grafik</a>
+          <a class="btn btn--ghost" href="#kontakt" data-field="hero.secondaryCta">Napisz do nas</a>
+        </div>
+        <ul class="hero__facts" data-render="heroFacts" aria-label="Klub w skrócie"></ul>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track" id="tickerTrack"></div>
+      </div>
+    </section>
+
+    <!-- ============ O KLUBIE ============ -->
+    <section class="section" id="o-klubie">
+      <div class="container section__grid">
+        <div class="section__head reveal">
+          <p class="section__index">01</p>
+          <h2 class="section__title">O klubie</h2>
+        </div>
+        <div class="section__body reveal">
+          <p class="lead" data-field="about.lead"></p>
+          <p data-field="about.text"></p>
+          <p class="note" data-field="about.note"></p>
+          <div class="pills" data-render="clubFacts" aria-label="Podstawowe informacje"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DYSCYPLINY ============ -->
+    <section class="section section--soft" id="dyscypliny">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__index">02</p>
+          <h2 class="section__title">Dyscypliny i zajęcia</h2>
+          <p class="section__lead">Cztery rodzaje zajęć w dwóch oddziałach.</p>
+        </div>
+        <div class="cards" data-render="disciplines"></div>
+      </div>
+    </section>
+
+    <!-- ============ DLACZEGO MY ============ -->
+    <section class="section" id="dlaczego-my">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__index">03</p>
+          <h2 class="section__title">Dlaczego REKSIO</h2>
+        </div>
+        <ul class="why" data-render="whyUs"></ul>
+      </div>
+    </section>
+
+    <!-- ============ TRENERZY ============ -->
+    <section class="section section--soft" id="trenerzy">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__index">04</p>
+          <h2 class="section__title">Trenerzy</h2>
+          <p class="section__lead">Zajęcia prowadzą trenerzy klubu.</p>
+        </div>
+        <div class="coaches" data-render="coaches"></div>
+      </div>
+    </section>
+
+    <!-- ============ GRAFIK ============ -->
+    <section class="section" id="grafik">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__index">05</p>
+          <h2 class="section__title">Grafik zajęć</h2>
+          <p class="section__lead" data-field="schedule.note"></p>
+        </div>
+
+        <div class="schedule reveal">
+          <div class="schedule__tabs" id="scheduleTabs" role="tablist" aria-label="Wybierz miasto"></div>
+          <div class="schedule__panel" id="schedulePanel" role="tabpanel" tabindex="0"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERIA ============ -->
+    <section class="section section--soft" id="galeria">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__index">06</p>
+          <h2 class="section__title">Galeria</h2>
+          <p class="section__lead" data-field="gallery.note"></p>
+        </div>
+        <div class="gallery" id="gallery" data-render="gallery"></div>
+      </div>
+    </section>
+
+    <!-- ============ TURNIEJE I MEDIA ============ -->
+    <section class="section" id="media">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__index">07</p>
+          <h2 class="section__title">Turnieje i media</h2>
+          <p class="section__lead" data-field="media.note"></p>
+        </div>
+
+        <div class="media reveal">
+          <div class="media__block">
+            <h3 class="media__title">Turnieje wymieniane w materiałach klubu</h3>
+            <ul class="chips" data-render="tournaments"></ul>
+          </div>
+          <div class="media__block">
+            <h3 class="media__title">Oficjalne profile</h3>
+            <ul class="social" data-render="social"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section class="section section--soft" id="kontakt">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__index">08</p>
+          <h2 class="section__title">Zapisy i kontakt</h2>
+          <p class="section__lead" data-field="contact.lead"></p>
+        </div>
+
+        <div class="contact">
+          <div class="contact__info reveal" data-render="venues"></div>
+
+          <div class="contact__form reveal">
+            <h3 class="contact__form-title">Napisz do nas</h3>
+            <p class="note note--warn" data-field="contact.form.note"></p>
+
+            <form id="signupForm" novalidate>
+              <div class="field">
+                <label for="f-name">Imię i nazwisko</label>
+                <input id="f-name" name="name" type="text" autocomplete="name"
+                       aria-describedby="err-name" required>
+                <p class="field__error" id="err-name" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="f-contact">E-mail lub telefon</label>
+                <input id="f-contact" name="contact" type="text" autocomplete="email"
+                       aria-describedby="err-contact" required>
+                <p class="field__error" id="err-contact" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="f-activity">Wybierz zajęcia</label>
+                <select id="f-activity" name="activity" data-render="activityOptions"></select>
+              </div>
+
+              <div class="field">
+                <label for="f-message">Wiadomość</label>
+                <textarea id="f-message" name="message" rows="4"
+                          aria-describedby="err-message" required></textarea>
+                <p class="field__error" id="err-message" role="alert"></p>
+              </div>
+
+              <button class="btn btn--primary btn--block" type="submit">Wyślij (demo)</button>
+              <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        <p class="footer__name" data-field="club.fullName"></p>
+        <p class="footer__note" data-field="footer.note"></p>
+      </div>
+      <nav class="footer__nav" aria-label="Nawigacja w stopce">
+        <a href="#o-klubie">O klubie</a>
+        <a href="#dyscypliny">Dyscypliny</a>
+        <a href="#grafik">Grafik</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#media">Media</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <div class="footer__meta">
+        <ul class="social social--sm" data-render="socialFooter"></ul>
+        <p class="footer__copy">
+          © <span id="year">2026</span> REKSIO Fight Team Skarszewy
+        </p>
+        <p class="footer__tbc">
+          Dane kontaktowe i grafik: do potwierdzenia z klubem.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox (galeria) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"
+       aria-label="Powiększone zdjęcie" hidden>
+    <button class="lightbox__close" id="lbClose" type="button" aria-label="Zamknij">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
+    <figure class="lightbox__figure">
+      <img id="lbImage" src="" alt="Zdjęcie z galerii klubu">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Następne zdjęcie">›</button>
+  </div>
+
+  <noscript>
+    <div class="container noscript">
+      <p>
+        Włącz JavaScript, żeby zobaczyć pełną treść (grafik, trenerzy, galeria).
+        Kontakt i profile klubu:
+        <a href="https://www.facebook.com/profile.php?id=100095186708608">Facebook</a>,
+        <a href="https://www.instagram.com/reksio_fight_team/">Instagram</a>.
+      </p>
+    </div>
+  </noscript>
+
+  <script src="js/data/club-data.js"></script>
+  <script src="js/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsClub",
+    "name": "REKSIO Fight Team",
+    "legalName": "Stowarzyszenie REKSIO Fight Team Skarszewy",
+    "description": "Licencjonowany klub PZKb. Kickboxing, boks, fitness & kettlebell, grupy dziecięce.",
+    "url": "https://adrianmikigo-cloud.github.io/reksio-studio/",
+    "areaServed": ["Skarszewy", "Starogard Gdański"],
+    "sport": ["Kickboxing", "Boks"],
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=100095186708608",
+      "https://www.instagram.com/reksio_fight_team/"
+    ]
+  }
+  </script>
+</body>
+</html>

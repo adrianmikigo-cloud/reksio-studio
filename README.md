@@ -17,10 +17,44 @@ projektów www to `adrianmikigo-cloud/01`. Zasady współpracy: [`AGENTS.md`](AG
 | `.agents/skills/` + [`skills-lock.json`](skills-lock.json) | Podzbiór skilli Emila Kowalskiego (6) — instalowany przez `npx skills`, nigdy ręcznie |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Deploy strony klubu (`site/`) na GitHub Pages z gałęzi `main` |
 
-Stan na dziś: **repo zawiera wyłącznie skille i dokumentację** — katalogi
-`site/` (strona), `media/` (źródła) i `projects/` (realizacje) jeszcze nie
-istnieją; powstają przy pierwszym zadaniu produkcyjnym według
-[`STRUKTURA.md`](STRUKTURA.md).
+Stan na dziś: **`site/` istnieje (wersja 0.1 strony)**, katalogi `media/`
+(źródła) i `projects/` (realizacje) jeszcze nie — powstają przy pierwszym
+zadaniu produkcyjnym według [`STRUKTURA.md`](STRUKTURA.md).
+
+## Strona klubu (`site/`) — stan 0.1
+
+Statyczny one-page, zero zależności (bez frameworków i CDN poza Google Fonts),
+wszystkie treści renderowane z jednego pliku danych.
+
+```
+site/
+├── index.html              # 8 sekcji + nawigacja, drawer, lightbox, formularz
+├── css/style.css           # tokeny (kolory, typografia, TOKENY RUCHU) + komponenty + RWD
+├── js/data/club-data.js    # JEDNO źródło treści — fakty z FAKTY.md
+├── js/main.js              # renderowanie + interakcje (vanilla JS)
+└── assets/favicon.svg      # tymczasowy monogram „R" (do podmiany na logo klubu)
+```
+
+Sekcje: Hero → O klubie → Dyscypliny → Dlaczego REKSIO → Trenerzy → Grafik
+(Skarszewy / Starogard Gdański) → Galeria → Turnieje i media → Zapisy i kontakt
+→ Stopka.
+
+**Co jest prawdziwe, a co czeka na klub:**
+
+| Element | Stan |
+| --- | --- |
+| Nazwa, status PZKb, oddziały | z `FAKTY.md` |
+| Trenerzy (Rekowski, Soczek) | z `FAKTY.md`; sylwetki oznaczone „do potwierdzenia" |
+| Dyscypliny (4) | z `FAKTY.md` |
+| Grafik, godziny, ceny | **do potwierdzenia** — sekcja pokazuje to wprost, filtr miast działa na danych |
+| Adresy, telefony, e-mail | **do potwierdzenia** — pola `null` w `club-data.js` |
+| Galeria | **do potwierdzenia** — 15 zdjęć z `www03` do wgrania do `media/foto/` |
+| Turnieje (DFN, MP PZKb, Fight Mode 2, GROMDA) | wymieniane w materiałach klubu, bez wyników i dat |
+| Formularz zapisów | **demo** — walidacja działa, nic nie wysyła (brak backendu, zgodnie z czerwonymi liniami) |
+
+Uzupełnianie danych: edytuj **tylko** `site/js/data/club-data.js`, potem dopisz
+fakt + źródło + datę do `FAKTY.md`. Nowy token ruchu — dopiero po sprawdzeniu
+`skills/motion-design/references/TOKENY-RUCHU.md`.
 
 ## Skille — szybki start
 
@@ -92,9 +126,9 @@ wpisujemy w `skills-lock.json` przez CLI albo nadpisujemy własnym skillem w
 ## Deploy
 
 GitHub Pages publikuje **tylko katalog `site/`** i tylko z `main`
-(`.github/workflows/pages.yml`). Pages jest już włączone (*Source: GitHub Actions*,
-adres: https://adrianmikigo-cloud.github.io/reksio-studio/). Dopóki nie ma
-`site/index.html`, job kończy się komunikatem i nic nie publikuje.
+(`.github/workflows/pages.yml`, triggery: zmiany w `site/**` i w samym workflow).
+Pages jest włączone (*Source: GitHub Actions*), adres:
+https://adrianmikigo-cloud.github.io/reksio-studio/
 Procedura i diagnostyka: skill [`web-deploy`](skills/web-deploy/SKILL.md).
 
 ## Licencja

@@ -3,10 +3,12 @@
 Konwencja katalogów dla strony i materiałów REKSIO Fight Team Skarszewy.
 Uzupełnienie [`AGENTS.md`](AGENTS.md).
 
-> **Stan obecny:** repo zawiera tylko `skills/` + dokumentację. Katalogi `site/`,
-> `media/` i `projects/` **jeszcze nie istnieją** — zakładamy je przy pierwszym
-> zadaniu produkcyjnym (budowa strony, sesja zdjęciowa, rolka). Ten plik opisuje
-> układ docelowy, żeby nie wymyślać go od zera przy każdym projekcie.
+> **Stan obecny:** `skills/` + dokumentacja + **`site/` w wersji 0.1** (strona
+> one-page: `index.html`, `css/style.css`, `js/main.js`, `js/data/club-data.js`,
+> `assets/favicon.svg`). Katalogi `media/` i `projects/` jeszcze nie istnieją —
+> zakładamy je przy pierwszym zadaniu produkcyjnym (sesja zdjęciowa, rolka).
+> Ten plik opisuje układ docelowy, żeby nie wymyślać go od zera przy każdym
+> projekcie.
 
 ## Układ docelowy
 
@@ -24,11 +26,12 @@ reksio-studio/
 │   ├── foto/<rok>-<wydarzenie>/
 │   ├── grafika/logo/zatwierdzone/
 │   └── wideo/
-├── site/                # strona klubu = to, co idzie na Pages
+├── site/                # strona klubu = to, co idzie na Pages (istnieje, v0.1)
 │   ├── index.html
-│   ├── css/
+│   ├── css/style.css          # jedyny arkusz: tokeny + komponenty + RWD
 │   ├── js/data/club-data.js   # JEDNO źródło danych strony (wzorzec www31)
-│   └── assets/                # KOPIE deploy z media/ (webp/jpg)
+│   ├── js/main.js             # renderowanie sekcji + interakcje
+│   └── assets/                # KOPIE deploy z media/ (webp/jpg) + favicon
 └── projects/            # realizacje jednorazowe (rolki, plakaty, relacje)
     └── <slug>/
         ├── OPIS.md      # wymagany: źródła, zgody, licencje, QA
