@@ -14,6 +14,7 @@ projektów www to `adrianmikigo-cloud/01`. Zasady współpracy: [`AGENTS.md`](AG
 | [`AGENTS.md`](AGENTS.md) | Zasady repo: najpierw skill projektowy, konwencje treści i danych, źródła historyczne |
 | [`skills/`](skills/README.md) | 12 skilli w formacie [Agent Skills](https://agentskills.io/specification) — katalog i zasady w [`skills/README.md`](skills/README.md) |
 | [`STRUKTURA.md`](STRUKTURA.md) | Docelowy układ katalogów: `media/`, `site/`, `projects/`, zasady kopii i `OPIS.md` |
+| `.agents/skills/` + [`skills-lock.json`](skills-lock.json) | Podzbiór skilli Emila Kowalskiego (6) — instalowany przez `npx skills`, nigdy ręcznie |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Deploy strony klubu (`site/`) na GitHub Pages z gałęzi `main` |
 
 Stan na dziś: **repo zawiera wyłącznie skille i dokumentację** — katalogi
@@ -48,14 +49,32 @@ Skille obowiązkowe przy każdym zadaniu o Reksiu:
 ## Skille Emila Kowalskiego (podzbiór webowy)
 
 Design engineering i animacje wg pakietu `emilkowalski/skills` — ten sam
-podzbiór, co w `www02` z repo `01` (`emil-design-eng`, `animate`, `choreograph`,
-`animation-performance`, `mobile-native`, `gestures`).
+podzbiór, co w `www02` z repo `01`. **Zainstalowane** (`.agents/skills/`,
+wersje w `skills-lock.json`):
 
-**Stan: jeszcze nie zainstalowane w tym repo.** Docelowo: instalacja przez
-`npx skills add` (nie ręcznie), lock w `skills-lock.json`, a agenci czytają je
-przez linki `.claude/skills/<skill>` → `../../skills/<skill>` oraz
-`.agents/skills/*` — jedno źródło prawdy, bez duplikacji plików.
-Plików z `.claude/skills/` od Emila nie edytujemy ręcznie.
+| Skill | Do czego przy Reksiu |
+| --- | --- |
+| `emil-design-eng` | zasady design engineering: typografia, odstępy, hierarchia, detale |
+| `animate` | dobór i wykonanie animacji wejścia/zmiany stanu |
+| `choreograph` | sekwencje i koordynacja wielu elementów w czasie |
+| `animation-performance` | wydajność animacji (transform/opacity, 60 fps, brak layout thrash) |
+| `mobile-native` | zachowania „jak w aplikacji”: arkusze, momentum, safe-area |
+| `gestures` | gesty: drag, swipe, pull-to-dismiss (Lightbox, `#mobileDrawer`) |
+
+```bash
+# kolejne skille z tego pakietu (lista: npx skills find --owner emilkowalski)
+npx skills add emilkowalski/skills --skill interrupt-ui --skill improve-animations -y --agent '*'
+
+npx skills update   # aktualizacja do wersji z locka/upstreamu
+npx skills remove   # odinstalowanie
+```
+
+Zasady: instalujemy **tylko przez `npx skills add`** (lock w `skills-lock.json`),
+plików w `.agents/skills/` i `.claude/skills/` **nie edytujemy ręcznie** — zmiany
+wpisujemy w `skills-lock.json` przez CLI albo nadpisujemy własnym skillem w
+`skills/`. `.claude/skills/<pakiet>` to symlinki do `.agents/skills/<pakiet>`
+(jedno źródło prawdy, bez duplikacji). Skille natywne (`write-swift`,
+`animate-expo`, `apple-design`) nie są instalowane — patrz „Czego nie wgrywamy”.
 
 ## Czego nie wgrywamy
 
@@ -73,9 +92,10 @@ Plików z `.claude/skills/` od Emila nie edytujemy ręcznie.
 ## Deploy
 
 GitHub Pages publikuje **tylko katalog `site/`** i tylko z `main`
-(`.github/workflows/pages.yml`). Dopóki nie ma `site/index.html`, job kończy się
-komunikatem i nic nie publikuje. W ustawieniach repo: *Settings → Pages → Source:
-GitHub Actions*. Procedura i diagnostyka: skill [`web-deploy`](skills/web-deploy/SKILL.md).
+(`.github/workflows/pages.yml`). Pages jest już włączone (*Source: GitHub Actions*,
+adres: https://adrianmikigo-cloud.github.io/reksio-studio/). Dopóki nie ma
+`site/index.html`, job kończy się komunikatem i nic nie publikuje.
+Procedura i diagnostyka: skill [`web-deploy`](skills/web-deploy/SKILL.md).
 
 ## Licencja
 

@@ -15,8 +15,8 @@ wyniki) oznaczaj „do potwierdzenia” — nigdy nie zgaduj.
 | Paczka | Gdzie | Rola przy Reksiu |
 | --- | --- | --- |
 | Własne (Kowalski Skills, tylko Reksio) | `skills/` | budowa strony, ruch, testy, audyt, deploy, treści z internetu — katalog: `skills/README.md` |
-| Emil Kowalski (podzbiór webowy) | `.claude/skills/` + `skills-lock.json` | design engineering i animacje, jak w `www02` — **stan: jeszcze nie zainstalowane** (patrz `README.md`) |
-| Linki dla Claude Code / agentów | `.claude/skills/<własny>` → `../../skills/<własny>`, `.agents/skills/*` → jw./Emil | jedno źródło prawdy, bez duplikacji — **stan: powstaną razem z pakietem Emila** |
+| Emil Kowalski (podzbiór webowy) | `.agents/skills/` + `skills-lock.json` | design engineering i animacje, jak w `www02`: `emil-design-eng`, `animate`, `choreograph`, `animation-performance`, `mobile-native`, `gestures` — instalacja/aktualizacja: `README.md` |
+| Linki dla Claude Code / agentów | `.claude/skills/<pakiet>` → `../../.agents/skills/<pakiet>` (tworzy `npx skills`) | jedno źródło prawdy, bez duplikacji — własne skille zostają w `skills/` i nie są kopiowane |
 
 Mapa repo (co gdzie leży, instalacja, czego nie wgrywamy): `README.md`.
 Układ katalogów (`media/`, `site/`, `projects/`): `STRUKTURA.md`.

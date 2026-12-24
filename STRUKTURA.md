@@ -15,7 +15,10 @@ reksio-studio/
 ├── AGENTS.md            # zasady repo (start dla agenta)
 ├── README.md            # mapa repo, instalacja skilli, „czego nie wgrywamy”
 ├── STRUKTURA.md         # ten plik
-├── skills/              # 12 skilli (Agent Skills), katalog: skills/README.md
+├── skills/              # 12 własnych skilli (Agent Skills), katalog: skills/README.md
+├── .agents/skills/      # skille zewnętrzne (Emil Kowalski) — tylko przez npx skills
+├── .claude/skills/      # symlinki → ../../.agents/skills/<pakiet> (tworzy npx skills)
+├── skills-lock.json     # lock wersji skilli zewnętrznych
 ├── .github/workflows/   # pages.yml — deploy site/ na GitHub Pages
 ├── media/               # ŹRÓDŁA: zdjęcia, logo, wideo klubu
 │   ├── foto/<rok>-<wydarzenie>/
