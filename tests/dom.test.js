@@ -60,6 +60,8 @@ module.exports = (t) => {
 
   t.ok('strona: brak błędów JS', errors.length === 0, errors.join(' | '));
   t.ok('hero h1 z danych', text(q('.hero__title')).includes('kickboxing'), text(q('.hero__title')));
+  t.eq('hero: tytuł owinięty w 2 linie z maską wejścia', qa('.hero__line-inner').length, 2);
+  t.eq('karta: numer ducha z data-index', qa('.card')[0].dataset.index, '01');
   t.eq('4 karty dyscyplin', qa('.card').length, 4);
   t.eq('4 powody', qa('.why__item').length, 4);
   t.eq('2 trenerzy', qa('.coach').length, 2);
@@ -78,6 +80,7 @@ module.exports = (t) => {
   const tabs = qa('#scheduleTabs .tab');
   tabs[1].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   t.eq('filtr: przełączenie na Starogard', text(q('.schedule__city')), 'Starogard Gdański');
+  t.ok('filtr: panel restartuje animację wejścia', q('.schedule__panel').classList.contains('is-enter'));
   tabs[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   t.eq('filtr: powrót na Skarszewy', text(q('.schedule__city')), 'Skarszewy');
 
@@ -88,6 +91,20 @@ module.exports = (t) => {
   t.ok('drawer: otwiera się', drawer.hidden === false && burger.getAttribute('aria-expanded') === 'true');
   d.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   t.ok('drawer: Escape zamyka', drawer.hidden === true && burger.getAttribute('aria-expanded') === 'false');
+
+  // gest pociągnięcia panelu w górę (faza TRACK 1:1, RELEASE domyka po odległości)
+  burger.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const panel = drawer.querySelector('.drawer__panel');
+  panel.dispatchEvent(new window.MouseEvent('pointerdown', { bubbles: true, clientY: 200 }));
+  t.ok('gest drawer: TRACK bez transition', panel.classList.contains('is-dragging'));
+  panel.dispatchEvent(new window.MouseEvent('pointermove', { bubbles: true, clientY: 120 }));
+  t.eq('gest drawer: panel jedzie 1:1 za palcem', panel.style.transform, 'translateY(-80px)');
+  panel.dispatchEvent(new window.MouseEvent('pointerup', { bubbles: true, clientY: 110 }));
+  t.ok('gest drawer: RELEASE przekracza próg i odlatuje w górę',
+    panel.classList.contains('is-settling') && panel.style.transform === 'translateY(-100%)');
+  d.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  t.ok('gest drawer: Escape po geście sprząta panel',
+    drawer.hidden === true && panel.style.transform === '' && !panel.classList.contains('is-settling'));
 
   // formularz (demo)
   const form = q('#signupForm');
