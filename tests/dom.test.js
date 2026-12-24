@@ -167,4 +167,7 @@ module.exports = (t) => {
   t.eq('wzornik: 6 kafelków tła', w('.wz-bg').length, 6);
   t.eq('wzornik: kafelki tła mają warstwę .bg-layer', w('.wz-bg .bg-layer').length, 6);
   t.eq('wzornik: linki „ustaw na stronie”', w('.wz-theme__apply[href^="index.html?theme="]').length, 6);
+  t.eq('wzornik: 7 teł rolek 9:16', w('.wz-reel').length, 7);
+  t.all('wzornik: tła rolek mają obrazek z assets/tla', w('.wz-reel img'), (img) => (img.getAttribute('src') || '').startsWith('assets/tla/'));
+  t.eq('wzornik: numeracja sekcji — 5 · Zasady użycia', (wz.document.querySelectorAll('.wz-h2')[4] || {}).textContent, '5 · Zasady użycia');
 };

@@ -32,5 +32,16 @@ oficjalnym i nie wolno podpisywać nim materiałów jako logo klubu.
   instalacja w rolkach/plakatach bez straty jakości.
 - Monogram R jest rysowany ścieżkami (nie fontem), więc wygląda identycznie
   wszędzie.
-- Wersje monochromatyczne (do druku jednokolorowego) — do dorobienia po
-  wyborze kierunku.
+## Wersje monochromatyczne
+
+Każdy koncept ma dwie wersje jednego koloru (rysowane linią — bez masek,
+bez filtrów), do druku jednokolorowego, haftu i graweru:
+
+| Wzór | Do czego |
+| --- | --- |
+| `logo-<id>-mono-white.svg` | na ciemne tło, zdjęcie, koszulkę |
+| `logo-<id>-mono-black.svg` | na jasne tło, papier, fakturę, grawer |
+
+Przykład: `logo-01-tarcza-mono-white.svg`, `logo-03-stempel-mono-black.svg`.
+Wersje mono są **liniowe** (obrys + monogram), więc nie wymagają „ciemnej
+płytki" — działają na dowolnym tle o wystarczającym kontraście.

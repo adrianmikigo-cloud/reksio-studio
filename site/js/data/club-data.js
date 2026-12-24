@@ -250,6 +250,16 @@
         { id: 'ropes', name: 'Liny', chips: ['#0b0f12', '#141b20', '#e63946'] },
         { id: 'paper', name: 'Plakat', chips: ['#f4f0e8', '#fbf8f2', '#c1121f'] },
       ],
+      // Tła pod rolki 9:16 (1080×1920) — gotowe do wrzucenia pod napisy w Reels.
+      reelBackgrounds: [
+        { id: '01-ring', name: 'Ring', src: 'assets/tla/tlo-01-ring.svg', use: 'trening, zapowiedź zajęć' },
+        { id: '02-tatami', name: 'Tatami', src: 'assets/tla/tlo-02-tatami.svg', use: 'materiały o sali' },
+        { id: '03-reflektor', name: 'Reflektor', src: 'assets/tla/tlo-03-reflektor.svg', use: 'zapowiedź walki, plakat galowy' },
+        { id: '04-rolki', name: 'Rolki', src: 'assets/tla/tlo-04-rolki.svg', use: 'rolka zapowiadająca, Stories' },
+        { id: '05-liny', name: 'Liny', src: 'assets/tla/tlo-05-liny.svg', use: 'wyniki, zestawienia, „vs”' },
+        { id: '06-plakat', name: 'Plakat', src: 'assets/tla/tlo-06-plakat.svg', use: 'druk, jasna rolka informacyjna' },
+        { id: '00-siatka', name: 'Siatka bezpieczna', src: 'assets/tla/tlo-00-siatka-bezpieczna.svg', use: 'overlay do edycji (strefy UI IG)' },
+      ],
       logos: [
         {
           id: '01-tarcza',
