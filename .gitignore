@@ -1,0 +1,28 @@
+# System i edytory
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Narzędzia
+node_modules/
+.npm/
+.venv/
+__pycache__/
+
+# Testy przeglądarkowe (browser-visual-testing)
+test-results/
+playwright-report/
+.playwright-cli/
+
+# Deploy (Vercel)
+.vercel/
+
+# Oryginały mediów trzymamy poza gitem — patrz STRUKTURA.md
+media/**/00_originaly/
+projects/**/00_originaly/
+projects/**/źródła/*.mp4
+projects/**/źródła/*.mov
+projects/**/źródła/*.CR2
+projects/**/źródła/*.NEF

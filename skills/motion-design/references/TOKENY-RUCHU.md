@@ -1,8 +1,8 @@
 # Tokeny ruchu — jedno źródło prawdy
 
 Kanoniczny zestaw tokenów ruchu dla stron REKSIO. **Źródło w kodzie:**
-[`site/css/reels.css`](../../../site/css/reels.css) (blok `/* TOKENY RUCHU */`
-w `:root`). Ten plik opisuje, co który token znaczy i jak dodawać nowe — nie
+`site/css/reels.css` (blok `/* TOKENY RUCHU */` w `:root`) — plik powstanie
+wraz ze stroną, układ katalogów: [`../../../STRUKTURA.md`](../../../STRUKTURA.md). Ten plik opisuje, co który token znaczy i jak dodawać nowe — nie
 duplikuj tu wartości, zmianę rób w CSS i zaktualizuj opis poniżej.
 
 ## Zestaw (stan na 2026-12-24)

@@ -45,7 +45,7 @@ w danej sytuacji, i pilnuje, żeby wszystkie animacje w projekcie trzymały
 Skille z opisami po chińsku (`video-edit-master`, `photo-retouch-master`,
 `podcast-audio-master`) **nie dopasują się do zadań po polsku** — jeśli ich
 potrzebujesz, włącz je z nazwy, nie po opisie. Lista i uzasadnienie:
-[`AUDYT-SKILLI.md`](../../AUDYT-SKILLI.md).
+`AUDYT-SKILLI.md` w repo `adrianmikigo-cloud/01`.
 
 ## 2. Kolejność pracy przy „animowana, nowoczesna strona"
 
