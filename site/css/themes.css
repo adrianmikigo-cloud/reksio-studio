@@ -184,12 +184,18 @@
     radial-gradient(circle at 92% 62%, rgba(255, 43, 78, 0.2), transparent 45%);
 }
 
-/* Gradient w tytule — motyw „rolkowy" (klasyczny wygląd 9:16). */
-[data-theme="reels"] .hero__title {
+/* Gradient w tytule — motyw „rolkowy" (klasyczny wygląd 9:16).
+   Linie tytułu hero są owijane w .hero__line-inner (animacja wejścia),
+   więc gradient musi trzymać także na nich, inaczej napis zniknie. */
+[data-theme="reels"] .hero__title,
+[data-theme="reels"] .hero__line-inner {
   background-image: linear-gradient(180deg, #ffffff 0%, #ffd9e0 55%, #ff2b4e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+[data-theme="reels"] .hero__title {
   padding-bottom: 0.06em;
 }
 
@@ -299,11 +305,13 @@
 
 /* --------------------------------------------------------------------------
    Wspólne: płynne przejście palety przy zmianie motywu
+   (.card celowo tu nie ma: ta reguła nadpisałaby jej transition ze
+   style.css i hover `translateY` straciłby płynność — jej własne
+   transition już obejmuje background/border.)
    -------------------------------------------------------------------------- */
 body,
 .bg-layer,
 .nav,
-.card,
 .coach,
 .venue,
 .contact__form,

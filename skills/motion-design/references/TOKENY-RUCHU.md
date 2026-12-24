@@ -17,6 +17,7 @@ duplikuj tu wartości, zmianę rób w CSS i zaktualizuj opis poniżej.
 | `--dur-image` | `350ms` | powiększenie zdjęć w kartach |
 | `--dur-enter` | `300ms` | wejście nowych kart do siatki (`card-in`) |
 | `--dur-marquee` | `38s` | pętla dekoracyjna — pasek przewijany |
+| `--dur-hero` | `480ms` | wejście hero / pierwszego ekranu: maskowane linie tytułu + napis-duch (marketing, widziane raz — dłuższe niż UI) |
 
 Wartości krzywych pochodzą ze skilla `animate` (Emil Kowalski) i nie są
 przybliżone — nie zamieniaj ich na „podobne".

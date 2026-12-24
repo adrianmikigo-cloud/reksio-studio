@@ -60,6 +60,9 @@
   --dur-image: 350ms;
   --dur-enter: 300ms;
   --dur-marquee: 38s;
+  /* Wejście hero (marketingowy, pierwszy ekran): dłuższe niż UI --dur-enter,
+     bo niesie tytuł z maską linii — patrz TOKENY-RUCHU.md. */
+  --dur-hero: 480ms;
 }
 
 /* --------------------------------------------------------------------------
@@ -76,6 +79,14 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 12px);
   -webkit-text-size-adjust: 100%;
+  /* mobile-native: bez szarej poświaty tapnięcia; własny feedback dają :active */
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
 }
 
 body {
@@ -112,6 +123,7 @@ h3 {
   letter-spacing: 0.01em;
   text-transform: uppercase;
   margin: 0;
+  text-wrap: balance;
 }
 
 p {
@@ -187,18 +199,23 @@ ul {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
+  /* mobile-native: bez 300ms delay / double-tap zoom na przyciskach */
+  touch-action: manipulation;
   transition: background var(--dur-fast) var(--ease-out),
               border-color var(--dur-fast) var(--ease-out),
               color var(--dur-fast) var(--ease-out),
               transform var(--dur-fast) var(--ease-out);
 }
 
-.btn:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .btn:active {
-  transform: translateY(0);
+  /* emil-design-eng: press = scale(0.97), feedback w momencie nacisku */
+  transform: scale(0.97);
 }
 
 .btn--primary {
@@ -207,20 +224,24 @@ ul {
   --btn-line: var(--accent-strong);
 }
 
-/* Hover bez rozjaśniania tła — biały tekst musi trzymać kontrast AA. */
-.btn--primary:hover {
-  --btn-bg: var(--accent-strong);
-  --btn-line: var(--accent-strong);
-  box-shadow: 0 8px 26px var(--accent-soft);
+@media (hover: hover) and (pointer: fine) {
+  /* Hover bez rozjaśniania tła — biały tekst musi trzymać kontrast AA. */
+  .btn--primary:hover {
+    --btn-bg: var(--accent-strong);
+    --btn-line: var(--accent-strong);
+    box-shadow: 0 8px 26px var(--accent-soft);
+  }
 }
 
 .btn--ghost {
   --btn-bg: transparent;
 }
 
-.btn--ghost:hover {
-  --btn-bg: var(--hover-wash);
-  --btn-line: var(--line-strong);
+@media (hover: hover) and (pointer: fine) {
+  .btn--ghost:hover {
+    --btn-bg: var(--hover-wash);
+    --btn-line: var(--line-strong);
+  }
 }
 
 .btn--sm {
@@ -240,7 +261,8 @@ ul {
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
-  height: var(--nav-h);
+  /* viewport-fit=cover: pasek rośnie o bezpieczną strefę (notch), treść nie wchodzi pod nią */
+  height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
   border-bottom: 1px solid transparent;
   transition: background var(--dur-base) var(--ease-out),
               border-color var(--dur-base) var(--ease-out);
@@ -249,6 +271,7 @@ ul {
 .nav.is-scrolled {
   background: var(--nav-bg);
   border-bottom-color: var(--line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
   backdrop-filter: blur(14px);
 }
 
@@ -315,11 +338,23 @@ ul {
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.nav__links a:hover {
+@media (hover: hover) and (pointer: fine) {
+  .nav__links a:hover {
+    color: var(--text);
+  }
+
+  .nav__links a:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Klawiatura dostaje tę samą wskazówkę co mysz (podkreślenie), niezależnie
+   od urządzenia wskazującego — focus to nie hover i nie wymaga bramki. */
+.nav__links a:focus-visible {
   color: var(--text);
 }
 
-.nav__links a:hover::after {
+.nav__links a:focus-visible::after {
   transform: scaleX(1);
 }
 
@@ -339,6 +374,9 @@ ul {
   border: 1px solid var(--line-strong);
   border-radius: 10px;
   cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
 }
 
 .nav__burger span {
@@ -372,14 +410,36 @@ ul {
 
 .drawer__panel {
   position: absolute;
-  inset: var(--nav-h) 0 auto 0;
+  inset: calc(var(--nav-h) + env(safe-area-inset-top, 0px)) 0 auto 0;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
   padding: 1.25rem var(--gutter) 1.75rem;
   background: var(--bg-soft);
   border-bottom: 1px solid var(--line);
-  animation: drawer-in var(--dur-slow) var(--ease-out) both;
+  /* fill backwards (nie both): po wejściu animacja nie trzyma transform —
+     gest pociągnięcia pisze transform wprost na elemencie (gestures 1:1) */
+  animation: drawer-in var(--dur-slow) var(--ease-out) backwards;
+  touch-action: pan-x;
+  overscroll-behavior: contain;
+}
+
+/* Faza TRACK gestu: zero transition — panel jest palcem (gestures). */
+.drawer__panel.is-dragging {
+  transition: none !important;
+  animation: none;
+}
+
+/* Po pierwszym chwycie animacja wejścia nie wraca już przy snap-backu
+   (zdjęcie animation:none i ponowne doklejenie animacji = replay wejścia).
+   JS zdejmuje klasę przy następnym otwarciu, więc wejście gra raz na otwarcie. */
+.drawer__panel.is-entered {
+  animation: none;
+}
+
+/* Faza RELEASE / domknięcia: to samo tempo i krzywa co wejście, jednym tokenem. */
+.drawer__panel.is-settling {
+  transition: transform var(--dur-base) var(--ease-in-out);
 }
 
 .drawer__panel > a {
@@ -391,12 +451,15 @@ ul {
   text-transform: uppercase;
   color: var(--text-muted);
   transition: color var(--dur-fast) var(--ease-out),
-              padding-left var(--dur-fast) var(--ease-out);
+              transform var(--dur-fast) var(--ease-out);
 }
 
-.drawer__panel > a:hover {
-  color: var(--text);
-  padding-left: 0.55rem;
+@media (hover: hover) and (pointer: fine) {
+  .drawer__panel > a:hover {
+    color: var(--text);
+    /* transform zamiast padding-left: padding animowany = layout co klatkę */
+    transform: translateX(0.35rem);
+  }
 }
 
 .drawer__panel > .btn {
@@ -466,6 +529,104 @@ ul {
   background: radial-gradient(ellipse at center, var(--hero-glow), transparent 70%);
   pointer-events: none;
   z-index: -1;
+}
+
+/* Wielki napis-duch za treścią (dekoracja wg choreograph: fade only, bez ruchu).
+   Konturujemy literę zamiast wypełniać ją kolorem — kontrast tekstu treści
+   zostaje nietknięty, a hero dostaje głębię bez żadnego zdjęcia. */
+.hero__ghost {
+  position: absolute;
+  right: -0.06em;
+  top: 50%;
+  transform: translateY(-54%);
+  font-family: var(--font-head);
+  font-size: clamp(7rem, 22vw, 19rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--line-strong);
+  -webkit-text-stroke: 1px var(--line-strong);
+  -webkit-text-fill-color: transparent;
+  opacity: 0.34;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+  mask-image: linear-gradient(180deg, #000 55%, transparent 92%);
+  animation: hero-fade var(--dur-hero) var(--ease-out) both;
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 0.34; }
+}
+
+/* Wejście hero wg choreograph (marketing / pierwszy ekran, widzane raz):
+   eyebrow zaczyna, linie tytułu jadą z maską, lead/CTA/fakty nakładają się
+   na siebie z krokiem malejącym 90→60ms. Lead niesie najdalej, dekoracja
+   (fakty) najmniej. Koniec całej grupy ≈ 0,85s, ale CTA jest klikalne od
+   pierwszej klatki — opóźnienie animacji nigdy nie blokuje interakcji. */
+.hero-anim {
+  --hero-y: 12px;
+  animation: hero-in var(--dur-enter) var(--ease-out) both;
+}
+
+.hero-anim--eyebrow {
+  --hero-y: 8px;
+  animation-delay: 40ms;
+}
+
+.hero-anim--lead {
+  --hero-y: 16px;
+  animation-delay: 270ms;
+}
+
+.hero-anim--actions {
+  --hero-y: 10px;
+  animation-delay: 340ms;
+}
+
+.hero-anim--facts {
+  --hero-y: 6px;
+  animation-delay: 400ms;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-y));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Linie tytułu: maska (overflow hidden) + podjazd spod niej — składają się
+   jak napis na plakacie, nie jak zwykły fade. padding kompensuje znaki
+   z ogonkami/dyngusami, żeby maska ich nie przycięła. */
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+}
+
+.hero__line-inner {
+  display: block;
+  animation: hero-line-in var(--dur-hero) var(--ease-out) both;
+}
+
+.hero__line:nth-child(1) .hero__line-inner {
+  animation-delay: 110ms;
+}
+
+.hero__line:nth-child(2) .hero__line-inner {
+  animation-delay: 200ms;
+}
+
+@keyframes hero-line-in {
+  from { transform: translateY(112%); }
+  to { transform: translateY(0); }
 }
 
 .hero__inner {
@@ -594,6 +755,14 @@ ul {
   }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  /* Pętla dekoracyjna daje się zatrzymać (czerwona linia motion-design:
+     żadna pętla bez możliwości pauzy). */
+  .ticker:hover .ticker__track {
+    animation-play-state: paused;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Sekcje
    -------------------------------------------------------------------------- */
@@ -632,9 +801,30 @@ ul {
   font-size: clamp(1.9rem, 4.4vw, 3.1rem);
 }
 
+/* Akcent pod tytułem rośnie, gdy nagłówek sekcji skończy wejście
+   (.is-revealed dokleja JS po reveal — patrz initReveal). */
+.section__title::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin-top: 0.65rem;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out);
+  transition-delay: 120ms;
+}
+
+.is-revealed .section__title::after,
+.section__head.visible .section__title::after {
+  transform: scaleX(1);
+}
+
 .section__lead {
   color: var(--text-muted);
   max-width: 58ch;
+  text-wrap: pretty;
 }
 
 .section__body {
@@ -712,9 +902,34 @@ ul {
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  overflow: hidden;
   transition: background var(--dur-base) var(--ease-out),
               border-color var(--dur-base) var(--ease-out),
               transform var(--dur-base) var(--ease-out);
+}
+
+/* Duży numer-duch w rogu karty (data-index z JS) — kontur, nie wypełnienie,
+   więc nie konkuruje z tekstem. Treść karty jest nad duchem (z-index). */
+.card::before {
+  content: attr(data-index);
+  position: absolute;
+  top: 0.35rem;
+  right: 0.85rem;
+  font-family: var(--font-head);
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--line-strong);
+  -webkit-text-stroke: 1px var(--line-strong);
+  -webkit-text-fill-color: transparent;
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .card::after {
@@ -731,14 +946,24 @@ ul {
   border-radius: var(--radius) var(--radius) 0 0;
 }
 
-.card:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--line-strong);
-  transform: translateY(-8px);
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--line-strong);
+    transform: translateY(-8px);
+  }
 }
 
-.card:hover::after {
-  transform: scaleX(1);
+@media (hover: hover) and (pointer: fine) {
+  .card:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover::before {
+    opacity: 0.9;
+  }
 }
 
 .card__index {
@@ -779,6 +1004,15 @@ ul {
   border-left: 2px solid var(--accent-line);
   background: linear-gradient(90deg, var(--accent-soft), transparent 70%);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  transition: transform var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .why__item:hover {
+    transform: translateY(-4px);
+    border-left-color: var(--accent);
+  }
 }
 
 .why__title {
@@ -813,9 +1047,11 @@ ul {
               background var(--dur-base) var(--ease-out);
 }
 
-.coach:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--accent-line);
+@media (hover: hover) and (pointer: fine) {
+  .coach:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-line);
+  }
 }
 
 .coach__mono {
@@ -831,6 +1067,15 @@ ul {
   font-family: var(--font-head);
   font-size: 1.35rem;
   letter-spacing: 0.06em;
+  transition: transform var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .coach:hover .coach__mono {
+    transform: scale(1.06);
+    border-color: var(--accent);
+  }
 }
 
 .coach__body {
@@ -891,14 +1136,18 @@ ul {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
+  touch-action: manipulation;
   transition: color var(--dur-fast) var(--ease-out),
               background var(--dur-fast) var(--ease-out),
-              border-color var(--dur-fast) var(--ease-out);
+              border-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
 }
 
-.tab:hover {
-  color: var(--text);
-  background: var(--hover-wash);
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover {
+    color: var(--text);
+    background: var(--hover-wash);
+  }
 }
 
 .tab[aria-selected="true"] {
@@ -909,6 +1158,13 @@ ul {
 
 .schedule__panel {
   padding: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+/* Wejście panelu dokleja JS przy każdej zmianie miasta (restart animacji).
+   Jedno wejście na kontener: wiersze grafiku pojawiają się razem z panelem,
+   bez staggera — zakładki to akcja powtarzana, ma być natychmiastowa
+   w odbiorze (choreograph: nie staggerować UI wysokiej częstotliwości). */
+.schedule__panel.is-enter {
   animation: panel-in var(--dur-enter) var(--ease-out) both;
 }
 
@@ -919,11 +1175,11 @@ ul {
 @keyframes panel-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(6px) scale(0.995);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -990,8 +1246,17 @@ ul {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5rem 1.5rem;
-  padding: 0.9rem 0;
+  padding: 0.9rem 0.6rem;
+  margin-inline: -0.6rem;
   border-bottom: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .entry:hover {
+    background: var(--hover-wash);
+  }
 }
 
 .entry__when {
@@ -1046,6 +1311,7 @@ ul {
   overflow: hidden;
   background: var(--bg-card);
   cursor: zoom-in;
+  touch-action: manipulation;
   transition: border-color var(--dur-base) var(--ease-out),
               transform var(--dur-base) var(--ease-out);
 }
@@ -1057,13 +1323,17 @@ ul {
   transition: transform var(--dur-image) var(--ease-out);
 }
 
-.gallery__item:hover {
-  border-color: var(--accent-line);
-  transform: translateY(-4px);
+@media (hover: hover) and (pointer: fine) {
+  .gallery__item:hover {
+    border-color: var(--accent-line);
+    transform: translateY(-4px);
+  }
 }
 
-.gallery__item:hover img {
-  transform: scale(1.04);
+@media (hover: hover) and (pointer: fine) {
+  .gallery__item:hover img {
+    transform: scale(1.04);
+  }
 }
 
 .gallery__empty {
@@ -1091,7 +1361,9 @@ ul {
   max-width: 62ch;
 }
 
-/* Lightbox */
+/* Lightbox — modal: wejście scale(0.97)+fade wyśrodkowane (modal jest
+   wyjątkiem od origin-aware: nie wisi na żadnym triggerze). Wyjście tą samą
+   osią, krócej (animate). Zamknięcie dokleja .is-closing, JS chowa po animacji. */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1103,6 +1375,30 @@ ul {
   padding: clamp(1rem, 4vw, 2.5rem);
   background: var(--lightbox-bg);
   backdrop-filter: blur(8px);
+  overscroll-behavior: contain;
+  animation: lightbox-in var(--dur-base) var(--ease-out) both;
+}
+
+.lightbox.is-closing {
+  animation: lightbox-out var(--dur-fast) var(--ease-out) both;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightbox-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 .lightbox[hidden] {
@@ -1116,6 +1412,37 @@ ul {
   gap: 0.75rem;
   align-items: center;
   min-width: 0;
+  /* gest pionowy należy do nas; poziome panowanie zostawiamy przeglądarce */
+  touch-action: pan-x;
+  cursor: grab;
+  animation: lightbox-figure-in var(--dur-base) var(--ease-out) backwards;
+}
+
+.lightbox__figure.is-dragging {
+  transition: none !important;
+  animation: none;
+  cursor: grabbing;
+}
+
+/* Jak przy drawerze: po chwycie nie odtwarzaj animacji wejścia przy snap-backu. */
+.lightbox__figure.is-entered {
+  animation: none;
+}
+
+.lightbox__figure.is-settling {
+  transition: transform var(--dur-base) var(--ease-in-out),
+              opacity var(--dur-fast) var(--ease-out);
+}
+
+@keyframes lightbox-figure-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .lightbox__figure img {
@@ -1143,8 +1470,10 @@ ul {
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background var(--dur-fast) var(--ease-out),
-              border-color var(--dur-fast) var(--ease-out);
+              border-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
 }
 
 .lightbox__close {
@@ -1153,10 +1482,12 @@ ul {
   right: clamp(0.75rem, 3vw, 1.5rem);
 }
 
-.lightbox__close:hover,
-.lightbox__nav:hover {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
+@media (hover: hover) and (pointer: fine) {
+  .lightbox__close:hover,
+  .lightbox__nav:hover {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1223,10 +1554,12 @@ ul {
               transform var(--dur-fast) var(--ease-out);
 }
 
-.social__link:hover {
-  border-color: var(--accent-line);
-  background: var(--hover-wash);
-  transform: translateX(3px);
+@media (hover: hover) and (pointer: fine) {
+  .social__link:hover {
+    border-color: var(--accent-line);
+    background: var(--hover-wash);
+    transform: translateX(3px);
+  }
 }
 
 .social__label {
@@ -1343,7 +1676,8 @@ ul {
   background: var(--input-bg);
   color: var(--text);
   font-family: inherit;
-  font-size: 0.95rem;
+  /* 1rem = 16px: poniżej tej wartości iOS Safari przybliża stronę przy focusie */
+  font-size: 1rem;
   transition: border-color var(--dur-fast) var(--ease-out),
               background var(--dur-fast) var(--ease-out);
 }
@@ -1353,10 +1687,12 @@ ul {
   min-height: 96px;
 }
 
-.field input:hover,
-.field select:hover,
-.field textarea:hover {
-  border-color: var(--line-strong);
+@media (hover: hover) and (pointer: fine) {
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--line-strong);
+  }
 }
 
 .field input:focus,
@@ -1365,6 +1701,12 @@ ul {
   border-color: var(--accent);
   background: var(--input-bg-focus);
   outline: none;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .field__error {
@@ -1438,7 +1780,13 @@ ul {
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.footer__nav a:hover {
+@media (hover: hover) and (pointer: fine) {
+  .footer__nav a:hover {
+    color: var(--accent);
+  }
+}
+
+.footer__nav a:focus-visible {
   color: var(--accent);
 }
 
@@ -1479,26 +1827,65 @@ ul {
    Animacje wejścia (reveal)
    -------------------------------------------------------------------------- */
 
-.reveal {
+/* Reveal jako ANIMACJA (nie transition): po zakończeniu JS podmienia
+   .reveal/.visible na .is-revealed, więc transform wraca do komponentu —
+   hover karty znów działa, a transition karty nie jest nadpisana przez
+   transition reveal (wcześniej kradła ją i hover przestawał unosić kartę).
+   Widoczność startowa tylko pod `<html class="js">` — bez JS treść jest
+   widoczna od razu. */
+.js .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity var(--dur-enter) var(--ease-out),
-              transform var(--dur-enter) var(--ease-out);
+  transform: translateY(var(--reveal-y, 16px));
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: none;
+.js .reveal.visible {
+  animation: reveal-in var(--dur-enter) var(--ease-out) both;
+  animation-delay: var(--reveal-delay, 0ms);
 }
 
-/* Kaskada dla kart w siatkach */
-.cards .reveal:nth-child(2) { transition-delay: 60ms; }
-.cards .reveal:nth-child(3) { transition-delay: 120ms; }
-.cards .reveal:nth-child(4) { transition-delay: 180ms; }
-.why .reveal:nth-child(2) { transition-delay: 60ms; }
-.why .reveal:nth-child(3) { transition-delay: 120ms; }
-.why .reveal:nth-child(4) { transition-delay: 180ms; }
-.coaches .reveal:nth-child(2) { transition-delay: 70ms; }
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 16px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kaskada wg choreograph: kroki malejące 45→35ms i dystans malejący
+   20→7px (równy krok = metronom). Po 4. elemencie reszta przyjeżdża razem
+   z ostatnim — grupa kończy się w ≈0,42s niezależnie od liczby kart. */
+.cards .reveal:nth-child(1),
+.why .reveal:nth-child(1),
+.coaches .reveal:nth-child(1),
+.gallery .reveal:nth-child(1) {
+  --reveal-delay: 0ms;
+  --reveal-y: 20px;
+}
+
+.cards .reveal:nth-child(2),
+.why .reveal:nth-child(2),
+.coaches .reveal:nth-child(2),
+.gallery .reveal:nth-child(2) {
+  --reveal-delay: 45ms;
+  --reveal-y: 14px;
+}
+
+.cards .reveal:nth-child(3),
+.why .reveal:nth-child(3),
+.gallery .reveal:nth-child(3) {
+  --reveal-delay: 80ms;
+  --reveal-y: 10px;
+}
+
+.cards .reveal:nth-child(n+4),
+.why .reveal:nth-child(n+4),
+.gallery .reveal:nth-child(n+4) {
+  --reveal-delay: 115ms;
+  --reveal-y: 7px;
+}
 
 /* --------------------------------------------------------------------------
    RWD
@@ -1604,8 +1991,8 @@ ul {
 
 .studio {
   position: fixed;
-  right: clamp(0.9rem, 3vw, 1.75rem);
-  bottom: clamp(0.9rem, 3vw, 1.75rem);
+  right: max(clamp(0.9rem, 3vw, 1.75rem), env(safe-area-inset-right, 0px));
+  bottom: max(clamp(0.9rem, 3vw, 1.75rem), env(safe-area-inset-bottom, 0px));
   z-index: 120;
   display: flex;
   flex-direction: column;
@@ -1633,9 +2020,11 @@ ul {
               transform var(--dur-fast) var(--ease-out);
 }
 
-.studio__toggle:hover {
-  border-color: var(--accent-line);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .studio__toggle:hover {
+    border-color: var(--accent-line);
+    transform: translateY(-2px);
+  }
 }
 
 .studio__dot {
@@ -1652,12 +2041,26 @@ ul {
   width: min(92vw, 360px);
   max-height: min(76svh, 620px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-card);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
-  animation: panel-in var(--dur-enter) var(--ease-out) both;
+  /* Popover rośnie z przycisku „Wygląd” (prawy dolny róg panelu) — nie ze środka */
+  transform-origin: calc(100% - 44px) 100%;
+  animation: popover-in var(--dur-enter) var(--ease-out) both;
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .studio__group + .studio__group {
@@ -1691,9 +2094,11 @@ ul {
               transform var(--dur-fast) var(--ease-out);
 }
 
-.swatch:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .swatch:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-1px);
+  }
 }
 
 .swatch[aria-pressed="true"] {
@@ -1741,9 +2146,11 @@ ul {
               transform var(--dur-fast) var(--ease-out);
 }
 
-.logo-opt:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .logo-opt:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-1px);
+  }
 }
 
 .logo-opt[aria-pressed="true"] {
@@ -1774,13 +2181,51 @@ ul {
   color: var(--text-muted);
   font-size: 0.78rem;
   cursor: pointer;
+  touch-action: manipulation;
   transition: color var(--dur-fast) var(--ease-out),
-              border-color var(--dur-fast) var(--ease-out);
+              border-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
 }
 
-.studio__reset:hover {
-  color: var(--text);
-  border-color: var(--accent-line);
+@media (hover: hover) and (pointer: fine) {
+  .studio__reset:hover {
+    color: var(--text);
+    border-color: var(--accent-line);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Press feedback (emil-design-eng) — na końcu pliku celowo: przy równej
+   specyficzności kolejność źródłowa rozstrzyga spór :hover vs :active,
+   a :active ma wygrywać (przycisk wciska się pod palcem/kursorem).
+   Dotyczy też dotyku: :active działa na każdym wejściu, w przeciwieństwie
+   do hovera, który na telefonie „przykleja się” po tapnięciu.
+   -------------------------------------------------------------------------- */
+
+.tab:active,
+.swatch:active,
+.logo-opt:active,
+.social__link:active {
+  transform: scale(0.97);
+}
+
+.gallery__item:active {
+  transform: scale(0.98);
+}
+
+.nav__burger:active,
+.studio__toggle:active,
+.lightbox__close:active,
+.lightbox__nav:active {
+  transform: scale(0.94);
+}
+
+.studio__reset:active {
+  transform: scale(0.98);
+}
+
+.drawer__panel > a:active {
+  transform: translateX(0.15rem) scale(0.99);
 }
 
 /* --------------------------------------------------------------------------
@@ -1802,9 +2247,26 @@ ul {
   }
 
   /* Stan końcowy reveal bez animacji (inaczej zostałby przezroczysty). */
-  .reveal {
+  .js .reveal,
+  .js .reveal.visible,
+  .hero-anim,
+  .hero__line-inner,
+  .hero__ghost,
+  .lightbox,
+  .lightbox.is-closing,
+  .lightbox__figure {
+    animation: none;
+  }
+
+  .js .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  /* Kreska pod tytułem sekcji ma się pokazać od razu, nie po 0,01ms-ku,
+     który i tak ją pokaże — tu tylko jawnie, bez czekania na klasę. */
+  .section__title::after {
+    transform: scaleX(1);
   }
 
   /* Pętla dekoracyjna zatrzymana wprost. */
@@ -1819,7 +2281,18 @@ ul {
   .card:hover,
   .gallery__item:hover,
   .btn:hover,
-  .social__link:hover {
+  .btn:active,
+  .social__link:hover,
+  .why__item:hover,
+  .coach:hover .coach__mono,
+  .tab:active,
+  .swatch:active,
+  .logo-opt:active,
+  .gallery__item:active,
+  .nav__burger:active,
+  .studio__toggle:active,
+  .lightbox__close:active,
+  .lightbox__nav:active {
     transform: none;
   }
 }

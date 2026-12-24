@@ -2,7 +2,7 @@
 <html lang="pl" data-theme="ring" data-logo="01-tarcza">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>REKSIO Fight Team — kickboxing, boks, kettlebell | Skarszewy i Starogard Gdański</title>
   <meta name="description" content="REKSIO Fight Team Skarszewy — licencjonowany klub PZKb. Kickboxing, boks, fitness &amp; kettlebell i grupy dziecięce w Skarszewach i Starogardzie Gdańskim. Grafik, trenerzy, zapisy.">
   <meta name="theme-color" content="#0a0a0b">
@@ -23,10 +23,13 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/themes.css">
   <script>
-    /* Motyw i logo z localStorage — ustawiane przed pierwszym renderowaniem. */
+    /* Motyw i logo z localStorage — ustawiane przed pierwszym renderowaniem.
+       Klasa `js` odkrywa sekcje `.reveal` dopiero, gdy JS realnie działa —
+       bez JS treść zostaje widoczna (progresywne ulepszanie). */
     (function () {
       try {
         var root = document.documentElement;
+        root.classList.add('js');
         var theme = localStorage.getItem("reksio:theme");
         var logo = localStorage.getItem("reksio:logo");
         if (theme) root.setAttribute("data-theme", theme);
@@ -90,15 +93,16 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="start">
       <div class="hero__glow" aria-hidden="true"></div>
+      <span class="hero__ghost" aria-hidden="true">REKSIO</span>
       <div class="container hero__inner">
-        <p class="eyebrow" data-field="hero.eyebrow">Klub PZKb</p>
+        <p class="eyebrow hero-anim hero-anim--eyebrow" data-field="hero.eyebrow">Klub PZKb</p>
         <h1 class="hero__title" data-field="hero.title">REKSIO Fight Team</h1>
-        <p class="hero__lead" data-field="hero.lead"></p>
-        <div class="hero__actions">
+        <p class="hero__lead hero-anim hero-anim--lead" data-field="hero.lead"></p>
+        <div class="hero__actions hero-anim hero-anim--actions">
           <a class="btn btn--primary" href="#grafik" data-field="hero.primaryCta">Zobacz grafik</a>
           <a class="btn btn--ghost" href="#kontakt" data-field="hero.secondaryCta">Napisz do nas</a>
         </div>
-        <ul class="hero__facts" data-render="heroFacts" aria-label="Klub w skrócie"></ul>
+        <ul class="hero__facts hero-anim hero-anim--facts" data-render="heroFacts" aria-label="Klub w skrócie"></ul>
       </div>
 
       <div class="ticker" aria-hidden="true">
@@ -296,7 +300,7 @@
     <button class="lightbox__close" id="lbClose" type="button" aria-label="Zamknij">×</button>
     <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
     <figure class="lightbox__figure">
-      <img id="lbImage" src="" alt="Zdjęcie z galerii klubu">
+      <img id="lbImage" src="" alt="Zdjęcie z galerii klubu" draggable="false">
       <figcaption id="lbCaption"></figcaption>
     </figure>
     <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Następne zdjęcie">›</button>

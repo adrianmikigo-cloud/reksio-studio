@@ -172,7 +172,7 @@ module.exports = (t) => {
   });
   const norm = (v) => v.replace(/\s+/g, '').replace(/(^|[^\d])\.(\d)/g, '$10.$2');
   const docKeys = Object.keys(docTokens);
-  t.ok('tokeny ruchu: dokumentacja wymienia 8 tokenów', docKeys.length === 8, docKeys.join(', '));
+  t.ok('tokeny ruchu: dokumentacja wymienia 9 tokenów', docKeys.length === 9, docKeys.join(', '));
   t.all(
     'tokeny ruchu: CSS = TOKENY-RUCHU.md',
     docKeys.map((key) => ({ key, doc: docTokens[key], css: cssTokens[key] })),
@@ -182,4 +182,13 @@ module.exports = (t) => {
   /* ---- 5. brak nowych tokenów ruchu poza dokumentacją ---- */
   const motionInCss = Object.keys(cssTokens).filter((k) => /^--(ease|dur)-/.test(k));
   t.all('tokeny ruchu: brak nieudokumentowanych', motionInCss, (k) => Boolean(docTokens[k]));
+
+  /* ---- 6. higiena animacji (skille animate / mobile-native) ---- */
+  // Hover tylko za bramką urządzenia wskazującego — na dotyku :hover się przykleja.
+  const topHover = style.split('\n').filter((line) => /^\S/.test(line) && line.includes(':hover'));
+  t.ok('hover: żaden selektor :hover na poziomie top-level', topHover.length === 0, topHover.join(' | '));
+  t.ok('hover: bramka (hover:hover) i (pointer:fine) obecna wielokrotnie',
+    (style.match(/@media \(hover: hover\) and \(pointer: fine\)/g) || []).length >= 20);
+  t.ok('animacje: brak transition: all', !/transition\s*:\s*all\b/.test(style));
+  t.ok('press: feedback :active obecny', style.includes(':active'));
 };

@@ -76,6 +76,42 @@ wolne pod interfejs Instagrama.
 Nowy motyw = jeden blok `[data-theme="nazwa"]` w `css/themes.css` z pełnym
 zestawem tokenów; test pilnuje kompletności i kontrastu WCAG AA.
 
+### Animacje i dopracowanie wizualne (2026-12-24)
+
+Strona trzyma jeden zestaw tokenów ruchu (`skills/motion-design/references/TOKENY-RUCHU.md`,
+9 tokenów incl. `--dur-hero`) i jest świadomie **bez GSAP/Lenis** — fade, wejścia
+i gesty robi najtańsze narzędzie, które działa: CSS + vanilla JS.
+
+- **Hero** (`choreograph` + `animate`): eyebrow → linie tytułu spod maski
+  (`.hero__line-inner`, `--dur-hero`) → lead → CTA → fakty; kroki malejące
+  90→60ms, dystans maleje z rolą (lead najdalej, dekoracja najmniej). Za treścią
+  napis-duch `REKSIO` (kontur, tylko fade). CTA klikalne od pierwszej klatki.
+- **Reveal sekcji**: animacja (nie transition) + sprzątanie do `.is-revealed`
+  po końcu — hover kart działa od razu po wejściu (wcześniej transition reveal
+  kradła transition karty i hover unosił tylko kreskę). Kaskada niemonotoniczna:
+  0/45/80/115ms; bez JS sekcje są widoczne (klasa `js` na `<html>`).
+- **Press feedback** (`emil-design-eng`): `:active { scale(.97) }` na przyciskach,
+  zakładkach, kafelkach Studia, burgerze i lightboksie; hover unosi, press wciska.
+- **Popover Studia wyglądu**: rośnie z przycisku (`transform-origin` prawy dolny róg,
+  `scale(.95)` + fade), nie ze środka. **Modal lightboxa** odwrotnie — środek jest
+  właściwy (wyjątek dla modali), wejście/wyjście symetryczne.
+- **Gesty** (`gestures`): drawer mobilny i lightbox domykają się pociągnięciem
+  (TRACK 1:1 bez transition, RELEASE po odległości **albo** prędkości,
+  rubber-band przy złej stronie, przyciski/link nie rozpoczynają gestu).
+  Strzałki ←/→ w lightboksie zmieniają zdjęcie **bez** animacji (powtarzalna akcja).
+- **Mobile** (`mobile-native`, `animation-performance`): wszystkie `:hover` za
+  `@media (hover:hover) and (pointer:fine)` (koniec z przyklejonym hoverem po tapie),
+  `touch-action: manipulation`, brak tap-highlight, inputy 16px (bez zoomu iOS),
+  safe-area (notch), ticker pauzuje na hover. Animowane tylko `transform`/`opacity`
+  — hover drawera nie robi już `padding-left` (layout co klatkę).
+- **Grafik**: panel miasta restartuje wejście przy każdej zmianie (wcześniej
+  animacja odpalała się raz, przy ładowaniu) — ale bez staggera wierszy:
+  zakładki to akcja powtarzalna, wiersze jadą razem z panelem.
+- **Karty dyscyplin**: duży numer-duch w konturze (`data-index` z JS) i kreska
+  akcentu na hover; kreska pod tytułami sekcji rośnie po reveal.
+
+Który skill za co odpowiada — tabela w sekcji „Skille do poprawy wizualnej” niżej.
+
 ### Testy
 
 ```bash
@@ -138,6 +174,38 @@ wersje w `skills-lock.json`):
 | `animation-performance` | wydajność animacji (transform/opacity, 60 fps, brak layout thrash) |
 | `mobile-native` | zachowania „jak w aplikacji”: arkusze, momentum, safe-area |
 | `gestures` | gesty: drag, swipe, pull-to-dismiss (Lightbox, `#mobileDrawer`) |
+
+### Skille do poprawy wizualnej i animacji — mapa na `site/`
+
+Własne (`skills/`, z opisami w [`skills/README.md`](skills/README.md)):
+
+| Skill | Rola przy wyglądzie strony |
+| --- | --- |
+| `reksio-fight-team` | fakty i struktura www31 — wygląd nigdy nie dopisuje danych (grafik/ceny = „do potwierdzenia") |
+| `strony-www` | szkielet one-page, design tokeny, RWD, checklisty interakcji w vanilla JS |
+| `motion-design` | router ruchu + kanoniczne tokeny (`TOKENY-RUCHU.md`); mówi, który skill włączyć i kiedy **nie** dokładać biblioteki |
+| `reksio-grafika-reklamowa` | motywy, koncepty logo SVG, typografia PL, efekty plakatowe (duchy napisów, numery) |
+| `reksio-animacje-2d` | keyframe CSS/SVG pod logo sting i napisy kinetyczne (głównie rolki, na stronie oszczędnie) |
+| `web-quality` | audyt a11y/SEO/wydajności przed publikacją (kontrast AA pilnuje też `npm test`) |
+| `browser-visual-testing` | testy w przeglądarce: viewporty, screenshoty, reduced-motion, regresja wizualna |
+
+Zewnętrzne Emila (zainstalowane wyżej; jak realnie użyte w `site/` — patrz sekcja
+„Animacje i dopracowanie wizualne”): `emil-design-eng` (press, origin popovera,
+niewidoczne detale), `animate` (czy animować, cel, krzywa/czas, wyjście),
+`choreograph` (hero lead/support/decoration, stagger, jedno wejście na kontener),
+`animation-performance` (tylko transform/opacity, zero layoutu w animacji),
+`mobile-native` (hover-gating, tap, safe-area, 16px inputy), `gestures`
+(drag-to-dismiss drawera i lightboxa).
+
+**Dostępne, ale NIE zainstalowane** (router w `skills/motion-design/SKILL.md`;
+doinstalowanie przez `npx skills add`, nigdy ręcznie): `frontend-design` i
+`web-design-guidelines` (kierunek wizualny/audyt UX od zera), `gsap-scrolltrigger`
+(pin/scrub/parallax przy scrollu — `www31` miało GSAP+Lenis; obecne `site/` celowo
+bez zależności, więc tylko gdy scroll ma „grać”), `kinetic-typography`,
+`svg-animations`, `lottie-animations`, `physics-spring-choreography` (dokładne
+springi), `find-animation-opportunities` / `improve-animations` /
+`review-animations` / `remove-animations` (sam audyt/plan, bez kodu),
+`apple-design`, `interrupt-ui`.
 
 ```bash
 # kolejne skille z tego pakietu (lista: npx skills find --owner emilkowalski)
