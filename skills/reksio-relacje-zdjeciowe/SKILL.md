@@ -12,7 +12,7 @@ metadata:
 Pipeline na **prawdziwych zdjęciach klubowych**: paczka zdjęć → selekcja →
 spójna obróbka → kolaż/poster/karuzela → podpis → eksport i archiwum.
 Fakty, zgody i czerwone linie: [`reksio-fight-team`](../reksio-fight-team/SKILL.md)
-oraz `references/FAKTY.md`. Logo, typografia i pojedynczy plakat:
+oraz `skills/reksio-fight-team/references/FAKTY.md`. Logo, typografia i pojedynczy plakat:
 [`reksio-grafika-reklamowa`](../reksio-grafika-reklamowa/SKILL.md). Wideo z tych
 samych ujęć: [`reksio-reels`](../reksio-reels/SKILL.md) /
 [`reksio-video-animacja`](../reksio-video-animacja/SKILL.md). Szczegółowy

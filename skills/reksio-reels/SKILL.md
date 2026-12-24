@@ -29,7 +29,7 @@ i media tylko zweryfikowane; szczegóły formatu w
 
 1. **Brief** — jeden cel rolki (nabór, zajęcia, walka, gratulacje z tytułem
    tylko jeśli zweryfikowany w FAKTY) i jeden hook. Daty/miejsca/ceny tylko
-   z `reksio-fight-team/references/FAKTY.md`.
+   z `skills/reksio-fight-team/references/FAKTY.md`.
 2. **Materiał** — prawdziwe klipy/zdjęcia klubu (`video-edit-master` do
    selekcji i przycięcia surowców z telefonu; `media-use`/`slideshow`
    HyperFrames dla zdjęć). Zero wygenerowanych „walk" udających autentyk.

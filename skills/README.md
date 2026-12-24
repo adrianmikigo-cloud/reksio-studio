@@ -30,13 +30,13 @@ Niewgrywane z pakietu z `01`: `program-nauczania`, `oficjalne-wydania` (poza zak
 
 ```bash
 # z GitHuba (z dowolnego projektu)
-npx skills add adrianmikigo-cloud/reksio
+npx skills add adrianmikigo-cloud/reksio-studio
 
 # tylko wybrane skille
-npx skills add adrianmikigo-cloud/reksio --skill reksio-fight-team --skill strony-www
+npx skills add adrianmikigo-cloud/reksio-studio --skill reksio-fight-team --skill strony-www
 
 # globalnie (dostępne we wszystkich projektach)
-npx skills add adrianmikigo-cloud/reksio -g
+npx skills add adrianmikigo-cloud/reksio-studio -g
 
 npx skills list    # lista zainstalowanych
 npx skills update  # aktualizacja do najnowszej wersji z GitHuba
@@ -70,12 +70,15 @@ skills/
 ├── strony-www/
 │   └── SKILL.md      # wymagane: frontmatter (name, description) + instrukcje
 ├── motion-design/
-│   └── SKILL.md
+│   ├── SKILL.md
+│   └── references/TOKENY-RUCHU.md
 ├── browser-visual-testing/
 │   └── SKILL.md
 ├── web-deploy/
 │   └── SKILL.md
-└── web-quality/
+├── web-quality/
+│   └── SKILL.md
+└── tresci-z-internetu/
     └── SKILL.md
 ```
 

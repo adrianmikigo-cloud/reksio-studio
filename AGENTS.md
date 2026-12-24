@@ -15,8 +15,11 @@ wyniki) oznaczaj „do potwierdzenia” — nigdy nie zgaduj.
 | Paczka | Gdzie | Rola przy Reksiu |
 | --- | --- | --- |
 | Własne (Kowalski Skills, tylko Reksio) | `skills/` | budowa strony, ruch, testy, audyt, deploy, treści z internetu — katalog: `skills/README.md` |
-| Emil Kowalski (podzbiór webowy) | `.claude/skills/` + `skills-lock.json` | design engineering i animacje, jak w `www02` |
-| Linki dla Claude Code / agentów | `.claude/skills/<własny>` → `../../skills/<własny>`, `.agents/skills/*` → jw./Emil | jedno źródło prawdy, bez duplikacji |
+| Emil Kowalski (podzbiór webowy) | `.claude/skills/` + `skills-lock.json` | design engineering i animacje, jak w `www02` — **stan: jeszcze nie zainstalowane** (patrz `README.md`) |
+| Linki dla Claude Code / agentów | `.claude/skills/<własny>` → `../../skills/<własny>`, `.agents/skills/*` → jw./Emil | jedno źródło prawdy, bez duplikacji — **stan: powstaną razem z pakietem Emila** |
+
+Mapa repo (co gdzie leży, instalacja, czego nie wgrywamy): `README.md`.
+Układ katalogów (`media/`, `site/`, `projects/`): `STRUKTURA.md`.
 
 Skilli spoza Reksia (growe, edukacyjne, książkowe, natywne) **nie instalujemy** —
 lista odrzuconych z uzasadnieniem: `README.md` (sekcja „Czego nie wgrywamy”).

@@ -28,7 +28,7 @@ na stronie/treściach do czasu dopisania go ze źródłem.
 | Facebook (oficjalny) | facebook.com/profile.php?id=100095186708608 | www03 |
 | Instagram | @reksio_fight_team | www03 |
 | Zdjęcia klubowe | 15 oryginalnych fotografii (z www03; 0 grafik AI) | www03, www31 |
-| Logo | znak dostarczony przez klub: czarno-czerwona tarcza z napisem REKSIO (`media/grafika/logo/zatwierdzone/RTLogo.jpg`) | użytkownik, 2026-12-19 |
+| Logo | znak dostarczony przez klub: czarno-czerwona tarcza z napisem REKSIO — plik **do wgrania** do `media/grafika/logo/zatwierdzone/RTLogo.jpg` (katalogu jeszcze nie ma) | użytkownik, 2026-12-19 |
 | Wzmiankowane turnieje/wyniki w materiałach | DFN, MP PZKb, Fight Mode 2, GROMDA | www03 |
 
 ## Historia wersji strony (kontekst, nie dane na stronę)
