@@ -1,0 +1,14 @@
+{
+  "name": "reksio-studio-site",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Strona REKSIO Fight Team (site/) — testy DOM, stylów i assetów",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/run.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  },
+  "license": "MIT"
+}

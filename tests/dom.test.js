@@ -1,0 +1,170 @@
+/**
+ * Testy DOM: strona (site/index.html) + wzornik (site/wzornik.html).
+ * Sprawdzają renderowanie z danych, interakcje, motywy i wybór logo.
+ */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { JSDOM } = require('jsdom');
+
+const SITE = path.join(__dirname, '..', 'site');
+
+function makeDom(htmlFile, { query = '', storage = {} } = {}) {
+  const dom = new JSDOM(fs.readFileSync(path.join(SITE, htmlFile), 'utf8'), {
+    runScripts: 'outside-only',
+    url: 'https://example.test/' + htmlFile + query,
+    pretendToBeVisual: true,
+  });
+  const { window } = dom;
+
+  window.matchMedia = () => ({
+    matches: false,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+  });
+  window.IntersectionObserver = class {
+    constructor(cb) {
+      this.cb = cb;
+    }
+    observe(el) {
+      this.cb([{ isIntersecting: true, target: el }], this);
+    }
+    unobserve() {}
+    disconnect() {}
+  };
+
+  Object.entries(storage).forEach(([key, value]) => window.localStorage.setItem(key, value));
+
+  const errors = [];
+  window.addEventListener('error', (event) => errors.push(String(event.message)));
+
+  const scripts = Array.from(window.document.querySelectorAll('script[src]')).map((s) => s.getAttribute('src'));
+  scripts.forEach((src) => {
+    if (!/^https?:/.test(src)) window.eval(fs.readFileSync(path.join(SITE, src), 'utf8'));
+  });
+  window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
+
+  return { window, document: window.document, errors };
+}
+
+const text = (node) => (node ? node.textContent.trim().replace(/\s+/g, ' ') : '');
+
+module.exports = (t) => {
+  /* ======================= strona ======================= */
+  const { window, document: d, errors } = makeDom('index.html');
+  const q = (sel) => d.querySelector(sel);
+  const qa = (sel) => Array.from(d.querySelectorAll(sel));
+
+  t.ok('strona: brak błędów JS', errors.length === 0, errors.join(' | '));
+  t.ok('hero h1 z danych', text(q('.hero__title')).includes('kickboxing'), text(q('.hero__title')));
+  t.eq('4 karty dyscyplin', qa('.card').length, 4);
+  t.eq('4 powody', qa('.why__item').length, 4);
+  t.eq('2 trenerzy', qa('.coach').length, 2);
+  t.eq('2 zakładki miast', qa('#scheduleTabs .tab').length, 2);
+  t.eq('galeria: pusty stan (brak zdjęć)', qa('.gallery__item').length, 0);
+  t.eq('3 karty kontaktu', qa('[data-render="venues"] .venue').length, 3);
+  t.eq('ticker ma treść', qa('.ticker__item').length >= 10, true);
+  t.all(
+    'wszystkie [data-field] wypełnione',
+    qa('[data-field]'),
+    (n) => n.textContent.trim().length > 0
+  );
+  t.all('wszystkie [data-render] wypełnione', qa('[data-render]'), (n) => n.children.length > 0);
+
+  // filtr miast
+  const tabs = qa('#scheduleTabs .tab');
+  tabs[1].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  t.eq('filtr: przełączenie na Starogard', text(q('.schedule__city')), 'Starogard Gdański');
+  tabs[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  t.eq('filtr: powrót na Skarszewy', text(q('.schedule__city')), 'Skarszewy');
+
+  // drawer
+  const burger = q('#burger');
+  const drawer = q('#mobileDrawer');
+  burger.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  t.ok('drawer: otwiera się', drawer.hidden === false && burger.getAttribute('aria-expanded') === 'true');
+  d.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  t.ok('drawer: Escape zamyka', drawer.hidden === true && burger.getAttribute('aria-expanded') === 'false');
+
+  // formularz (demo)
+  const form = q('#signupForm');
+  form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  t.eq('formularz: 3 błędy przy pustym', qa('.field__error').filter((e) => e.textContent.trim()).length, 3);
+  q('#f-name').value = 'Jan Kowalski';
+  q('#f-contact').value = 'jan@example.com';
+  q('#f-message').value = 'Chcę zapisać się na kickboxing w Skarszewach.';
+  form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  t.ok('formularz: komunikat demo (bez udawania wysyłki)', /nie została nigdzie wysłana|demonstracyjn/i.test(text(q('#formStatus'))), text(q('#formStatus')));
+
+  /* ======================= motywy + logo ======================= */
+  const html = d.documentElement;
+  t.eq('domyślny motyw', html.getAttribute('data-theme'), 'ring');
+  t.eq('domyślne logo', html.getAttribute('data-logo'), '01-tarcza');
+  t.eq('6 kafelków motywów', qa('#themeOptions .swatch').length, 6);
+  t.eq('5 wariantów logo', qa('#logoOptions .logo-opt').length, 5);
+  t.eq('panel wyglądu startowo ukryty', q('#studioPanel').hidden, true);
+
+  const studioToggle = q('#studioToggle');
+  studioToggle.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  t.ok(
+    'panel wyglądu: otwiera się z aria-expanded',
+    q('#studioPanel').hidden === false && studioToggle.getAttribute('aria-expanded') === 'true'
+  );
+
+  // wybór motywu
+  const reelsSwatch = qa('#themeOptions .swatch').find((b) => b.dataset.id === 'reels');
+  reelsSwatch.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  t.eq('motyw: klik ustawia data-theme', html.getAttribute('data-theme'), 'reels');
+  t.eq('motyw: zapis w localStorage', window.localStorage.getItem('reksio:theme'), 'reels');
+  t.eq('motyw: aria-pressed na wybranym', reelsSwatch.getAttribute('aria-pressed'), 'true');
+  t.eq('motyw: tylko jeden wybrany', qa('#themeOptions .swatch[aria-pressed="true"]').length, 1);
+
+  // wybór logo
+  const stempel = qa('#logoOptions .logo-opt').find((b) => b.dataset.id === '03-stempel');
+  stempel.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  t.eq('logo: klik ustawia data-logo', html.getAttribute('data-logo'), '03-stempel');
+  t.eq('logo: zapis w localStorage', window.localStorage.getItem('reksio:logo'), '03-stempel');
+  t.ok('logo: nawigacja podmieniona', q('#brandLogo').getAttribute('src') === 'assets/logo/logo-03-stempel.svg', q('#brandLogo').getAttribute('src'));
+  t.ok('logo: stopka podmieniona', q('#footerLogo').getAttribute('src') === 'assets/logo/logo-03-stempel.svg', q('#footerLogo').getAttribute('src'));
+  t.ok('logo: alt opisany', /REKSIO/.test(q('#brandLogo').getAttribute('alt')), q('#brandLogo').getAttribute('alt'));
+
+  // reset
+  q('#studioReset').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  t.ok(
+    'reset: wraca do domyślnych i czyści localStorage',
+    html.getAttribute('data-theme') === 'ring' &&
+      html.getAttribute('data-logo') === '01-tarcza' &&
+      window.localStorage.getItem('reksio:theme') === null
+  );
+
+  /* ======================= zapis przy starcie ======================= */
+  const restored = makeDom('index.html', { storage: { 'reksio:theme': 'paper', 'reksio:logo': '04-blok' } });
+  t.eq('start: motyw z localStorage', restored.document.documentElement.getAttribute('data-theme'), 'paper');
+  t.ok(
+    'start: logo z localStorage',
+    restored.document.querySelector('#brandLogo').getAttribute('src') === 'assets/logo/logo-04-blok.svg',
+    restored.document.querySelector('#brandLogo').getAttribute('src')
+  );
+
+  /* ======================= linki ?theme= / ?logo= ======================= */
+  const fromLink = makeDom('index.html', { query: '?theme=tatami&logo=05-pion' });
+  t.eq('link: ?theme=tatami działa', fromLink.document.documentElement.getAttribute('data-theme'), 'tatami');
+  t.eq('link: ?logo=05-pion działa', fromLink.document.documentElement.getAttribute('data-logo'), '05-pion');
+  const badLink = makeDom('index.html', { query: '?theme=nie-ma&logo=xxx' });
+  t.eq('link: nieznany motyw ignorowany', badLink.document.documentElement.getAttribute('data-theme'), 'ring');
+
+  /* ======================= wzornik ======================= */
+  const wz = makeDom('wzornik.html');
+  const w = (sel) => Array.from(wz.document.querySelectorAll(sel));
+  t.ok('wzornik: brak błędów JS', wz.errors.length === 0, wz.errors.join(' | '));
+  t.eq('wzornik: 5 kart logo', w('.wz-logo').length, 5);
+  t.eq('wzornik: każde logo na ciemnym i jasnym tle', w('.wz-logo__stage').length, 10);
+  t.eq('wzornik: 6 kart motywów', w('.wz-theme').length, 6);
+  t.eq('wzornik: karty motywów mają data-theme', w('.wz-theme[data-theme]').length, 6);
+  t.eq('wzornik: 6 kafelków tła', w('.wz-bg').length, 6);
+  t.eq('wzornik: kafelki tła mają warstwę .bg-layer', w('.wz-bg .bg-layer').length, 6);
+  t.eq('wzornik: linki „ustaw na stronie”', w('.wz-theme__apply[href^="index.html?theme="]').length, 6);
+};

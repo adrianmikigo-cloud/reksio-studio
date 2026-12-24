@@ -21,23 +21,60 @@ Stan na dziś: **`site/` istnieje (wersja 0.1 strony)**, katalogi `media/`
 (źródła) i `projects/` (realizacje) jeszcze nie — powstają przy pierwszym
 zadaniu produkcyjnym według [`STRUKTURA.md`](STRUKTURA.md).
 
-## Strona klubu (`site/`) — stan 0.1
+## Strona klubu (`site/`) — stan 0.2
 
-Statyczny one-page, zero zależności (bez frameworków i CDN poza Google Fonts),
-wszystkie treści renderowane z jednego pliku danych.
+Statyczny one-page + wzornik szaty graficznej, zero zależności w kodzie
+(bez frameworków; z zewnątrz tylko Google Fonts), wszystkie treści renderowane
+z jednego pliku danych.
 
 ```
 site/
-├── index.html              # 8 sekcji + nawigacja, drawer, lightbox, formularz
-├── css/style.css           # tokeny (kolory, typografia, TOKENY RUCHU) + komponenty + RWD
-├── js/data/club-data.js    # JEDNO źródło treści — fakty z FAKTY.md
-├── js/main.js              # renderowanie + interakcje (vanilla JS)
-└── assets/favicon.svg      # tymczasowy monogram „R" (do podmiany na logo klubu)
+├── index.html              # 8 sekcji + nawigacja, drawer, lightbox, formularz, Studio wyglądu
+├── wzornik.html            # wzornik szaty graficznej (noindex, roboczy)
+├── css/style.css           # struktura: tokeny (m.in. TOKENY RUCHU) + komponenty + RWD
+├── css/themes.css          # 6 motywów: paleta + tło (bez zmian układu)
+├── css/wzornik.css         # style wzornika
+├── js/data/club-data.js    # JEDNO źródło treści + konfiguracja wyglądu
+├── js/main.js              # renderowanie, interakcje, motyw/logo
+├── js/wzornik.js           # renderowanie wzornika
+└── assets/
+    ├── favicon.svg         # tymczasowy monogram „R"
+    └── logo/               # 5 konceptów logo (SVG, do zatwierdzenia)
 ```
 
 Sekcje: Hero → O klubie → Dyscypliny → Dlaczego REKSIO → Trenerzy → Grafik
 (Skarszewy / Starogard Gdański) → Galeria → Turnieje i media → Zapisy i kontakt
 → Stopka.
+
+### Szata graficzna (motywy + logo)
+
+Strona ma wbudowane **Studio wyglądu** (prawy dolny róg): 6 motywów i 5 konceptów
+logo, wybór zapisywany w `localStorage`. Motyw nadpisuje **tylko paletę i tło** —
+układ, typografia i tokeny ruchu zostają wspólne.
+
+| Motyw | Klimat | Kiedy używać |
+| --- | --- | --- |
+| `ring` | czerń + czerwień, siatka ringu | domyślny: strona, plakaty |
+| `tatami` | ciepły grafit, splot maty | trening, nabór, materiały o sali |
+| `spotlight` | scena, snop światła | zapowiedzi walk, plakaty galowe |
+| `reels` | gradient + poświata, gradientowy tytuł | rolki 9:16, Stories, okładki |
+| `ropes` | chłodny grafit, liny ringu | zestawienia, wyniki, „vs" |
+| `paper` | jasny „plakat" (logo na ciemnej płytce) | druk A4/A3, czytanie w słońcu |
+
+Logo — **koncepty, nie oficjalny znak** (oficjalny nadal czeka na wgranie):
+`01-tarcza`, `02-monogram`, `03-stempel`, `04-blok` (wordmark), `05-pion` (rolki 9:16).
+Wzornik z podglądami i zasadami: [`site/wzornik.html`](site/wzornik.html) oraz
+[`site/assets/logo/README.md`](site/assets/logo/README.md).
+
+Nowy motyw = jeden blok `[data-theme="nazwa"]` w `css/themes.css` z pełnym
+zestawem tokenów; test pilnuje kompletności i kontrastu WCAG AA.
+
+### Testy
+
+```bash
+npm install   # tylko jsdom (devDependency)
+npm test      # pełny zestaw: DOM, motywy, kontrast, tokeny, assety
+```
 
 **Co jest prawdziwe, a co czeka na klub:**
 

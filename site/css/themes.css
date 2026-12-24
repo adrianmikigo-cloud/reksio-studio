@@ -1,0 +1,318 @@
+/* ==========================================================================
+   REKSIO Fight Team — themes.css
+   Szaty graficzne (motywy). Każdy motyw nadpisuje WYŁĄCZNIE tokeny kolorów
+   + tło dekoracyjne; struktura, odstępy i tokeny ruchu są wspólne (style.css).
+
+   Użycie:  <html data-theme="ring">      (motyw)
+            <html data-logo="01-tarcza">   (wariant logo)
+
+   Zasada: motyw nie zmienia układu ani typografii — tylko paletę i tło.
+   Walory kontrastu pilnuje tests/contrast.test.js (WCAG AA dla tekstu).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   01 · ring — „Ring": czerń + czerwień (domyślny, bazowy)
+   -------------------------------------------------------------------------- */
+[data-theme="ring"] {
+  --bg: #0a0a0b;
+  --bg-soft: #101012;
+  --bg-card: #15151a;
+  --bg-card-hover: #1b1b22;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --text: #f4f4f5;
+  --text-muted: #a4a4b0;
+  --text-dim: #74747f;
+  --accent: #e63946;
+  --accent-hover: #f04552;
+  --accent-strong: #c1121f;
+  --accent-soft: rgba(230, 57, 70, 0.14);
+  --accent-line: rgba(230, 57, 70, 0.42);
+  --warn-bg: rgba(230, 176, 70, 0.1);
+  --warn-line: rgba(230, 176, 70, 0.35);
+  --warn-text: #f0c675;
+  --ok: #4ade80;
+  --err: #ff8a94;
+  --nav-bg: rgba(10, 10, 11, 0.86);
+  --overlay-bg: rgba(6, 6, 8, 0.72);
+  --lightbox-bg: rgba(4, 4, 6, 0.94);
+  --hover-wash: rgba(255, 255, 255, 0.05);
+  --input-bg: rgba(0, 0, 0, 0.35);
+  --input-bg-focus: rgba(0, 0, 0, 0.5);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --hero-top: #0c0c0f;
+  --hero-glow: rgba(230, 57, 70, 0.22);
+  --logo-plate: transparent;
+}
+
+[data-theme="ring"] .bg-layer {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 0%, var(--hero-glow), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+}
+
+/* --------------------------------------------------------------------------
+   02 · tatami — „Tatami": ciepły grafit + matowy splot
+   -------------------------------------------------------------------------- */
+[data-theme="tatami"] {
+  --bg: #12100e;
+  --bg-soft: #171411;
+  --bg-card: #1d1915;
+  --bg-card-hover: #241f1a;
+  --line: rgba(255, 244, 230, 0.09);
+  --line-strong: rgba(255, 244, 230, 0.2);
+  --text: #f6efe4;
+  --text-muted: #b3a695;
+  --text-dim: #82766a;
+  --accent: #e63946;
+  --accent-hover: #f04552;
+  --accent-strong: #c1121f;
+  --accent-soft: rgba(230, 57, 70, 0.16);
+  --accent-line: rgba(230, 57, 70, 0.45);
+  --warn-bg: rgba(230, 176, 70, 0.12);
+  --warn-line: rgba(230, 176, 70, 0.38);
+  --warn-text: #f2cc82;
+  --ok: #7ddc9b;
+  --err: #ff9aa2;
+  --nav-bg: rgba(18, 16, 14, 0.88);
+  --overlay-bg: rgba(10, 8, 6, 0.74);
+  --lightbox-bg: rgba(10, 8, 6, 0.95);
+  --hover-wash: rgba(255, 244, 230, 0.06);
+  --input-bg: rgba(0, 0, 0, 0.32);
+  --input-bg-focus: rgba(0, 0, 0, 0.46);
+  --grid-line: rgba(255, 244, 230, 0.045);
+  --hero-top: #14120f;
+  --hero-glow: rgba(230, 120, 70, 0.2);
+  --logo-plate: transparent;
+}
+
+[data-theme="tatami"] .bg-layer {
+  background-image:
+    radial-gradient(ellipse 65% 50% at 50% -5%, var(--hero-glow), transparent 72%),
+    repeating-linear-gradient(45deg, var(--grid-line) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-45deg, var(--grid-line) 0 2px, transparent 2px 9px);
+  background-size: 100% 100%, auto, auto;
+}
+
+/* --------------------------------------------------------------------------
+   03 · spotlight — „Reflektor": scena, mocny snop światła
+   -------------------------------------------------------------------------- */
+[data-theme="spotlight"] {
+  --bg: #050507;
+  --bg-soft: #09090c;
+  --bg-card: #101015;
+  --bg-card-hover: #17171e;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --text: #fafafa;
+  --text-muted: #a8a8b4;
+  --text-dim: #71717e;
+  --accent: #ff2d3d;
+  --accent-hover: #ff4756;
+  --accent-strong: #c81a2e;
+  --accent-soft: rgba(255, 45, 61, 0.14);
+  --accent-line: rgba(255, 45, 61, 0.45);
+  --warn-bg: rgba(255, 184, 77, 0.1);
+  --warn-line: rgba(255, 184, 77, 0.35);
+  --warn-text: #ffc978;
+  --ok: #56e08a;
+  --err: #ff8f99;
+  --nav-bg: rgba(5, 5, 7, 0.82);
+  --overlay-bg: rgba(3, 3, 5, 0.75);
+  --lightbox-bg: rgba(2, 2, 4, 0.95);
+  --hover-wash: rgba(255, 255, 255, 0.06);
+  --input-bg: rgba(255, 255, 255, 0.04);
+  --input-bg-focus: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --hero-top: #08080b;
+  --hero-glow: rgba(255, 45, 61, 0.3);
+  --logo-plate: transparent;
+}
+
+[data-theme="spotlight"] .bg-layer {
+  background-image:
+    radial-gradient(ellipse 55% 45% at 50% -8%, var(--hero-glow), transparent 68%),
+    radial-gradient(ellipse 90% 70% at 50% 120%, rgba(255, 255, 255, 0.05), transparent 70%),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 55%);
+}
+
+[data-theme="spotlight"] .hero__title {
+  text-shadow: 0 0 60px rgba(255, 45, 61, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   04 · reels — „Rolki": pionowy klip FB/IG, gradient + poświata
+   -------------------------------------------------------------------------- */
+[data-theme="reels"] {
+  --bg: #07060a;
+  --bg-soft: #0b0910;
+  --bg-card: #120f18;
+  --bg-card-hover: #191420;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --text: #f7f5fb;
+  --text-muted: #ada5bd;
+  --text-dim: #7a7290;
+  --accent: #ff2b4e;
+  --accent-hover: #ff4a67;
+  --accent-strong: #d31f45;
+  --accent-soft: rgba(255, 43, 78, 0.16);
+  --accent-line: rgba(255, 43, 78, 0.5);
+  --warn-bg: rgba(255, 183, 94, 0.11);
+  --warn-line: rgba(255, 183, 94, 0.36);
+  --warn-text: #ffcd8b;
+  --ok: #63e6a0;
+  --err: #ff93ae;
+  --nav-bg: rgba(7, 6, 10, 0.84);
+  --overlay-bg: rgba(4, 3, 7, 0.7);
+  --lightbox-bg: rgba(3, 2, 6, 0.95);
+  --hover-wash: rgba(255, 255, 255, 0.06);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-bg-focus: rgba(255, 255, 255, 0.09);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --hero-top: #0a0810;
+  --hero-glow: rgba(255, 43, 78, 0.32);
+  --logo-plate: transparent;
+}
+
+[data-theme="reels"] .bg-layer {
+  background-image:
+    radial-gradient(ellipse 60% 42% at 50% -10%, var(--hero-glow), transparent 70%),
+    radial-gradient(circle at 8% 28%, rgba(126, 45, 255, 0.24), transparent 45%),
+    radial-gradient(circle at 92% 62%, rgba(255, 43, 78, 0.2), transparent 45%);
+}
+
+/* Gradient w tytule — motyw „rolkowy" (klasyczny wygląd 9:16). */
+[data-theme="reels"] .hero__title {
+  background-image: linear-gradient(180deg, #ffffff 0%, #ffd9e0 55%, #ff2b4e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.06em;
+}
+
+[data-theme="reels"] .eyebrow {
+  color: #ffb3c1;
+}
+
+[data-theme="reels"] .eyebrow::before {
+  background: linear-gradient(90deg, #ff2b4e, #7e2dff);
+}
+
+/* --------------------------------------------------------------------------
+   05 · ropes — „Liny": chłodny grafit + poziome liny ringu
+   -------------------------------------------------------------------------- */
+[data-theme="ropes"] {
+  --bg: #0b0f12;
+  --bg-soft: #10161a;
+  --bg-card: #141b20;
+  --bg-card-hover: #1a232a;
+  --line: rgba(224, 240, 246, 0.09);
+  --line-strong: rgba(224, 240, 246, 0.2);
+  --text: #eef4f7;
+  --text-muted: #9fb0ba;
+  --text-dim: #6e818c;
+  --accent: #e63946;
+  --accent-hover: #f04552;
+  --accent-strong: #c1121f;
+  --accent-soft: rgba(230, 57, 70, 0.15);
+  --accent-line: rgba(230, 57, 70, 0.44);
+  --warn-bg: rgba(230, 176, 70, 0.11);
+  --warn-line: rgba(230, 176, 70, 0.36);
+  --warn-text: #eecd8b;
+  --ok: #5fdc9a;
+  --err: #ff9aa4;
+  --nav-bg: rgba(11, 15, 18, 0.87);
+  --overlay-bg: rgba(7, 10, 12, 0.74);
+  --lightbox-bg: rgba(5, 7, 9, 0.95);
+  --hover-wash: rgba(224, 240, 246, 0.06);
+  --input-bg: rgba(0, 0, 0, 0.3);
+  --input-bg-focus: rgba(0, 0, 0, 0.45);
+  --grid-line: rgba(224, 240, 246, 0.05);
+  --hero-top: #0d1216;
+  --hero-glow: rgba(230, 57, 70, 0.2);
+  --logo-plate: transparent;
+}
+
+[data-theme="ropes"] .bg-layer {
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% -5%, var(--hero-glow), transparent 72%),
+    repeating-linear-gradient(180deg, var(--grid-line) 0 2px, transparent 2px 46px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02), transparent 30%, transparent 70%, rgba(255, 255, 255, 0.02));
+}
+
+/* --------------------------------------------------------------------------
+   06 · paper — „Plakat": jasny motyw (wydruk, plakaty, czytanie w słońcu)
+   -------------------------------------------------------------------------- */
+[data-theme="paper"] {
+  --bg: #f4f0e8;
+  --bg-soft: #ece7dc;
+  --bg-card: #fbf8f2;
+  --bg-card-hover: #ffffff;
+  --line: rgba(22, 19, 17, 0.13);
+  --line-strong: rgba(22, 19, 17, 0.26);
+  --text: #161311;
+  --text-muted: #57514a;
+  --text-dim: #7b736a;
+  --accent: #c1121f;
+  --accent-hover: #d61a28;
+  --accent-strong: #a5151f;
+  --accent-soft: rgba(193, 18, 31, 0.1);
+  --accent-line: rgba(193, 18, 31, 0.4);
+  --warn-bg: rgba(176, 122, 20, 0.12);
+  --warn-line: rgba(176, 122, 20, 0.4);
+  --warn-text: #7c5510;
+  --ok: #1f7a45;
+  --err: #b3261e;
+  --nav-bg: rgba(244, 240, 232, 0.9);
+  --overlay-bg: rgba(22, 19, 17, 0.55);
+  --lightbox-bg: rgba(16, 14, 12, 0.93);
+  --hover-wash: rgba(22, 19, 17, 0.05);
+  --input-bg: rgba(255, 255, 255, 0.75);
+  --input-bg-focus: #ffffff;
+  --grid-line: rgba(22, 19, 17, 0.05);
+  --hero-top: #efe9dd;
+  --hero-glow: rgba(193, 18, 31, 0.14);
+  --logo-plate: #0a0a0b;
+}
+
+[data-theme="paper"] .bg-layer {
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% -5%, var(--hero-glow), transparent 70%),
+    repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 85% 85%, rgba(22, 19, 17, 0.045), transparent 45%);
+}
+
+/* Na jasnym tle logo leży na ciemnej płytce — nie odwracamy kolorów znaku. */
+[data-theme="paper"] .logo-plate {
+  background: var(--logo-plate);
+  padding: 5px 9px;
+  border-radius: 10px;
+}
+
+[data-theme="paper"] .hero__title,
+[data-theme="paper"] .section__title {
+  letter-spacing: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Wspólne: płynne przejście palety przy zmianie motywu
+   -------------------------------------------------------------------------- */
+body,
+.bg-layer,
+.nav,
+.card,
+.coach,
+.venue,
+.contact__form,
+.media__block,
+.schedule,
+.field input,
+.field select,
+.field textarea {
+  transition: background-color var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out),
+              color var(--dur-base) var(--ease-out);
+}

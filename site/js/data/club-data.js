@@ -237,6 +237,53 @@
       },
     },
 
+    // Szata graficzna: motywy (css/themes.css) i koncepty logo (assets/logo/).
+    // Kolejność = kolejność w Studio wyglądu i we wzorniku.
+    appearance: {
+      defaultTheme: 'ring',
+      defaultLogo: '01-tarcza',
+      themes: [
+        { id: 'ring', name: 'Ring', chips: ['#0a0a0b', '#15151a', '#e63946'] },
+        { id: 'tatami', name: 'Tatami', chips: ['#12100e', '#1d1915', '#e63946'] },
+        { id: 'spotlight', name: 'Reflektor', chips: ['#050507', '#101015', '#ff2d3d'] },
+        { id: 'reels', name: 'Rolki', chips: ['#07060a', '#120f18', '#ff2b4e'] },
+        { id: 'ropes', name: 'Liny', chips: ['#0b0f12', '#141b20', '#e63946'] },
+        { id: 'paper', name: 'Plakat', chips: ['#f4f0e8', '#fbf8f2', '#c1121f'] },
+      ],
+      logos: [
+        {
+          id: '01-tarcza',
+          name: 'Tarcza',
+          src: 'assets/logo/logo-01-tarcza.svg',
+          use: 'znak główny, plakaty, koszulki',
+        },
+        {
+          id: '02-monogram',
+          name: 'Monogram',
+          src: 'assets/logo/logo-02-monogram.svg',
+          use: 'favicon, avatar, ikona',
+        },
+        {
+          id: '03-stempel',
+          name: 'Stempel',
+          src: 'assets/logo/logo-03-stempel.svg',
+          use: 'avatar FB/IG (kadr okrągły)',
+        },
+        {
+          id: '04-blok',
+          name: 'Blok',
+          src: 'assets/logo/logo-04-blok.svg',
+          use: 'nagłówki rolek, stopki plakatów',
+        },
+        {
+          id: '05-pion',
+          name: 'Pion',
+          src: 'assets/logo/logo-05-pion.svg',
+          use: 'rolki 9:16, Stories, okładki',
+        },
+      ],
+    },
+
     footer: {
       note: 'Strona klubu REKSIO Fight Team Skarszewy.',
       // Logo klubu: plik do wgrania do media/grafika/logo/zatwierdzone/ (FAKTY.md).

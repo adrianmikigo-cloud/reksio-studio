@@ -3,10 +3,10 @@
 Konwencja katalogów dla strony i materiałów REKSIO Fight Team Skarszewy.
 Uzupełnienie [`AGENTS.md`](AGENTS.md).
 
-> **Stan obecny:** `skills/` + dokumentacja + **`site/` w wersji 0.1** (strona
-> one-page: `index.html`, `css/style.css`, `js/main.js`, `js/data/club-data.js`,
-> `assets/favicon.svg`). Katalogi `media/` i `projects/` jeszcze nie istnieją —
-> zakładamy je przy pierwszym zadaniu produkcyjnym (sesja zdjęciowa, rolka).
+> **Stan obecny:** `skills/` + dokumentacja + **`site/` w wersji 0.2** (strona
+> one-page, wzornik szaty graficznej, 6 motywów, 5 konceptów logo, testy w `tests/`).
+> Katalogi `media/` i `projects/` jeszcze nie istnieją — zakładamy je przy pierwszym
+> zadaniu produkcyjnym (sesja zdjęciowa, rolka).
 > Ten plik opisuje układ docelowy, żeby nie wymyślać go od zera przy każdym
 > projekcie.
 
@@ -28,10 +28,15 @@ reksio-studio/
 │   └── wideo/
 ├── site/                # strona klubu = to, co idzie na Pages (istnieje, v0.1)
 │   ├── index.html
-│   ├── css/style.css          # jedyny arkusz: tokeny + komponenty + RWD
-│   ├── js/data/club-data.js   # JEDNO źródło danych strony (wzorzec www31)
-│   ├── js/main.js             # renderowanie sekcji + interakcje
-│   └── assets/                # KOPIE deploy z media/ (webp/jpg) + favicon
+│   ├── css/style.css          # struktura: tokeny + komponenty + RWD
+│   ├── css/themes.css         # 6 motywów (paleta + tło), tylko tokeny
+│   ├── css/wzornik.css        # style strony wzornika
+│   ├── js/data/club-data.js   # JEDNO źródło danych + konfiguracja wyglądu
+│   ├── js/main.js             # renderowanie sekcji + interakcje + Studio wyglądu
+│   ├── js/wzornik.js          # renderowanie wzornika (logo, motywy, tła)
+│   ├── wzornik.html           # wzornik szaty graficznej (noindex, roboczy)
+│   └── assets/                # KOPIE deploy z media/ + logo/ + favicon
+├── tests/               # testy: npm test (jsdom + kontrast + assety)
 └── projects/            # realizacje jednorazowe (rolki, plakaty, relacje)
     └── <slug>/
         ├── OPIS.md      # wymagany: źródła, zgody, licencje, QA
