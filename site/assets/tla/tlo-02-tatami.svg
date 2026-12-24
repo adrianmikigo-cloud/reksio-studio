@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img"><defs>
+  <pattern id="weave" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="36" height="36" fill="none"/>
+    <path d="M0 0 V36" stroke="rgba(255,240,220,0.075)" stroke-width="3"/>
+    <path d="M18 0 V36" stroke="rgba(255,240,220,0.035)" stroke-width="2"/>
+  </pattern>
+  <radialGradient id="warm" cx="50%" cy="-5%" r="70%">
+    <stop offset="0%" stop-color="#e6834a" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#e6834a" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="base2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#181410"/>
+    <stop offset="100%" stop-color="#0e0c0a"/>
+  </linearGradient>
+</defs>
+<rect width="1080" height="1920" fill="url(#base2)"/>
+<rect width="1080" height="1920" fill="url(#weave)"/>
+<rect width="1080" height="1920" fill="url(#warm)"/></svg>

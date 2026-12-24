@@ -39,7 +39,8 @@ site/
 ├── js/wzornik.js           # renderowanie wzornika
 └── assets/
     ├── favicon.svg         # tymczasowy monogram „R"
-    └── logo/               # 5 konceptów logo (SVG, do zatwierdzenia)
+    ├── logo/               # 5 konceptów logo + wersje mono (SVG)
+    └── tla/                # 7 teł pod rolki 9:16 (SVG, 1080×1920)
 ```
 
 Sekcje: Hero → O klubie → Dyscypliny → Dlaczego REKSIO → Trenerzy → Grafik
@@ -63,8 +64,14 @@ układ, typografia i tokeny ruchu zostają wspólne.
 
 Logo — **koncepty, nie oficjalny znak** (oficjalny nadal czeka na wgranie):
 `01-tarcza`, `02-monogram`, `03-stempel`, `04-blok` (wordmark), `05-pion` (rolki 9:16).
+Każdy koncept ma wersje **mono white / mono black** (druk jednokolorowy, haft, grawer).
 Wzornik z podglądami i zasadami: [`site/wzornik.html`](site/wzornik.html) oraz
 [`site/assets/logo/README.md`](site/assets/logo/README.md).
+
+Tła pod rolki 9:16 (1080×1920, bez tekstu): `ring`, `tatami`, `reflektor`,
+`rolki`, `liny`, `plakat` + overlay siatki bezpieczeństwa —
+[`site/assets/tla/`](site/assets/tla/README.md). Górne i dolne 220 px zostają
+wolne pod interfejs Instagrama.
 
 Nowy motyw = jeden blok `[data-theme="nazwa"]` w `css/themes.css` z pełnym
 zestawem tokenów; test pilnuje kompletności i kontrastu WCAG AA.

@@ -35,7 +35,7 @@ reksio-studio/
 │   ├── js/main.js             # renderowanie sekcji + interakcje + Studio wyglądu
 │   ├── js/wzornik.js          # renderowanie wzornika (logo, motywy, tła)
 │   ├── wzornik.html           # wzornik szaty graficznej (noindex, roboczy)
-│   └── assets/                # KOPIE deploy z media/ + logo/ + favicon
+│   └── assets/                # KOPIE deploy z media/ + logo/ + tla/ + favicon
 ├── tests/               # testy: npm test (jsdom + kontrast + assety)
 └── projects/            # realizacje jednorazowe (rolki, plakaty, relacje)
     └── <slug>/

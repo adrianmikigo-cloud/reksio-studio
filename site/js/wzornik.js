@@ -134,10 +134,36 @@
     });
   }
 
+  /* ---------------- tła rolek 9:16 ---------------- */
+  function renderReels() {
+    const grid = qs('#reelGrid');
+    if (!grid || !data.appearance.reelBackgrounds) return;
+
+    data.appearance.reelBackgrounds.forEach((bg) => {
+      const card = el('figure', 'wz-reel');
+      const frame = el('div', 'wz-reel__frame');
+      const img = el('img');
+      img.src = bg.src;
+      img.alt = 'Tło rolki: ' + bg.name;
+      img.loading = 'lazy';
+      frame.appendChild(img);
+      card.appendChild(frame);
+
+      const caption = el('figcaption', 'wz-reel__caption');
+      caption.appendChild(el('strong', 'wz-reel__name', bg.name));
+      caption.appendChild(el('span', 'wz-reel__use', bg.use));
+      const file = el('code', 'wz-reel__file', bg.src.replace('assets/tla/', ''));
+      caption.appendChild(file);
+      card.appendChild(caption);
+      grid.appendChild(card);
+    });
+  }
+
   /* ---------------- start ---------------- */
   renderLogos();
   renderThemes();
   renderBackgrounds();
+  renderReels();
   const year = qs('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();

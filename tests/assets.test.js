@@ -68,6 +68,29 @@ module.exports = (t) => {
     (theme) => read('site/css/themes.css').includes(`[data-theme="${theme.id}"]`)
   );
 
+  /* ---------------- warianty mono + tła rolek ---------------- */
+  t.all(
+    'logo: każdy koncept ma wersje mono white i mono black',
+    appearance.logos.flatMap((logo) => ['white', 'black'].map((variant) => ({ id: logo.id, variant }))),
+    (x) => exists(`site/assets/logo/logo-${x.id}-mono-${x.variant}.svg`)
+  );
+
+  const reels = appearance.reelBackgrounds || [];
+  t.eq('tła rolek: 7 pozycji w danych', reels.length, 7);
+  t.all('tła rolek: pliki istnieją', reels, (bg) => exists('site/' + bg.src));
+  t.all('tła rolek: format 1080×1920', reels, (bg) => /viewBox="0 0 1080 1920"/.test(read('site/' + bg.src)));
+  t.all(
+    'tła rolek: bez tekstu, skryptów i filtrów',
+    reels,
+    (bg) => !/<text|<script|<filter|\son\w+\s*=/.test(read('site/' + bg.src))
+  );
+  t.ok('tła rolek: README opisuje strefy bezpieczne', /220/.test(read('site/assets/tla/README.md')));
+  t.all(
+    'logo: wersje mono są liniowe (stroke, bez mask)',
+    ['01-tarcza', '02-monogram', '03-stempel'],
+    (id) => /stroke-width/.test(read(`site/assets/logo/logo-${id}-mono-white.svg`)) && !/<mask/.test(read(`site/assets/logo/logo-${id}-mono-white.svg`))
+  );
+
   /* ---------------- odwołania do assetów ---------------- */
   const html = read('site/index.html');
   const wzornik = read('site/wzornik.html');
