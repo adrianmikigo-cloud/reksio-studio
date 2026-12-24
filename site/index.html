@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-theme="ring" data-logo="01-tarcza">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,15 +21,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <script>
+    /* Motyw i logo z localStorage — ustawiane przed pierwszym renderowaniem. */
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem("reksio:theme");
+        var logo = localStorage.getItem("reksio:logo");
+        if (theme) root.setAttribute("data-theme", theme);
+        if (logo) root.setAttribute("data-logo", logo);
+      } catch (e) { /* tryb prywatny — zostają wartości domyślne */ }
+    })();
+  </script>
 </head>
 <body>
+  <div class="bg-layer" aria-hidden="true"></div>
   <a class="skip-link" href="#start">Przejdź do treści</a>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <div class="nav__inner container">
       <a class="brand" href="#start" aria-label="REKSIO Fight Team — strona główna">
-        <span class="brand__mark" aria-hidden="true">R</span>
+        <span class="logo-plate">
+          <img class="brand__logo" id="brandLogo" src="assets/logo/logo-01-tarcza.svg"
+               alt="REKSIO Fight Team" width="104" height="120">
+        </span>
         <span class="brand__text">
           <span class="brand__name">REKSIO</span>
           <span class="brand__sub">Fight Team</span>
@@ -246,7 +263,10 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <span class="brand__mark" aria-hidden="true">R</span>
+        <span class="logo-plate">
+          <img class="footer__logo" id="footerLogo" src="assets/logo/logo-01-tarcza.svg"
+               alt="REKSIO Fight Team" width="104" height="120">
+        </span>
         <p class="footer__name" data-field="club.fullName"></p>
         <p class="footer__note" data-field="footer.note"></p>
       </div>
@@ -280,6 +300,29 @@
       <figcaption id="lbCaption"></figcaption>
     </figure>
     <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Następne zdjęcie">›</button>
+  </div>
+
+  <!-- ============ STUDIO WYGLĄDU (motyw + logo) ============ -->
+  <div class="studio" id="studio">
+    <button class="studio__toggle" id="studioToggle" type="button"
+            aria-expanded="false" aria-controls="studioPanel">
+      <span class="studio__dot" aria-hidden="true"></span> Wygląd
+    </button>
+    <div class="studio__panel" id="studioPanel" hidden>
+      <div class="studio__group">
+        <p class="studio__label" id="themeLabel">Motyw</p>
+        <div class="swatches" id="themeOptions" role="group" aria-labelledby="themeLabel"></div>
+      </div>
+      <div class="studio__group">
+        <p class="studio__label" id="logoLabel">Logo</p>
+        <div class="logo-options" id="logoOptions" role="group" aria-labelledby="logoLabel"></div>
+      </div>
+      <button class="studio__reset" id="studioReset" type="button">Przywróć domyślne</button>
+      <p class="studio__hint">
+        Wybór zapisuje się w tej przeglądarce (localStorage). Logo to koncepty
+        do zatwierdzenia przez klub — patrz <a href="wzornik.html">wzornik</a>.
+      </p>
+    </div>
   </div>
 
   <noscript>

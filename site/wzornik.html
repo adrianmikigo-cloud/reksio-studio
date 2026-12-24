@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="ring">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szata graficzna — wzornik roboczy | REKSIO Fight Team</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/wzornik.css">
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <header class="wz-head">
+    <div class="container">
+      <p class="wz-eyebrow">Wzornik roboczy · do zatwierdzenia</p>
+      <h1 class="wz-title">Szata graficzna REKSIO</h1>
+      <p class="wz-lead">
+        5 konceptów logo i 6 motywów kolorystyczno-tłowych. Wszystko jest
+        <strong>propozycją</strong> — oficjalny znak klubu (czarno-czerwona tarcza,
+        dostarczona przez klub) nie został jeszcze wgrany, więc żaden wariant
+        poniżej nie jest znakiem oficjalnym.
+      </p>
+      <div class="wz-actions">
+        <a class="btn btn--primary btn--sm" href="index.html">Zobacz stronę</a>
+        <a class="btn btn--ghost btn--sm" href="index.html#grafik">Grafik</a>
+      </div>
+      <p class="wz-note">
+        Wybór motywu i logo jest na stronie w panelu „Wygląd” (prawy dolny róg),
+        zapisuje się w przeglądarce. Klik w kartę motywu poniżej ustawia go na stronie.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ LOGO ============ -->
+    <section class="wz-section">
+      <div class="container">
+        <h2 class="wz-h2">1 · Logo — koncepty</h2>
+        <p class="wz-sub">
+          Monogram „R” jest rysowany ścieżkami (nie fontem), więc skaluje się bez
+          zniekształceń. Każdy wariant ma inne zastosowanie — nie „jeden lepszy”.
+        </p>
+        <div class="wz-logos" id="logoGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ MOTYWY ============ -->
+    <section class="wz-section wz-section--soft">
+      <div class="container">
+        <h2 class="wz-h2">2 · Motywy (szaty graficzne)</h2>
+        <p class="wz-sub">
+          Motyw zmienia tylko paletę i tło — układ, typografia i tokeny ruchu
+          zostają wspólne. Podgląd poniżej to prawdziwe tokeny z
+          <code>css/themes.css</code>, nie obrazek.
+        </p>
+        <div class="wz-themes" id="themeGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ TŁA ============ -->
+    <section class="wz-section">
+      <div class="container">
+        <h2 class="wz-h2">3 · Tła</h2>
+        <p class="wz-sub">
+          Wzory tła w klimacie klubu: ring, tatami, reflektor, gradient rolek,
+          liny ringu, papier plakatu. Dekoracyjne — nigdy nie przenoszą treści.
+        </p>
+        <div class="wz-bgs" id="bgGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ ZASADY ============ -->
+    <section class="wz-section wz-section--soft">
+      <div class="container">
+        <h2 class="wz-h2">4 · Zasady użycia</h2>
+        <div class="wz-rules">
+          <article class="wz-rule">
+            <h3>Logo</h3>
+            <ul>
+              <li>Min. wysokość: 24 px (monogram, stempel), 32 px (tarcza), 28 px (pion); wordmark min. 120 px szerokości.</li>
+              <li>Pole ochronne: 1/4 wysokości znaku z każdej strony.</li>
+              <li>Na jasnym tle — ciemna płytka (<code>.logo-plate</code>), bez odwracania kolorów.</li>
+              <li>Nie rozciągaj, nie obracaj, nie dodawaj cieni ani gradientów.</li>
+              <li>Do zatwierdzenia przez klub — do tego czasu nie publikować jako logo oficjalne.</li>
+            </ul>
+          </article>
+          <article class="wz-rule">
+            <h3>Kolory</h3>
+            <ul>
+              <li>Akcent: czerwień <code>#e63946</code> (warianty mocniejsze: <code>#ff2d3d</code>, <code>#ff2b4e</code>, <code>#c1121f</code> — zależnie od motywu).</li>
+              <li>Baza: czerń/grafit; jasny wariant tylko w motywie „Plakat”.</li>
+              <li>Tekst na tle: kontrast ≥ 4.5:1 (pilnuje <code>tests/contrast.test.js</code>).</li>
+              <li>Jeden akcent na sekcję — bez tęczy.</li>
+            </ul>
+          </article>
+          <article class="wz-rule">
+            <h3>Który motyw kiedy</h3>
+            <ul>
+              <li><strong>Ring</strong> — domyślny, strona i plakaty.</li>
+              <li><strong>Tatami</strong> — materiały o sali, treningu, naborze.</li>
+              <li><strong>Reflektor</strong> — zapowiedzi walk, galowe plakaty.</li>
+              <li><strong>Rolki</strong> — 9:16 FB/IG Reels, Stories, okładki.</li>
+              <li><strong>Liny</strong> — zestawienia, wyniki, grafiki „vs”.</li>
+              <li><strong>Plakat</strong> — druk, wydruk A4/A3, czytanie w słońcu.</li>
+            </ul>
+          </article>
+          <article class="wz-rule">
+            <h3>Czego nie robimy</h3>
+            <ul>
+              <li>Nie generujemy zdjęć „z klubu” i nie podpisujemy grafik jako autentyk.</li>
+              <li>Nie zmieniamy faktów (grafik, ceny, adresy, wyniki) w imię wyglądu.</li>
+              <li>Nie używamy cudzych znaków (PZKb, GROMDA itp.) jako własnych.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wz-foot">
+    <div class="container wz-foot__inner">
+      <p>Wzornik roboczy · <span id="year">2026</span> · dane w <code>js/data/club-data.js</code></p>
+      <a href="index.html">← Strona klubu</a>
+    </div>
+  </footer>
+
+  <script src="js/data/club-data.js"></script>
+  <script src="js/wzornik.js"></script>
+</body>
+</html>

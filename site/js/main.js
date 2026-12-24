@@ -472,6 +472,185 @@
     });
   }
 
+  /* ---------------- wygląd: motyw + logo ---------------- */
+
+  const STORE_THEME = 'reksio:theme';
+  const STORE_LOGO = 'reksio:logo';
+
+  function readStore(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return null; // tryb prywatny / brak dostępu
+    }
+  }
+
+  function writeStore(key, value) {
+    try {
+      if (value) window.localStorage.setItem(key, value);
+      else window.localStorage.removeItem(key);
+    } catch (e) {
+      /* zapis niemożliwy — wybór działa do przeładowania */
+    }
+  }
+
+  function findTheme(id) {
+    const list = data.appearance.themes;
+    return list.find((t) => t.id === id) || list.find((t) => t.id === data.appearance.defaultTheme);
+  }
+
+  function findLogo(id) {
+    const list = data.appearance.logos;
+    return list.find((l) => l.id === id) || list.find((l) => l.id === data.appearance.defaultLogo);
+  }
+
+  function currentThemeId() {
+    return document.documentElement.getAttribute('data-theme') || data.appearance.defaultTheme;
+  }
+
+  function currentLogoId() {
+    return document.documentElement.getAttribute('data-logo') || data.appearance.defaultLogo;
+  }
+
+  function applyTheme(id, persist) {
+    const theme = findTheme(id);
+    if (!theme) return;
+    document.documentElement.setAttribute('data-theme', theme.id);
+    if (persist) writeStore(STORE_THEME, theme.id);
+    syncPressed();
+  }
+
+  function applyLogo(id, persist) {
+    const logo = findLogo(id);
+    if (!logo) return;
+    document.documentElement.setAttribute('data-logo', logo.id);
+    qsa('.brand__logo, .footer__logo').forEach((img) => {
+      img.src = logo.src;
+      img.alt = 'REKSIO Fight Team — logo ' + logo.name.toLowerCase();
+    });
+    if (persist) writeStore(STORE_LOGO, logo.id);
+    syncPressed();
+  }
+
+  function syncPressed() {
+    const theme = currentThemeId();
+    const logo = currentLogoId();
+    qsa('#themeOptions .swatch').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.id === theme ? 'true' : 'false');
+    });
+    qsa('#logoOptions .logo-opt').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.id === logo ? 'true' : 'false');
+    });
+  }
+
+  function renderStudio() {
+    const themesBox = qs('#themeOptions');
+    const logosBox = qs('#logoOptions');
+
+    if (themesBox) {
+      data.appearance.themes.forEach((theme) => {
+        const btn = el('button', 'swatch');
+        btn.type = 'button';
+        btn.dataset.id = theme.id;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.title = 'Motyw: ' + theme.name;
+        const chips = el('span', 'swatch__chips');
+        chips.setAttribute('aria-hidden', 'true');
+        theme.chips.forEach((color) => {
+          const chip = el('span', 'swatch__chip');
+          chip.style.backgroundColor = color; // wartości z club-data (paleta motywu)
+          chips.appendChild(chip);
+        });
+        btn.appendChild(chips);
+        btn.appendChild(el('span', 'swatch__name', theme.name));
+        btn.addEventListener('click', () => applyTheme(theme.id, true));
+        themesBox.appendChild(btn);
+      });
+    }
+
+    if (logosBox) {
+      data.appearance.logos.forEach((logo) => {
+        const btn = el('button', 'logo-opt');
+        btn.type = 'button';
+        btn.dataset.id = logo.id;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.title = logo.name + ' — ' + logo.use;
+        btn.setAttribute('aria-label', 'Logo: ' + logo.name + ' (' + logo.use + ')');
+        const img = el('img');
+        img.src = logo.src;
+        img.alt = logo.name;
+        img.loading = 'lazy';
+        btn.appendChild(img);
+        btn.addEventListener('click', () => applyLogo(logo.id, true));
+        logosBox.appendChild(btn);
+      });
+    }
+  }
+
+  function initStudio() {
+    const toggle = qs('#studioToggle');
+    const panel = qs('#studioPanel');
+    const reset = qs('#studioReset');
+
+    // Linki ze wzornika: index.html?theme=reels / ?logo=03-stempel
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const wantedTheme = params.get('theme');
+      const wantedLogo = params.get('logo');
+      if (wantedTheme && data.appearance.themes.some((t) => t.id === wantedTheme)) {
+        applyTheme(wantedTheme, true);
+      }
+      if (wantedLogo && data.appearance.logos.some((l) => l.id === wantedLogo)) {
+        applyLogo(wantedLogo, true);
+      }
+    } catch (e) {
+      /* brak URLSearchParams — pomijamy */
+    }
+
+    // Stan zapisany w przeglądarce (atrybuty ustawia skrypt w <head>).
+    applyTheme(currentThemeId(), false);
+    applyLogo(currentLogoId(), false);
+    applyTheme(readStore(STORE_THEME) || currentThemeId(), false);
+    applyLogo(readStore(STORE_LOGO) || currentLogoId(), false);
+
+    renderStudio();
+    syncPressed();
+
+    if (!toggle || !panel) return;
+
+    function setOpen(open) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+      if (open) {
+        const first = panel.querySelector('button');
+        if (first) first.focus();
+      }
+    }
+
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (panel.hidden) return;
+      if (!event.target.closest('#studio')) setOpen(false);
+    });
+
+    if (reset) {
+      reset.addEventListener('click', () => {
+        writeStore(STORE_THEME, null);
+        writeStore(STORE_LOGO, null);
+        applyTheme(data.appearance.defaultTheme, false);
+        applyLogo(data.appearance.defaultLogo, false);
+      });
+    }
+  }
+
   /* ---------------- nawigacja ---------------- */
 
   function initNav() {
@@ -557,6 +736,7 @@
     renderVenues();
     renderActivityOptions();
     initForm();
+    initStudio();
     initNav();
     initReveal();
 
