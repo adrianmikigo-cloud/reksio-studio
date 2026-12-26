@@ -1079,6 +1079,42 @@
     }
   }
 
+  /* ---------------- aktywny link w menu (scrollspy) ---------------- */
+
+  function initScrollspy() {
+    if (!('IntersectionObserver' in window)) return;
+    const links = qsa(
+      '.nav__links a[href^="#"], .drawer__panel a[href^="#"], .footer__nav a[href^="#"]'
+    );
+    if (!links.length) return;
+    const byId = {};
+    links.forEach((a) => {
+      const id = a.getAttribute('href').slice(1);
+      if (!byId[id]) byId[id] = [];
+      byId[id].push(a);
+    });
+    const sections = Object.keys(byId)
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    function setActive(id) {
+      Object.keys(byId).forEach((key) => {
+        byId[key].forEach((a) => a.classList.toggle('is-active', key === id));
+      });
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+    );
+    sections.forEach((section) => io.observe(section));
+  }
+
   /* ---------------- nawigacja ---------------- */
 
   function initNav() {
@@ -1233,6 +1269,7 @@
     initForm();
     initStudio();
     initNav();
+    initScrollspy();
     initReveal();
 
     const year = qs('#year');

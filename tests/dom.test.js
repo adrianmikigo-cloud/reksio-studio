@@ -122,7 +122,7 @@ module.exports = (t) => {
   t.eq('domyślne logo (oficjalne klubu)', html.getAttribute('data-logo'), '06-oficjalne');
   t.eq('domyślny układ (zdjęcie hero na górze)', html.getAttribute('data-layout'), 'photo');
   t.eq('domyślna czcionka (Oswald)', html.getAttribute('data-font'), 'oswald');
-  t.eq('6 kafelków motywów', qa('#themeOptions .swatch').length, 6);
+  t.eq('10 kafelków motywów', qa('#themeOptions .swatch').length, 10);
   t.eq('brak wyboru logo w panelu (tylko oficjalny znak klubu)', qa('#logoOptions .logo-opt').length, 0);
   t.eq('panel wyglądu startowo ukryty', q('#studioPanel').hidden, true);
 
@@ -194,11 +194,11 @@ module.exports = (t) => {
   t.ok('wzornik: brak błędów JS', wz.errors.length === 0, wz.errors.join(' | '));
   t.eq('wzornik: tylko karta oficjalnego logo klubu', w('.wz-logo').length, 1);
   t.eq('wzornik: logo na ciemnym i jasnym tle', w('.wz-logo__stage').length, 2);
-  t.eq('wzornik: 6 kart motywów', w('.wz-theme').length, 6);
-  t.eq('wzornik: karty motywów mają data-theme', w('.wz-theme[data-theme]').length, 6);
-  t.eq('wzornik: 6 kafelków tła', w('.wz-bg').length, 6);
-  t.eq('wzornik: kafelki tła mają warstwę .bg-layer', w('.wz-bg .bg-layer').length, 6);
-  t.eq('wzornik: linki „ustaw na stronie”', w('.wz-theme__apply[href^="index.html?theme="]').length, 6);
+  t.eq('wzornik: 10 kart motywów', w('.wz-theme').length, 10);
+  t.eq('wzornik: karty motywów mają data-theme', w('.wz-theme[data-theme]').length, 10);
+  t.eq('wzornik: 10 kafelków tła', w('.wz-bg').length, 10);
+  t.eq('wzornik: kafelki tła mają warstwę .bg-layer', w('.wz-bg .bg-layer').length, 10);
+  t.eq('wzornik: linki „ustaw na stronie”', w('.wz-theme__apply[href^="index.html?theme="]').length, 10);
   t.eq('wzornik: 7 teł rolek 9:16', w('.wz-reel').length, 7);
   t.all('wzornik: tła rolek mają obrazek z assets/tla', w('.wz-reel img'), (img) => (img.getAttribute('src') || '').startsWith('assets/tla/'));
   t.eq('wzornik: numeracja sekcji — 5 · Zasady użycia', (wz.document.querySelectorAll('.wz-h2')[4] || {}).textContent, '5 · Zasady użycia');

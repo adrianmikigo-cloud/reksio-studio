@@ -95,7 +95,7 @@ module.exports = (t) => {
   const ids = Object.keys(themes);
 
   /* ---- 1. kompletność motywów ---- */
-  t.eq('motywy: 6 zdefiniowanych', ids.length, 6);
+  t.eq('motywy: 10 zdefiniowanych', ids.length, 10);
   t.all('motywy: każdy definiuje pełny zestaw tokenów', ids.flatMap((id) => REQUIRED_TOKENS.map((tok) => ({ id, tok }))), (x) => Boolean(themes[x.id][x.tok]));
   t.all(
     'motywy: nie nadpisują układu ani typografii',

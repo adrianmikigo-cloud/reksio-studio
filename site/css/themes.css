@@ -299,6 +299,188 @@
 }
 
 /* --------------------------------------------------------------------------
+   07 · klatka — \u201eKlatka\u201d: siatka oktagonu + żarzący akcent
+   -------------------------------------------------------------------------- */
+[data-theme="klatka"] {
+  --bg: #0a0e12;
+  --bg-soft: #0e141a;
+  --bg-card: #121a21;
+  --bg-card-hover: #182228;
+  --line: rgba(200, 225, 238, 0.1);
+  --line-strong: rgba(200, 225, 238, 0.2);
+  --text: #edf3f7;
+  --text-muted: #9db4c0;
+  --text-dim: #6d8494;
+  --accent: #ff5a1f;
+  --accent-hover: #ff7438;
+  --accent-strong: #c53d08;
+  --accent-soft: rgba(255, 90, 31, 0.14);
+  --accent-line: rgba(255, 90, 31, 0.45);
+  --warn-bg: rgba(230, 176, 70, 0.1);
+  --warn-line: rgba(230, 176, 70, 0.35);
+  --warn-text: #f0c675;
+  --ok: #4ade80;
+  --err: #ff9a8a;
+  --nav-bg: rgba(10, 14, 18, 0.88);
+  --overlay-bg: rgba(6, 9, 12, 0.74);
+  --lightbox-bg: rgba(4, 6, 8, 0.95);
+  --hover-wash: rgba(255, 255, 255, 0.05);
+  --input-bg: rgba(0, 0, 0, 0.35);
+  --input-bg-focus: rgba(0, 0, 0, 0.5);
+  --grid-line: rgba(190, 220, 235, 0.07);
+  --hero-top: #0d1319;
+  --hero-glow: rgba(255, 90, 31, 0.22);
+  --logo-plate: transparent;
+}
+
+[data-theme="klatka"] .bg-layer {
+  background-image:
+    radial-gradient(ellipse 70% 52% at 50% -5%, var(--hero-glow), transparent 72%),
+    repeating-linear-gradient(45deg, var(--grid-line) 0 2px, transparent 2px 22px),
+    repeating-linear-gradient(-45deg, var(--grid-line) 0 2px, transparent 2px 22px),
+    radial-gradient(ellipse 90% 60% at 50% 115%, rgba(160, 200, 220, 0.05), transparent 70%);
+}
+
+/* --------------------------------------------------------------------------
+   08 · beton — \u201eBeton\u201d: jasny industrial, płyty i spoiny
+   -------------------------------------------------------------------------- */
+[data-theme="beton"] {
+  --bg: #d8d5cf;
+  --bg-soft: #cbc8c1;
+  --bg-card: #e4e1da;
+  --bg-card-hover: #efece6;
+  --line: rgba(23, 24, 26, 0.16);
+  --line-strong: rgba(23, 24, 26, 0.3);
+  --text: #17181a;
+  --text-muted: #54524d;
+  --text-dim: #767168;
+  --accent: #b91c1c;
+  --accent-hover: #c22424;
+  --accent-strong: #8f1616;
+  --accent-soft: rgba(185, 28, 28, 0.1);
+  --accent-line: rgba(185, 28, 28, 0.38);
+  --warn-bg: rgba(176, 122, 20, 0.14);
+  --warn-line: rgba(176, 122, 20, 0.45);
+  --warn-text: #6e4a0c;
+  --ok: #1f7a45;
+  --err: #b3261e;
+  --nav-bg: rgba(216, 213, 207, 0.9);
+  --overlay-bg: rgba(23, 24, 26, 0.55);
+  --lightbox-bg: rgba(16, 17, 19, 0.93);
+  --hover-wash: rgba(23, 24, 26, 0.05);
+  --input-bg: rgba(255, 255, 255, 0.7);
+  --input-bg-focus: #ffffff;
+  --grid-line: rgba(23, 24, 26, 0.07);
+  --hero-top: #cfccc4;
+  --hero-glow: rgba(185, 28, 28, 0.16);
+  --logo-plate: transparent;
+}
+
+[data-theme="beton"] .bg-layer {
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% -5%, var(--hero-glow), transparent 70%),
+    linear-gradient(var(--grid-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--grid-line) 2px, transparent 2px),
+    repeating-linear-gradient(0deg, rgba(23, 24, 26, 0.035) 0 1px, transparent 1px 5px),
+    radial-gradient(circle at 12% 78%, rgba(23, 24, 26, 0.05), transparent 42%),
+    radial-gradient(circle at 88% 30%, rgba(23, 24, 26, 0.04), transparent 40%);
+  background-size: 100% 100%, 100% 220px, 220px 100%, auto, 100% 100%, 100% 100%;
+}
+
+/* --------------------------------------------------------------------------
+   09 · zloto — \u201eZłota gala\u201d: czerń, złoto, snopy reflektorów
+   -------------------------------------------------------------------------- */
+[data-theme="zloto"] {
+  --bg: #0a0906;
+  --bg-soft: #100e08;
+  --bg-card: #171410;
+  --bg-card-hover: #1f1a13;
+  --line: rgba(247, 241, 224, 0.1);
+  --line-strong: rgba(247, 241, 224, 0.2);
+  --text: #f7f1e0;
+  --text-muted: #b3a48c;
+  --text-dim: #85765e;
+  --accent: #d4af37;
+  --accent-hover: #e3c15e;
+  --accent-strong: #8a6d1f;
+  --accent-soft: rgba(212, 175, 55, 0.13);
+  --accent-line: rgba(212, 175, 55, 0.42);
+  --warn-bg: rgba(212, 175, 55, 0.1);
+  --warn-line: rgba(212, 175, 55, 0.35);
+  --warn-text: #f0d48a;
+  --ok: #7ddc9b;
+  --err: #ff9aa2;
+  --nav-bg: rgba(10, 9, 6, 0.88);
+  --overlay-bg: rgba(8, 7, 4, 0.74);
+  --lightbox-bg: rgba(5, 4, 2, 0.95);
+  --hover-wash: rgba(255, 240, 200, 0.05);
+  --input-bg: rgba(0, 0, 0, 0.4);
+  --input-bg-focus: rgba(0, 0, 0, 0.55);
+  --grid-line: rgba(212, 175, 55, 0.05);
+  --hero-top: #0d0b07;
+  --hero-glow: rgba(212, 175, 55, 0.24);
+  --logo-plate: transparent;
+}
+
+[data-theme="zloto"] .bg-layer {
+  background-image:
+    radial-gradient(ellipse 65% 48% at 50% -8%, var(--hero-glow), transparent 70%),
+    repeating-conic-gradient(from -90deg at 50% -18%, rgba(212, 175, 55, 0.05) 0deg 5deg, transparent 5deg 11deg),
+    radial-gradient(ellipse 90% 55% at 50% 115%, rgba(212, 175, 55, 0.05), transparent 70%);
+}
+
+[data-theme="zloto"] .hero__title {
+  text-shadow: 0 0 70px rgba(212, 175, 55, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   10 · neon — \u201eNeon\u201d: nocny klub, neonowy róż i cyjan
+   -------------------------------------------------------------------------- */
+[data-theme="neon"] {
+  --bg: #0b0614;
+  --bg-soft: #120a20;
+  --bg-card: #1a0f2b;
+  --bg-card-hover: #22153a;
+  --line: rgba(240, 230, 255, 0.1);
+  --line-strong: rgba(240, 230, 255, 0.22);
+  --text: #f4efff;
+  --text-muted: #b3a6d6;
+  --text-dim: #7e71a3;
+  --accent: #ff2e88;
+  --accent-hover: #ff5aa3;
+  --accent-strong: #c2185f;
+  --accent-soft: rgba(255, 46, 136, 0.14);
+  --accent-line: rgba(255, 46, 136, 0.45);
+  --warn-bg: rgba(255, 184, 77, 0.1);
+  --warn-line: rgba(255, 184, 77, 0.35);
+  --warn-text: #ffc978;
+  --ok: #4ade80;
+  --err: #ff8fb3;
+  --nav-bg: rgba(11, 6, 20, 0.86);
+  --overlay-bg: rgba(7, 3, 14, 0.72);
+  --lightbox-bg: rgba(4, 2, 10, 0.95);
+  --hover-wash: rgba(255, 255, 255, 0.06);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-bg-focus: rgba(255, 255, 255, 0.09);
+  --grid-line: rgba(200, 170, 255, 0.045);
+  --hero-top: #0e0819;
+  --hero-glow: rgba(255, 46, 136, 0.3);
+  --logo-plate: transparent;
+}
+
+[data-theme="neon"] .bg-layer {
+  background-image:
+    radial-gradient(ellipse 62% 44% at 50% -10%, var(--hero-glow), transparent 70%),
+    radial-gradient(circle at 88% 72%, rgba(34, 211, 238, 0.15), transparent 45%),
+    radial-gradient(circle at 6% 38%, rgba(151, 71, 255, 0.16), transparent 45%),
+    linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.035) 50%, transparent 58%);
+}
+
+[data-theme="neon"] .hero__title {
+  text-shadow: 0 0 26px rgba(255, 46, 136, 0.45), 0 0 80px rgba(255, 46, 136, 0.2);
+}
+
+/* --------------------------------------------------------------------------
    Wspólne: płynne przejście palety przy zmianie motywu
    (.card celowo tu nie ma: ta reguła nadpisałaby jej transition ze
    style.css i hover `translateY` straciłby płynność — jej własne
