@@ -378,6 +378,10 @@
         { id: 'reels', name: 'Rolki', chips: ['#07060a', '#120f18', '#ff2b4e'] },
         { id: 'ropes', name: 'Liny', chips: ['#0b0f12', '#141b20', '#e63946'] },
         { id: 'paper', name: 'Plakat', chips: ['#f4f0e8', '#fbf8f2', '#c1121f'] },
+        { id: 'klatka', name: 'Klatka', chips: ['#0a0e12', '#121a21', '#ff5a1f'] },
+        { id: 'beton', name: 'Beton', chips: ['#d8d5cf', '#e4e1da', '#b91c1c'] },
+        { id: 'zloto', name: 'Złota gala', chips: ['#0a0906', '#171410', '#d4af37'] },
+        { id: 'neon', name: 'Neon', chips: ['#0b0614', '#1a0f2b', '#ff2e88'] },
       ],
       // Tła pod rolki 9:16 (1080×1920) — gotowe do wrzucenia pod napisy w Reels.
       reelBackgrounds: [

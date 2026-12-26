@@ -1859,7 +1859,7 @@ html[data-layout="photo"] .hero__photo { order: -1; }
 
 /* Oficjalne logo klubu: lockup zawiera nazwę, więc chowamy tekst obok znaku */
 html[data-logo="06-oficjalne"] .brand__text { display: none; }
-html[data-logo="06-oficjalne"] .brand__logo { height: 52px; }
+html[data-logo="06-oficjalne"] .brand__logo { height: 60px; }
 html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
 
 /* Hero ze zdjęciem po prawej */
@@ -2727,4 +2727,19 @@ html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
   .footer .social__link:hover .social__banner {
     opacity: 0.88;
   }
+}
+
+
+/* Aktywna sekcja w menu (scrollspy — main.js initScrollspy) */
+.nav__links a.is-active {
+  color: var(--accent);
+}
+
+.nav__links a.is-active::after {
+  transform: scaleX(1);
+}
+
+.drawer__panel a.is-active,
+.footer__nav a.is-active {
+  color: var(--accent);
 }

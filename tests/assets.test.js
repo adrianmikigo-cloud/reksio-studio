@@ -49,7 +49,7 @@ module.exports = (t) => {
   /* ---------------- konfiguracja wyglądu ---------------- */
   const clubData = require('../site/js/data/club-data.js');
   const appearance = clubData.appearance;
-  t.eq('wygląd: 6 motywów w danych', appearance.themes.length, 6);
+  t.eq('wygląd: 10 motywów w danych', appearance.themes.length, 10);
   t.eq('wygląd: tylko oficjalne logo klubu w danych', appearance.logos.length, 1);
   t.ok(
     'wygląd: domyślne motyw i logo istnieją',
@@ -72,7 +72,7 @@ module.exports = (t) => {
     appearance.logos,
     (logo) => logo.src.endsWith('logo-' + logo.id + '.svg') || logo.src.endsWith('logo-' + logo.id + '.png')
   );
-  t.eq('wygląd: każdy motyw ma 3 próbki kolorów', appearance.themes.filter((x) => x.chips.length === 3).length, 6);
+  t.eq('wygląd: każdy motyw ma 3 próbki kolorów', appearance.themes.filter((x) => x.chips.length === 3).length, appearance.themes.length);
   t.all(
     'wygląd: id motywów zgodne z themes.css',
     appearance.themes,
