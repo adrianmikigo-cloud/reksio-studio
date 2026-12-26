@@ -2625,7 +2625,7 @@ html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
 
 .sponsors {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
   margin-top: 2rem;
 }
@@ -2650,6 +2650,8 @@ html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
 
 .sponsor-slot__img {
   max-width: 100%;
+  max-height: 7.5rem;
+  width: auto;
   height: auto;
 }
 
@@ -2662,7 +2664,13 @@ html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
   margin-top: 1.75rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
+  .sponsors {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
   .sponsors {
     grid-template-columns: 1fr;
   }

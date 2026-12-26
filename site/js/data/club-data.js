@@ -190,17 +190,19 @@
     sponsors: {
       heading: 'Sponsorzy',
       lead:
-        'Firmy i osoby wspierające REKSIO Fight Team. Lista partnerów ' +
-        'jest w przygotowaniu \u2014 pierwsze logo pojawią się tutaj po ' +
-        'podpisaniu współpracy.',
+        'Firmy i osoby wspierające REKSIO Fight Team \u2014 dziękujemy ' +
+        'partnerom za wsparcie klubu i zawodników.',
       note:
         'Chcesz zostać sponsorem klubu? Napisz na Facebooku lub Instagramie ' +
         'albo złap trenera na sali \u2014 formy wsparcia ustalamy indywidualnie.',
       cta: { label: 'Zostań sponsorem \u2014 napisz do klubu', href: '#kontakt' },
+      // Loga sponsorów (materiały od właściciela, 27.12.2026) —
+      // wersje PNG z przezroczystym tłem w assets/sponsorzy/.
       items: [
-        { label: 'Miejsce na logo sponsora' },
-        { label: 'Miejsce na logo sponsora' },
-        { label: 'Miejsce na logo sponsora' },
+        { src: 'assets/sponsorzy/iq-recycling.png', name: 'IQ Recycling' },
+        { src: 'assets/sponsorzy/rekos.png', name: 'Rekos \u2014 Patryk Rekowski, renowacja drewna' },
+        { src: 'assets/sponsorzy/baca.png', name: 'Baca' },
+        { src: 'assets/sponsorzy/sar-pol.png', name: 'Sar Pol \u2014 usługi BHP i podwykonawcze' },
       ],
     },
 

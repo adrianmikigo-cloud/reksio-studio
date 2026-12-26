@@ -60,8 +60,9 @@ module.exports = (t) => {
   t.eq('wygląd: domyślna czcionka to Oswald', appearance.defaultFont, 'oswald');
   t.all('social: pliki bannerów istnieją', clubData.media.social, (x) => Boolean(x.banner) && exists('site/' + x.banner));
   t.ok(
-    'dane: sponsorzy bez wymyślonych nazw i logo',
-    clubData.sponsors.items.length > 0 && clubData.sponsors.items.every((i) => !i.src && /miejsce/i.test(i.label || ''))
+    'dane: sponsorzy z logo od klubu',
+    clubData.sponsors.items.length === 4 &&
+      clubData.sponsors.items.every((i) => i.src && i.name && exists('site/' + i.src))
   );
   t.ok(
     'dane: link do Zrzutki klubu',
