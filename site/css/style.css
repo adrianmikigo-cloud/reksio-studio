@@ -50,7 +50,7 @@
   --container: 1160px;
   --gutter: clamp(1.1rem, 4vw, 2.5rem);
   --section-y: clamp(4rem, 9vw, 7.5rem);
-  --nav-h: 72px;
+  --nav-h: 86px;
 
   /* --- TOKENY RUCHU (kanon: TOKENY-RUCHU.md — nie zmieniaj wartości) --- */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -1859,7 +1859,7 @@ html[data-layout="photo"] .hero__photo { order: -1; }
 
 /* Oficjalne logo klubu: lockup zawiera nazwę, więc chowamy tekst obok znaku */
 html[data-logo="06-oficjalne"] .brand__text { display: none; }
-html[data-logo="06-oficjalne"] .brand__logo { height: 60px; }
+html[data-logo="06-oficjalne"] .brand__logo { height: 70px; }
 html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
 
 /* Hero ze zdjęciem po prawej */
@@ -2243,7 +2243,7 @@ html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
 
 @media (min-width: 1024px) {
   :root {
-    --nav-h: 80px;
+    --nav-h: 90px;
   }
 
   .hero__lead {
