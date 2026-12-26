@@ -6,7 +6,7 @@
 <title>REKSIO Fight Team — szablon graficzny (propozycja)</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Inter,system-ui,sans-serif;background:#111;color:#eee}
@@ -17,62 +17,66 @@
   #board[data-theme="ropes"]{--bg:#0b0f12;--bg2:#141b20;--acc:#e63946}
   #board[data-theme="paper"]{--bg:#f4f0e8;--bg2:#fbf8f2;--acc:#c1121f;--txt:#17130f;--mut:#5c554b;--line:rgba(20,16,12,.16);--ph:#e7dfd2;--ph2:#ded4c3}
   .board-head{max-width:1240px;margin:0 auto;padding:34px 20px 8px}
-  .board-head h1{font-family:Oswald,sans-serif;font-size:clamp(28px,4vw,44px);letter-spacing:.02em;text-transform:uppercase}
+  .board-head h1{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,4vw,44px);letter-spacing:.02em;text-transform:uppercase}
   .board-head h1 span{color:var(--acc)}
   .board-head p{color:#bdbdc6;max-width:760px;margin-top:10px;line-height:1.55}
   .controls{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;align-items:center}
   .controls b{font-size:13px;color:#cfcfd6;margin-right:4px}
-  .tbtn{cursor:pointer;border:1px solid #333;background:#1c1c22;color:#eee;border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif}
+  .tbtn{cursor:pointer;border:1px solid #333;background:#1c1c22;color:#eee;border-radius:0;padding:7px 14px;font:600 13px Inter,sans-serif}
   .tbtn[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
   .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .chip{font-size:12px;border:1px dashed #555;border-radius:999px;padding:5px 11px;color:#cfcfd6}
+  .chip{font-size:12px;border:1px dashed #555;border-radius:0;padding:5px 11px;color:#cfcfd6}
   .board-sec{max-width:1240px;margin:0 auto;padding:30px 20px 6px}
-  .board-sec>h2{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:22px;letter-spacing:.03em}
+  .board-sec>h2{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:22px;letter-spacing:.03em}
   .board-sec>.note{color:#a9a9b2;font-size:14px;margin:6px 0 14px;max-width:820px;line-height:1.5}
   .browser{border:1px solid #333;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.45)}
   .chrome{display:flex;gap:7px;align-items:center;background:#22222a;color:#9a9aa4;font-size:12px;padding:9px 14px}
   .chrome i{width:10px;height:10px;border-radius:50%;background:#55565f;display:block}
   .chrome i:first-child{background:#e63946}
   .mock{background:var(--bg);color:var(--txt);font-size:14px}
+  p{text-align:justify;hyphens:auto}
+  .tc-red{color:#ff3b47}.tc-gold{color:#ffb020}.tc-sky{color:#38bdf8}.tc-lime{color:#a3e635}.tc-pink{color:#f472b6}.tc-orange{color:#fb923c}.tc-white{color:#ffffff}
   .mock .soft{background:var(--bg2)}
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
   .navmock{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line)}
-  .brand{display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;line-height:1}
-  .brand img{height:42px;width:auto;background:#111218;border-radius:8px;padding:4px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:Anton,Impact,sans-serif;line-height:1}
+  .brand img{height:54px;width:auto;background:#111218;border-radius:0;padding:4px}
+  .brand>span{display:none}
+  .foot img{height:54px;width:auto}
   .brand small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.24em;color:var(--mut)}
   .brand b{font-size:20px;letter-spacing:.06em}
   .navmock nav{display:flex;gap:16px;margin-left:auto;font-size:13px;color:var(--mut)}
   .navmock nav a{color:inherit;text-decoration:none}
-  .btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;font-size:13px;padding:10px 18px;border-radius:8px;text-decoration:none}
+  .btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;font-size:13px;padding:10px 18px;border-radius:0;text-decoration:none}
   .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
   .btn.sm{padding:7px 13px}
   .hero{position:relative;overflow:hidden;padding:52px 0 40px}
-  .ghost{position:absolute;right:-10px;top:6px;font-family:Oswald,sans-serif;font-weight:700;font-size:170px;color:transparent;-webkit-text-stroke:1px var(--line);opacity:.5;pointer-events:none}
+  .ghost{display:none;position:absolute;right:-10px;top:6px;font-family:Anton,Impact,sans-serif;font-weight:700;font-size:170px;color:transparent;-webkit-text-stroke:1px var(--line);opacity:.5;pointer-events:none}
   .eyebrow{color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
-  .hero h2{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:clamp(34px,5vw,58px);line-height:1.02;margin:10px 0 14px;max-width:600px}
+  .hero h2{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(34px,5vw,58px);line-height:1.02;margin:10px 0 14px;max-width:600px}
   .hero p.lead{color:var(--mut);line-height:1.6;max-width:560px}
   .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;position:relative}
   .actions{display:flex;gap:12px;margin:22px 0 16px;flex-wrap:wrap}
   .facts{display:flex;gap:8px;flex-wrap:wrap}
-  .facts span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--mut)}
-  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;color:var(--acc);font-family:Oswald,sans-serif;letter-spacing:.14em;font-size:13px;text-align:center}
+  .facts span{border:1px solid var(--line);border-radius:0;padding:5px 12px;font-size:12px;color:var(--mut)}
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;color:var(--acc);font-family:Anton,Impact,sans-serif;letter-spacing:.14em;font-size:13px;text-align:center}
   .sec{padding:36px 0}
   .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
-  .sec-head .no{color:var(--acc);font-family:Oswald,sans-serif;font-weight:700}
-  .sec-head h3{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:26px}
+  .sec-head .no{color:var(--acc);font-family:Anton,Impact,sans-serif;font-weight:700}
+  .sec-head h3{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:26px}
   .sec-head p{color:var(--mut);font-size:13px;margin-left:auto}
   .ph{background:repeating-linear-gradient(45deg,var(--ph) 0 14px,var(--ph2) 14px 28px);border:1px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:12px;font-weight:700;padding:14px;min-height:120px}
   .ph small{display:block;font-weight:400;margin-top:4px}
   .foto{width:100%;height:100%;min-height:120px;object-fit:cover;display:block;border:1px solid var(--line);border-radius:12px;background:#1a1a21}
   .cover{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
-  .cover .cap{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .cover .cap{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:0}
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
   .txt p{color:var(--mut);line-height:1.65;margin-bottom:10px}
   .txt b{color:var(--txt)}
   .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg2)}
   .card .ph{min-height:86px;margin-bottom:12px}
-  .card h4{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:16px;margin-bottom:6px}
+  .card h4{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:16px;margin-bottom:6px}
   .card p{color:var(--mut);font-size:13px;line-height:1.55}
   .why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none}
   .why li{border-top:3px solid var(--acc);padding:12px 4px 4px}
@@ -81,24 +85,24 @@
   .coaches{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .coach{display:flex;gap:16px;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg2)}
   .coach .ph{width:110px;min-height:140px;flex:none}
-  .coach h4{font-family:Oswald,sans-serif;font-size:19px;text-transform:uppercase}
+  .coach h4{font-family:Anton,Impact,sans-serif;font-size:19px;text-transform:uppercase}
   .coach .role{color:var(--acc);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:3px 0 8px}
   .coach p{color:var(--mut);font-size:13px;line-height:1.55}
   .career-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:18px}
   .timeline{list-style:none;border-left:2px solid var(--line);padding-left:20px;display:grid;gap:16px}
   .timeline li{position:relative}
   .timeline li::before{content:"";position:absolute;left:-27px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
-  .timeline b{font-family:Oswald,sans-serif}
+  .timeline b{font-family:Anton,Impact,sans-serif}
   .timeline p{color:var(--mut);font-size:13px;line-height:1.5}
   .side-card{border:1px solid var(--acc);border-radius:14px;padding:18px;background:var(--bg2)}
-  .side-card h4{font-family:Oswald,sans-serif;text-transform:uppercase;margin-bottom:10px}
+  .side-card h4{font-family:Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:10px}
   .side-card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
   .side-card dt{color:var(--mut)}
   table.rec{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px}
   table.rec th,table.rec td{border:1px solid var(--line);padding:8px 10px;text-align:left}
-  table.rec th{background:var(--bg2);font-family:Oswald,sans-serif;text-transform:uppercase;font-size:12px}
+  table.rec th{background:var(--bg2);font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:12px}
   .tabs{display:flex;gap:8px;margin-bottom:14px}
-  .tabs span{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13px;color:var(--mut)}
+  .tabs span{border:1px solid var(--line);border-radius:0;padding:7px 16px;font-size:13px;color:var(--mut)}
   .tabs span.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
   .rows{display:grid;gap:8px}
   .row{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13px;background:var(--bg2)}
@@ -107,17 +111,17 @@
   .gal .ph{min-height:130px}
   .results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .res{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg2)}
-  .res .date{display:inline-block;background:var(--acc);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:9px}
+  .res .date{display:inline-block;background:var(--acc);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:0;margin-bottom:9px}
   .res h4{font-size:15px;margin-bottom:7px}
   .res p{color:var(--mut);font-size:13px;line-height:1.55}
   .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
   .venue{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg2)}
-  .venue h4{font-family:Oswald,sans-serif;text-transform:uppercase;margin-bottom:7px}
+  .venue h4{font-family:Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:7px}
   .venue p{color:var(--mut);font-size:13px;line-height:1.6}
   .formmock{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:1px dashed var(--line);border-radius:12px;padding:16px}
   .formmock div{border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--mut);font-size:13px}
   .foot{border-top:1px solid var(--line);padding:20px 22px;display:flex;gap:16px;align-items:center;color:var(--mut);font-size:12px}
-  .foot img{height:34px;background:#111218;border-radius:6px;padding:3px}
+  .foot img{height:54px;width:auto;background:#111218;border-radius:0;padding:3px}
   /* mobile */
   .phone{width:min(390px,100%);margin:0 auto;border:10px solid #222;border-radius:34px;overflow:hidden;background:var(--bg)}
   .phone .hero{padding:30px 0 24px}
@@ -134,7 +138,7 @@
   .crumbs{font-size:11px;color:var(--mut);padding:12px 20px 0}
   .crumbs b{color:var(--acc)}
   .subhead{padding:16px 20px 20px;border-bottom:1px solid var(--line)}
-  .subhead h3{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:26px;margin:6px 0 8px}
+  .subhead h3{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:26px;margin:6px 0 8px}
   .subhead p{color:var(--mut);font-size:13px;line-height:1.55}
   .subbody{padding:18px 20px 0;display:grid;gap:14px}
   /* components */
@@ -144,7 +148,7 @@
   .comp.tla img{height:190px}
   .comp p{color:#a9a9b2;font-size:12px;margin-top:10px;line-height:1.5}
   .swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .sw{display:flex;align-items:center;gap:8px;border:1px solid #333;border-radius:999px;padding:6px 13px 6px 7px;font-size:12px;color:#cfcfd6}
+  .sw{display:flex;align-items:center;gap:8px;border:1px solid #333;border-radius:0;padding:6px 13px 6px 7px;font-size:12px;color:#cfcfd6}
   .sw i{width:16px;height:16px;border-radius:50%;display:block}
   .board-foot{max-width:1240px;margin:0 auto;padding:26px 20px 44px;color:#8f8f99;font-size:13px;line-height:1.6}
   @media(max-width:900px){
@@ -164,8 +168,8 @@
   <header class="board-head">
     <p class="eyebrow">Propozycja — makieta do akceptacji</p>
     <h1>REKSIO Fight Team <span>· szablon graficzny</span></h1>
-    <p>Tak ma wyglądać strona główna i podstrony. Makieta używa prawdziwych konceptów
-    logo i teł z repozytorium, prawdziwych zdjęć klubu z projektu <b>www03</b>
+    <p>Tak ma wyglądać strona główna i podstrony. Makieta używa <b>nowego logo klubu</b>,
+    teł z repozytorium, prawdziwych zdjęć klubu z projektu <b>www03</b>
     (<b>assets/zdjecia/</b>) oraz skrótów treści z propozycji tekstów.</p>
     <div class="controls" role="group" aria-label="Motywy">
       <b>Motyw strony:</b>
@@ -192,7 +196,7 @@
       <div class="chrome"><i></i><i></i><i></i><span>reksio-fight-team.pl</span></div>
       <div class="mock">
         <div class="navmock wrap">
-          <span class="brand"><img src="assets/logo/logo-01-tarcza.svg" alt="Logo tarcza"><span><b>REKSIO</b><small>FIGHT TEAM</small></span></span>
+          <span class="brand"><img src="assets/logo/logo-reksio-fight-team.png" alt="Logo tarcza"><span><b>REKSIO</b><small>FIGHT TEAM</small></span></span>
           <nav><a href="#">O klubie</a><a href="#">Dyscypliny</a><a href="#">Trenerzy</a><a href="#">Kariera</a><a href="#">Grafik</a><a href="#">Wyniki</a></nav>
           <a class="btn sm" href="#">Zapisy</a>
         </div>
@@ -202,7 +206,7 @@
           <div class="wrap hero-grid">
             <div>
               <p class="eyebrow">Klub PZKb · Skarszewy + Starogard Gdański</p>
-              <h2>Trenuj kickboxing i boks w REKSIO Fight Team</h2>
+              <h2>Trenuj <span class="tc-red">kickboxing</span> i <span class="tc-gold">boks</span> w REKSIO Fight Team</h2>
               <p class="lead">Stowarzyszenie REKSIO Fight Team Skarszewy — licencjonowany klub Polskiego Związku Kickboxingu. Trener Przemysław „Reksio” Rekowski to brązowy medalista Mistrzostw Świata WAKO 2005 i zwycięzca turnieju GROMDA 9.</p>
               <div class="actions"><a class="btn" href="#">Zapisz się na zajęcia</a><a class="btn ghost" href="#">Poznaj trenerów</a></div>
               <div class="facts"><span>Licencjonowany klub PZKb</span><span>Skarszewy</span><span>Starogard Gdański</span><span>Grupy dziecięce</span></div>
@@ -213,7 +217,7 @@
         <div class="ticker">KICKBOXING PZKB • BOKS • FITNESS &amp; KETTLEBELL • GRUPY DZIECIĘCE • SKARSZEWY • STAROGARD GDAŃSKI •</div>
 
         <section class="sec wrap">
-          <div class="sec-head"><span class="no">01</span><h3>O klubie</h3></div>
+          <div class="sec-head"><span class="no">01</span><h3 class="tc-red">O klubie</h3></div>
           <div class="about-grid">
             <div class="txt">
               <p><b>Licencjonowany klub PZKb.</b> Siedziba w Kokoszkowych, zajęcia w Skarszewach i Starogardzie Gdańskim.</p>
@@ -224,7 +228,7 @@
         </section>
 
         <section class="sec soft"><div class="wrap">
-          <div class="sec-head"><span class="no">02</span><h3>Dyscypliny i zajęcia</h3><p>Cztery rodzaje zajęć w dwóch oddziałach</p></div>
+          <div class="sec-head"><span class="no">02</span><h3 class="tc-gold">Dyscypliny i zajęcia</h3><p>Cztery rodzaje zajęć w dwóch oddziałach</p></div>
           <div class="cards">
             <article class="card"><img class="foto" style="height:110px;margin-bottom:12px" src="assets/zdjecia/druzyna-worki.jpg" alt="Trening kickboxingu przy workach"><h4>Kickboxing PZKb</h4><p>Starty w formułach PZKb i DFN: Light Contact, Kick Light, Pointfighting, Full Contact.</p></article>
             <article class="card"><img class="foto" style="height:110px;margin-bottom:12px" src="assets/zdjecia/reksio-akcja-ring.jpg" alt="Akcja zawodnika klubu w ringu"><h4>Boks</h4><p>Technika i praca na tarczach — od podstaw.</p></article>
@@ -234,7 +238,7 @@
         </div></section>
 
         <section class="sec wrap">
-          <div class="sec-head"><span class="no">03</span><h3>Dlaczego REKSIO</h3></div>
+          <div class="sec-head"><span class="no">03</span><h3 class="tc-sky">Dlaczego REKSIO</h3></div>
           <ul class="why">
             <li><h4>Licencja PZKb</h4><p>Klub w strukturach związku, starty ogólnopolskie.</p></li>
             <li><h4>Medalista MŚ</h4><p>Trener z brązem Mistrzostw Świata WAKO 2005.</p></li>
@@ -246,7 +250,7 @@
         </section>
 
         <section class="sec soft"><div class="wrap">
-          <div class="sec-head"><span class="no">04</span><h3>Trenerzy</h3><p>Zajęcia prowadzą trenerzy klubu</p></div>
+          <div class="sec-head"><span class="no">04</span><h3 class="tc-lime">Trenerzy</h3><p>Zajęcia prowadzą trenerzy klubu</p></div>
           <div class="coaches">
             <article class="coach"><img class="foto" style="width:110px;height:150px;flex:none" src="assets/zdjecia/reksio-profil.png" alt="Portret trenera Przemysława Rekowskiego">
               <div><h4>Przemysław „Reksio” Rekowski</h4><p class="role">Trener</p><p>Brązowy medalista MŚ WAKO 2005 · ponad 150 walk w kickboxingu · zwycięzca turnieju GROMDA 9 (bilans 5–2) · wygrana walka na Fight Mode 2 (2026).</p></div></article>
@@ -256,7 +260,7 @@
         </div></section>
 
         <section class="sec wrap">
-          <div class="sec-head"><span class="no">05</span><h3>Kariera</h3><p>Od maty WAKO do heksagonu Fight Mode</p></div>
+          <div class="sec-head"><span class="no">05</span><h3 class="tc-pink">Kariera</h3><p>Od maty WAKO do heksagonu Fight Mode</p></div>
           <div class="career-grid">
             <ul class="timeline">
               <li><b>2005 · Szeged</b><p>Brąz Mistrzostw Świata WAKO, light contact kat. 57 kg.</p></li>
@@ -284,7 +288,7 @@
         </section>
 
         <section class="sec soft"><div class="wrap">
-          <div class="sec-head"><span class="no">06</span><h3>Grafik zajęć</h3><p>Godziny uzupełniamy po potwierdzeniu</p></div>
+          <div class="sec-head"><span class="no">06</span><h3 class="tc-orange">Grafik zajęć</h3><p>Godziny uzupełniamy po potwierdzeniu</p></div>
           <div class="tabs"><span class="on">Skarszewy</span><span>Starogard Gdański</span></div>
           <div class="rows">
             <div class="row"><b>Skarszewskie Centrum Sportu</b><span>ul. Kościerska 11D</span></div>
@@ -293,7 +297,7 @@
         </div></section>
 
         <section class="sec wrap">
-          <div class="sec-head"><span class="no">07</span><h3>Galeria</h3><p>Autentyczne zdjęcia klubu</p></div>
+          <div class="sec-head"><span class="no">07</span><h3 class="tc-red">Galeria</h3><p>Autentyczne zdjęcia klubu</p></div>
           <div class="gal">
             <img class="foto" style="height:150px" src="assets/zdjecia/hero-team.jpg" alt="Drużyna REKSIO Fight Team"><img class="foto" style="height:150px" src="assets/zdjecia/druzyna-worki.jpg" alt="Trening przy workach">
             <img class="foto" style="height:150px" src="assets/zdjecia/galeria-dzieci.jpg" alt="Grupa dziecięca klubu"><img class="foto" style="height:150px" src="assets/zdjecia/galeria-puchary-dfn.jpg" alt="Puchary klubu z turnieju DFN">
@@ -301,7 +305,7 @@
         </section>
 
         <section class="sec soft"><div class="wrap">
-          <div class="sec-head"><span class="no">08</span><h3>Wyniki i media</h3><p>Wyniki PZKb i DFN z datami</p></div>
+          <div class="sec-head"><span class="no">08</span><h3 class="tc-gold">Wyniki i media</h3><p>Wyniki PZKb i DFN z datami</p></div>
           <div class="results">
             <article class="res"><span class="date">4–5.12.2026 · Luzino</span><h4>Puchar Polski Juniorów LC</h4><p><b>Oliwier Murmiło</b> — 1. miejsce i najlepszy zawodnik turnieju. <b>Arkadiusz Cwajda</b> — 2. miejsce (kat. -74 kg).</p></article>
             <article class="res"><span class="date">4–5.12.2026 · Luzino</span><h4>Puchar DFN</h4><p><b>Daniel Bonk</b> — 1. miejsce (senior -94 kg). Medale też: Ząbek, Papka, Miszkier, Szufler.</p></article>
@@ -310,7 +314,7 @@
         </div></section>
 
         <section class="sec wrap">
-          <div class="sec-head"><span class="no">09</span><h3>Zapisy i kontakt</h3></div>
+          <div class="sec-head"><span class="no">09</span><h3 class="tc-sky">Zapisy i kontakt</h3></div>
           <div class="contact-grid">
             <div class="venue"><h4>Siedziba klubu</h4><p>Stowarzyszenie REKSIO Fight Team Skarszewy<br>ul. Druha Grzybka 2, 83-207 Kokoszkowy<br>☎ 507 730 970</p></div>
             <div class="venue"><h4>Skarszewy</h4><p>Skarszewskie Centrum Sportu<br>ul. Kościerska 11D, 83-250 Skarszewy</p></div>
@@ -320,7 +324,7 @@
         </section>
 
         <footer class="foot wrap">
-          <img src="assets/logo/logo-01-tarcza.svg" alt="">
+          <img src="assets/logo/logo-reksio-fight-team.png" alt="">
           <span>Stowarzyszenie REKSIO Fight Team Skarszewy · klub licencjonowany przez PZKb · <u>Źródła informacji</u> (rozwijane)</span>
         </footer>
       </div>
@@ -334,22 +338,22 @@
     Przycisk „Zapisy” zostaje w nawigacji (burger otwiera menu z kotwicami sekcji).</p>
     <div class="phone"><div class="mock">
       <div class="navmock">
-        <span class="brand"><img src="assets/logo/logo-01-tarcza.svg" alt=""><span><b>REKSIO</b><small>FIGHT TEAM</small></span></span>
+        <span class="brand"><img src="assets/logo/logo-reksio-fight-team.png" alt=""><span><b>REKSIO</b><small>FIGHT TEAM</small></span></span>
         <span class="burger" aria-hidden="true">☰</span>
       </div>
       <div class="hero"><div class="ghost">REKSIO</div><div class="wrap hero-grid">
-        <div><p class="eyebrow">Klub PZKb</p><h2>Trenuj kickboxing i boks</h2>
+        <div><p class="eyebrow">Klub PZKb</p><h2>Trenuj <span class="tc-red">kickboxing</span> i <span class="tc-gold">boks</span></h2>
         <p class="lead">Licencjonowany klub PZKb · Skarszewy i Starogard Gdański.</p>
         <div class="actions"><a class="btn" href="#">Zapisz się</a><a class="btn ghost" href="#">Trenerzy</a></div></div>
         <img class="foto" style="height:190px" src="assets/zdjecia/hero-team.jpg" alt="Drużyna REKSIO Fight Team">
       </div></div>
       <div class="ticker">KICKBOXING • BOKS • FITNESS •</div>
-      <section class="sec wrap"><div class="sec-head"><span class="no">01</span><h3>O klubie</h3></div>
+      <section class="sec wrap"><div class="sec-head"><span class="no">01</span><h3 class="tc-red">O klubie</h3></div>
         <div class="txt"><p>Krótki tekst klubu i odnośniki do podstron poniżej.</p></div>
         <img class="foto" style="height:130px;margin-top:12px" src="assets/zdjecia/druzyna-worki.jpg" alt="Trening przy workach"></section>
-      <section class="sec soft wrap"><div class="sec-head"><span class="no">04</span><h3>Trenerzy</h3></div>
+      <section class="sec soft wrap"><div class="sec-head"><span class="no">04</span><h3 class="tc-lime">Trenerzy</h3></div>
         <div class="coaches"><article class="coach"><img class="foto" style="width:90px;height:120px;flex:none" src="assets/zdjecia/reksio-profil.png" alt="Portret trenera Przemysława Rekowskiego"><div><h4>Rekowski</h4><p class="role">Trener</p><p>Medalista MŚ WAKO 2005 · GROMDA 9.</p></div></article></div></section>
-      <section class="sec wrap"><div class="sec-head"><span class="no">09</span><h3>Kontakt</h3></div>
+      <section class="sec wrap"><div class="sec-head"><span class="no">09</span><h3 class="tc-sky">Kontakt</h3></div>
         <a class="btn" href="#" style="display:block;text-align:center">Zapisz się na zajęcia</a></section>
     </div></div>
   </section>
@@ -363,9 +367,9 @@
 
       <article class="sub"><div class="chrome"><i></i><i></i><i></i><span>/kariera</span></div>
         <div class="mock">
-          <div class="navmock"><span class="brand"><img src="assets/logo/logo-01-tarcza.svg" alt=""><span><b>REKSIO</b><small>FIGHT TEAM</small></span></span><a class="btn sm" href="#" style="margin-left:auto">Zapisy</a></div>
+          <div class="navmock"><span class="brand"><img src="assets/logo/logo-reksio-fight-team.png" alt=""><span><b>REKSIO</b><small>FIGHT TEAM</small></span></span><a class="btn sm" href="#" style="margin-left:auto">Zapisy</a></div>
           <p class="crumbs">Strona główna / <b>Kariera</b></p>
-          <div class="subhead"><p class="eyebrow">Przemysław „Reksio” Rekowski</p><h3>Kariera</h3><p>Oś czasu walki i wyniki — pełna tabela GROMDA 5–2 oraz karta Fight Mode 2 ze zdjęciami organizatora po zgodzie.</p></div>
+          <div class="subhead"><p class="eyebrow">Przemysław „Reksio” Rekowski</p><h3 class="tc-pink">Kariera</h3><p>Oś czasu walki i wyniki — pełna tabela GROMDA 5–2 oraz karta Fight Mode 2 ze zdjęciami organizatora po zgodzie.</p></div>
           <div class="subbody">
             <ul class="timeline">
               <li><b>2005</b><p>Brąz MŚ WAKO (Szeged).</p></li>
@@ -379,9 +383,9 @@
 
       <article class="sub"><div class="chrome"><i></i><i></i><i></i><span>/wyniki/luzino-2026</span></div>
         <div class="mock">
-          <div class="navmock"><span class="brand"><img src="assets/logo/logo-01-tarcza.svg" alt=""><span><b>REKSIO</b><small>FIGHT TEAM</small></span></span><a class="btn sm" href="#" style="margin-left:auto">Zapisy</a></div>
+          <div class="navmock"><span class="brand"><img src="assets/logo/logo-reksio-fight-team.png" alt=""><span><b>REKSIO</b><small>FIGHT TEAM</small></span></span><a class="btn sm" href="#" style="margin-left:auto">Zapisy</a></div>
           <p class="crumbs">Wyniki / <b>Luzino 2026</b></p>
-          <div class="subhead"><p class="eyebrow">4–5.12.2026 · PZKb</p><h3>Medale z Luzina</h3><p>Lead z wynikiem dnia i zdjęciem drużyny/pucharów.</p></div>
+          <div class="subhead"><p class="eyebrow">4–5.12.2026 · PZKb</p><h3 class="tc-gold">Medale z Luzina</h3><p>Lead z wynikiem dnia i zdjęciem drużyny/pucharów.</p></div>
           <div class="subbody">
             <div class="cover" style="height:150px"><img class="foto" src="assets/zdjecia/galeria-puchary-dfn.jpg" alt="Puchary klubu z turnieju DFN"><span class="cap">galeria-puchary-dfn.jpg · 16:9</span></div>
             <table class="rec"><tr><th>Zawodnik</th><th>Kategoria</th><th>Miejsce</th></tr>
@@ -394,9 +398,9 @@
 
       <article class="sub"><div class="chrome"><i></i><i></i><i></i><span>/zapisy</span></div>
         <div class="mock">
-          <div class="navmock"><span class="brand"><img src="assets/logo/logo-01-tarcza.svg" alt=""><span><b>REKSIO</b><small>FIGHT TEAM</small></span></span><a class="btn sm" href="#" style="margin-left:auto">Zapisy</a></div>
+          <div class="navmock"><span class="brand"><img src="assets/logo/logo-reksio-fight-team.png" alt=""><span><b>REKSIO</b><small>FIGHT TEAM</small></span></span><a class="btn sm" href="#" style="margin-left:auto">Zapisy</a></div>
           <p class="crumbs">Strona główna / <b>Zapisy i grafik</b></p>
-          <div class="subhead"><p class="eyebrow">Wybierz miasto</p><h3>Grafik i zapisy</h3><p>Zakładki Skarszewy / Starogard + formularz po prawej.</p></div>
+          <div class="subhead"><p class="eyebrow">Wybierz miasto</p><h3 class="tc-sky">Grafik i zapisy</h3><p>Zakładki Skarszewy / Starogard + formularz po prawej.</p></div>
           <div class="subbody">
             <div class="tabs"><span class="on">Skarszewy</span><span>Starogard</span></div>
             <div class="rows">
@@ -419,7 +423,7 @@
     <p class="note">Logo i tła z repozytorium (koncepty do zatwierdzenia). Logo oficjalne klubu
     po wgraniu podmieniamy we wszystkich miejscach jednocześnie.</p>
     <div class="comp-grid">
-      <div class="comp"><img src="assets/logo/logo-01-tarcza.svg" alt="Tarcza"><p><b>logo-01-tarcza</b><br>nav, stopka, koszulki</p></div>
+      <div class="comp"><img src="assets/logo/logo-reksio-fight-team.png" alt="Logo REKSIO Fight Team"><p><b>logo klubu — nowe (oficjalne)</b><br>nav, stopka, koszulki</p></div>
       <div class="comp"><img src="assets/logo/logo-03-stempel.svg" alt="Stempel"><p><b>logo-03-stempel</b><br>awatary FB/IG</p></div>
       <div class="comp tla"><img src="assets/tla/tlo-01-ring.svg" alt="Tło ring"><p><b>tlo-01-ring</b><br>rolka treningowa 9:16</p></div>
       <div class="comp tla"><img src="assets/tla/tlo-05-liny.svg" alt="Tło liny"><p><b>tlo-05-liny</b><br>grafiki wynikowe</p></div>
