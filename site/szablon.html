@@ -209,6 +209,31 @@
   .marquee img{width:220px;height:140px;object-fit:cover;border-radius:8px;flex:none}
   @keyframes marq{to{transform:translateX(-50%)}}
   @media(prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+
+  /* ===== animacje podgladu: wejscie hero + reveal przy przewijaniu + hover ===== */
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  #board.anim-on .hero .eyebrow{animation:rise .5s ease both}
+  #board.anim-on .hero h2{animation:rise .5s .08s ease both}
+  #board.anim-on .hero p.lead{animation:rise .5s .16s ease both}
+  #board.anim-on .hero .actions{animation:rise .5s .24s ease both}
+  #board.anim-on .hero .facts{animation:rise .5s .32s ease both}
+  #board.anim-on .hero .cover{animation:rise .6s .18s ease both}
+  #board.anim-on .rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+  #board.anim-on .rv.in{opacity:1;transform:none}
+  .mock .card,.mock .coach,.mock .res,.mock .venue{transition:transform .2s ease}
+  .mock .card:hover,.mock .res:hover,.mock .venue:hover{transform:translateY(-3px)}
+  .btn,.sp-btn,.tbtn{transition:filter .15s ease}
+  .btn:hover,.sp-btn:hover{filter:brightness(1.18)}
+  .slider{height:340px}
+  .slider .slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease}
+  .slider .slide.on{opacity:1;pointer-events:auto}
+  .slider img{height:100%}
+  @media(prefers-reduced-motion:reduce){
+    #board.anim-on .hero .eyebrow,#board.anim-on .hero h2,#board.anim-on .hero p.lead,#board.anim-on .hero .actions,#board.anim-on .hero .facts,#board.anim-on .hero .cover{animation:none}
+    #board.anim-on .rv{opacity:1;transform:none;transition:none}
+    .slider .slide{transition:none}
+    .mock .card,.mock .coach,.mock .res,.mock .venue,.btn,.sp-btn,.tbtn{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -569,6 +594,22 @@
       slider.addEventListener('mouseenter', function () { if (timer) clearInterval(timer); });
       slider.addEventListener('mouseleave', play);
       show(0); play();
+    }
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      board.classList.add('anim-on');
+      var rvEls = board.querySelectorAll('.mock .sec, .mock .card, .mock .coach, .mock .res, .mock .venue, .mock .slider, .mock .marquee, .mock .side-card');
+      rvEls.forEach(function (el) { el.classList.add('rv'); });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      rvEls.forEach(function (el) { io.observe(el); });
     }
   })();
 </script>
