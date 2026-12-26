@@ -281,7 +281,7 @@
   --grid-line: rgba(22, 19, 17, 0.05);
   --hero-top: #efe9dd;
   --hero-glow: rgba(193, 18, 31, 0.14);
-  --logo-plate: #0a0a0b;
+  --logo-plate: transparent;
 }
 
 [data-theme="paper"] .bg-layer {
@@ -291,12 +291,7 @@
     radial-gradient(circle at 85% 85%, rgba(22, 19, 17, 0.045), transparent 45%);
 }
 
-/* Na jasnym tle logo leży na ciemnej płytce — nie odwracamy kolorów znaku. */
-[data-theme="paper"] .logo-plate {
-  background: var(--logo-plate);
-  padding: 5px 9px;
-  border-radius: 10px;
-}
+/* Logo klubu leży na przezroczystym tle w każdym motywie (bez czarnej płytki). */
 
 [data-theme="paper"] .hero__title,
 [data-theme="paper"] .section__title {

@@ -187,6 +187,23 @@
         '(GROMDA, Fight Mode) — research 24.12.2026, patrz FAKTY.md.',
     },
 
+    sponsors: {
+      heading: 'Sponsorzy',
+      lead:
+        'Firmy i osoby wspierające REKSIO Fight Team. Lista partnerów ' +
+        'jest w przygotowaniu \u2014 pierwsze logo pojawią się tutaj po ' +
+        'podpisaniu współpracy.',
+      note:
+        'Chcesz zostać sponsorem klubu? Napisz na Facebooku lub Instagramie ' +
+        'albo złap trenera na sali \u2014 formy wsparcia ustalamy indywidualnie.',
+      cta: { label: 'Zostań sponsorem \u2014 napisz do klubu', href: '#kontakt' },
+      items: [
+        { label: 'Miejsce na logo sponsora' },
+        { label: 'Miejsce na logo sponsora' },
+        { label: 'Miejsce na logo sponsora' },
+      ],
+    },
+
     schedule: {
       status: 'tbc',
       note:
@@ -248,12 +265,14 @@
           label: 'Facebook',
           handle: 'REKSIO Fight Team',
           url: 'https://www.facebook.com/profile.php?id=100095186708608',
+          banner: 'assets/social/banner-facebook.png',
         },
         {
           id: 'instagram',
           label: 'Instagram',
           handle: '@reksio_fight_team',
           url: 'https://www.instagram.com/reksio_fight_team/',
+          banner: 'assets/social/banner-instagram.png',
         },
       ],
       tournaments: [
@@ -337,13 +356,21 @@
       },
     },
 
-    // Szata graficzna: motywy (css/themes.css) i koncepty logo (assets/logo/).
+    // Akcje wsparcia klubu (stopka + sekcja Sponsorzy). \u201ePostaw nam kawę\u201d
+    // prowadzi na razie do zweryfikowanej Zrzutki klubu \u2014 profilu BuyCoffee
+    // klubu nie znaleziono w sieci; po założeniu podmienić URL tutaj.
+    supportLinks: [
+      { label: 'Zrzutka klubu', url: 'https://zrzutka.pl/zrzutkarft' },
+      { label: 'Postaw nam kawę', url: 'https://zrzutka.pl/zrzutkarft' },
+    ],
+
+    // Szata graficzna: motywy (css/themes.css) i oficjalne logo klubu (assets/logo/).
     // Kolejność = kolejność w Studio wyglądu i we wzorniku.
     appearance: {
       defaultTheme: 'ring',
       defaultLogo: '06-oficjalne',
       defaultFont: 'oswald',
-      defaultLayout: 'classic',
+      defaultLayout: 'photo', // decyzja właściciela: start w układzie „Zdjęcie hero na górze”
       themes: [
         { id: 'ring', name: 'Ring', chips: ['#0a0a0b', '#15151a', '#e63946'] },
         { id: 'tatami', name: 'Tatami', chips: ['#12100e', '#1d1915', '#e63946'] },
@@ -379,37 +406,7 @@
           id: '06-oficjalne',
           name: 'Oficjalne',
           src: 'assets/logo/logo-06-oficjalne.png',
-          use: 'znak główny klubu (domyślny)',
-        },
-        {
-          id: '01-tarcza',
-          name: 'Tarcza',
-          src: 'assets/logo/logo-01-tarcza.svg',
-          use: 'znak główny, plakaty, koszulki',
-        },
-        {
-          id: '02-monogram',
-          name: 'Monogram',
-          src: 'assets/logo/logo-02-monogram.svg',
-          use: 'favicon, avatar, ikona',
-        },
-        {
-          id: '03-stempel',
-          name: 'Stempel',
-          src: 'assets/logo/logo-03-stempel.svg',
-          use: 'avatar FB/IG (kadr okrągły)',
-        },
-        {
-          id: '04-blok',
-          name: 'Blok',
-          src: 'assets/logo/logo-04-blok.svg',
-          use: 'nagłówki rolek, stopki plakatów',
-        },
-        {
-          id: '05-pion',
-          name: 'Pion',
-          src: 'assets/logo/logo-05-pion.svg',
-          use: 'rolki 9:16, Stories, okładki',
+          use: 'jedyny znak klubu (przezroczyste tło)',
         },
       ],
     },

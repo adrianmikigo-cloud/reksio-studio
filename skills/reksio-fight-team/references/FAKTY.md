@@ -57,6 +57,14 @@ na stronie/treściach do czasu dopisania go ze źródłem.
 | Organizacja | współorganizator Pucharu DFN w Skarszewach (15–16.09.2023) | pzkickboxing.pl/soi/377 |
 | Luzino 4–5.12.2026 | PP Juniorów LC: Murmiło 1. (i najlepszy zawodnik), Cwajda 2. (−74 kg); Puchar DFN: Bonk 1. (−94 kg KL), medale też Ząbek, Papka, Miszkier, Szufler | fighter.pl; protokoły PZKb (wyniki/771, /772) |
 
+## Wsparcie i sponsorzy (potwierdzone — 26.12.2026)
+
+| Fakt | Wartość | Źródło |
+| --- | --- | --- |
+| Zrzutka klubu | https://zrzutka.pl/zrzutkarft — „Samochód dla drużyny Kick-Boxingu”, cel 60 000 zł na używany samochód drużyny; organizacja zweryfikowana (przelew/dowód/dokumenty) | zrzutka.pl, odczyt 26.12.2026 |
+| Logo na stronie | wyłącznie oficjalny znak klubu (`assets/logo/logo-06-oficjalne.png`, przezroczyste tło); koncepty 01–05 zdjęte ze strony i wzornika (pliki zostają w repo jako archiwum) | decyzja właściciela 26.12.2026 |
+| Domyślny wygląd strony | układ „Zdjęcie hero na górze” (`photo`) + Oswald 500 (cieńszy nagłówek) | decyzja właściciela 26.12.2026 |
+
 ## Do potwierdzenia (NIE wymyślać)
 
 - e-mail klubu; aktualność grafiku w Starogardzie Gdańskim (CPP „Więź” — źródło z I 2024);
@@ -64,7 +72,11 @@ na stronie/treściach do czasu dopisania go ze źródłem.
 - ceny: wstęp/jednorazowo/karnety, zniżki, pakiety;
 - terminy i wyniki najbliższych turniejów, lista zawodników na starcie;
 - zasady użycia oficjalnego logo (brandbook: pola ochronne, wersje mono, dopuszczalne tła) — sam znak wgrany 26.12.2026 (patrz wyżej);
-- regulamin zapisów, zgody rodziców (grupy dziecięce), RODO formularza.
+- regulamin zapisów, zgody rodziców (grupy dziecięce), RODO formularza;
+- lista sponsorów/partnerów klubu (nazwy i logo) — na stronie tylko miejsca
+  „Miejsce na logo sponsora” + zaproszenie do współpracy;
+- profil BuyCoffee / „postaw kawę” klubu — nie znaleziono w sieci (26.12.2026);
+  przycisk „Postaw nam kawę” prowadzi na razie do zweryfikowanej Zrzutki.
 
 Każde potwierdzenie dopisz do tabel powyżej (fakt + źródło + data) — dopiero potem
 wolno użyć go na stronie.

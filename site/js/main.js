@@ -695,12 +695,53 @@
     });
   }
 
-  function socialItem(item) {
+  function renderSponsors() {
+    const box = qs('[data-render="sponsors"]');
+    if (!box || !data.sponsors) return;
+    (data.sponsors.items || []).forEach((item) => {
+      const slot = el('div', 'sponsor-slot');
+      if (item.src) {
+        const img = el('img', 'sponsor-slot__img');
+        img.src = item.src;
+        img.alt = item.name || item.label || '';
+        img.loading = 'lazy';
+        slot.appendChild(img);
+      } else {
+        slot.appendChild(el('span', 'sponsor-slot__label', item.label || 'Sponsor'));
+      }
+      box.appendChild(slot);
+    });
+  }
+
+  function renderSupportLinks() {
+    const list = qs('[data-render="supportLinks"]');
+    if (!list) return;
+    (data.supportLinks || []).forEach((item) => {
+      const li = el('li', 'support-links__item');
+      const link = el('a', 'support-link', item.label);
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+  }
+
+  function socialItem(item, withBanner) {
     const li = el('li', 'social__item');
     const link = el('a', 'social__link');
     link.href = item.url;
     link.target = '_blank';
     link.rel = 'noopener';
+    if (withBanner && item.banner) {
+      const banner = el('img', 'social__banner');
+      banner.src = item.banner;
+      banner.alt = item.label + ' REKSIO';
+      banner.loading = 'lazy';
+      banner.width = 1200;
+      banner.height = 360;
+      link.appendChild(banner);
+    }
     link.appendChild(el('span', 'social__label', item.label));
     if (item.handle) link.appendChild(el('span', 'social__handle', item.handle));
     li.appendChild(link);
@@ -711,7 +752,7 @@
     ['social', 'socialFooter'].forEach((key) => {
       const list = qs('[data-render="' + key + '"]');
       if (!list) return;
-      data.media.social.forEach((item) => list.appendChild(socialItem(item)));
+      data.media.social.forEach((item) => list.appendChild(socialItem(item, key === 'socialFooter')));
     });
   }
 
@@ -827,10 +868,9 @@
     });
   }
 
-  /* ---------------- wygląd: motyw + logo ---------------- */
+  /* ---------------- wygląd: motyw, czcionka, układ ---------------- */
 
   const STORE_THEME = 'reksio:theme';
-  const STORE_LOGO = 'reksio:logo';
   const STORE_FONT = 'reksio:font';
   const STORE_LAYOUT = 'reksio:layout';
 
@@ -856,17 +896,8 @@
     return list.find((t) => t.id === id) || list.find((t) => t.id === data.appearance.defaultTheme);
   }
 
-  function findLogo(id) {
-    const list = data.appearance.logos;
-    return list.find((l) => l.id === id) || list.find((l) => l.id === data.appearance.defaultLogo);
-  }
-
   function currentThemeId() {
     return document.documentElement.getAttribute('data-theme') || data.appearance.defaultTheme;
-  }
-
-  function currentLogoId() {
-    return document.documentElement.getAttribute('data-logo') || data.appearance.defaultLogo;
   }
 
   function applyTheme(id, persist) {
@@ -877,18 +908,6 @@
     const metaTheme = qs('meta[name="theme-color"]');
     if (metaTheme && theme.chips && theme.chips[0]) metaTheme.setAttribute('content', theme.chips[0]);
     if (persist) writeStore(STORE_THEME, theme.id);
-    syncPressed();
-  }
-
-  function applyLogo(id, persist) {
-    const logo = findLogo(id);
-    if (!logo) return;
-    document.documentElement.setAttribute('data-logo', logo.id);
-    qsa('.brand__logo, .footer__logo').forEach((img) => {
-      img.src = logo.src;
-      img.alt = 'REKSIO Fight Team — logo ' + logo.name.toLowerCase();
-    });
-    if (persist) writeStore(STORE_LOGO, logo.id);
     syncPressed();
   }
 
@@ -928,12 +947,8 @@
 
   function syncPressed() {
     const theme = currentThemeId();
-    const logo = currentLogoId();
     qsa('#themeOptions .swatch').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.id === theme ? 'true' : 'false');
-    });
-    qsa('#logoOptions .logo-opt').forEach((btn) => {
-      btn.setAttribute('aria-pressed', btn.dataset.id === logo ? 'true' : 'false');
     });
     const font = currentFontId();
     qsa('#fontOptions .opt-btn').forEach((btn) => {
@@ -947,7 +962,6 @@
 
   function renderStudio() {
     const themesBox = qs('#themeOptions');
-    const logosBox = qs('#logoOptions');
 
     if (themesBox) {
       data.appearance.themes.forEach((theme) => {
@@ -967,24 +981,6 @@
         btn.appendChild(el('span', 'swatch__name', theme.name));
         btn.addEventListener('click', () => applyTheme(theme.id, true));
         themesBox.appendChild(btn);
-      });
-    }
-
-    if (logosBox) {
-      data.appearance.logos.forEach((logo) => {
-        const btn = el('button', 'logo-opt');
-        btn.type = 'button';
-        btn.dataset.id = logo.id;
-        btn.setAttribute('aria-pressed', 'false');
-        btn.title = logo.name + ' — ' + logo.use;
-        btn.setAttribute('aria-label', 'Logo: ' + logo.name + ' (' + logo.use + ')');
-        const img = el('img');
-        img.src = logo.src;
-        img.alt = logo.name;
-        img.loading = 'lazy';
-        btn.appendChild(img);
-        btn.addEventListener('click', () => applyLogo(logo.id, true));
-        logosBox.appendChild(btn);
       });
     }
 
@@ -1018,16 +1014,12 @@
     const panel = qs('#studioPanel');
     const reset = qs('#studioReset');
 
-    // Linki ze wzornika: index.html?theme=reels / ?logo=03-stempel
+    // Linki ze wzornika: index.html?theme=reels
     try {
       const params = new URLSearchParams(window.location.search);
       const wantedTheme = params.get('theme');
-      const wantedLogo = params.get('logo');
       if (wantedTheme && data.appearance.themes.some((t) => t.id === wantedTheme)) {
         applyTheme(wantedTheme, true);
-      }
-      if (wantedLogo && data.appearance.logos.some((l) => l.id === wantedLogo)) {
-        applyLogo(wantedLogo, true);
       }
       const wantedFont = params.get('font');
       const wantedLayout = params.get('layout');
@@ -1043,9 +1035,7 @@
 
     // Stan zapisany w przeglądarce (atrybuty ustawia skrypt w <head>).
     applyTheme(currentThemeId(), false);
-    applyLogo(currentLogoId(), false);
     applyTheme(readStore(STORE_THEME) || currentThemeId(), false);
-    applyLogo(readStore(STORE_LOGO) || currentLogoId(), false);
     applyFont(readStore(STORE_FONT) || currentFontId(), false);
     applyLayout(readStore(STORE_LAYOUT) || currentLayoutId(), false);
 
@@ -1080,11 +1070,9 @@
     if (reset) {
       reset.addEventListener('click', () => {
         writeStore(STORE_THEME, null);
-        writeStore(STORE_LOGO, null);
         writeStore(STORE_FONT, null);
         writeStore(STORE_LAYOUT, null);
         applyTheme(data.appearance.defaultTheme, false);
-        applyLogo(data.appearance.defaultLogo, false);
         applyFont(data.appearance.defaultFont, false);
         applyLayout(data.appearance.defaultLayout, false);
       });
@@ -1238,6 +1226,8 @@
     renderTournaments();
     renderResults();
     renderSocial();
+    renderSponsors();
+    renderSupportLinks();
     renderVenues();
     renderActivityOptions();
     initForm();

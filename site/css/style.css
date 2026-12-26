@@ -2617,3 +2617,114 @@ html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
     transform: none;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Sponsorzy, linki wsparcia, banery social w stopce
+   -------------------------------------------------------------------------- */
+
+.sponsors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.sponsor-slot {
+  display: grid;
+  place-items: center;
+  min-height: 7.5rem;
+  padding: 1.25rem;
+  border: 1px dashed var(--line);
+  text-align: center;
+}
+
+.sponsor-slot__label {
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sponsor-slot__img {
+  max-width: 100%;
+  height: auto;
+}
+
+.sponsors__note {
+  margin-top: 1.25rem;
+  max-width: 44rem;
+}
+
+.sponsors__cta {
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 900px) {
+  .sponsors {
+    grid-template-columns: 1fr;
+  }
+}
+
+.support-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.support-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  font-family: var(--font-head);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .support-link:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+}
+
+/* Banery „REKSIO ON INSTAGRAM / FACEBOOK” w stopce (z logo klubu) */
+.footer .social {
+  gap: 1rem;
+}
+
+.footer .social__item {
+  max-width: 34rem;
+}
+
+.footer .social__link {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.social__banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer .social__link:hover .social__banner {
+    opacity: 0.88;
+  }
+}
