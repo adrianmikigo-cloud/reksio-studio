@@ -63,6 +63,9 @@
   .sec-head p{color:var(--mut);font-size:13px;margin-left:auto}
   .ph{background:repeating-linear-gradient(45deg,var(--ph) 0 14px,var(--ph2) 14px 28px);border:1px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:12px;font-weight:700;padding:14px;min-height:120px}
   .ph small{display:block;font-weight:400;margin-top:4px}
+  .foto{width:100%;height:100%;min-height:120px;object-fit:cover;display:block;border:1px solid var(--line);border-radius:12px;background:#1a1a21}
+  .cover{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+  .cover .cap{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px}
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
   .txt p{color:var(--mut);line-height:1.65;margin-bottom:10px}
   .txt b{color:var(--txt)}
@@ -162,8 +165,8 @@
     <p class="eyebrow">Propozycja — makieta do akceptacji</p>
     <h1>REKSIO Fight Team <span>· szablon graficzny</span></h1>
     <p>Tak ma wyglądać strona główna i podstrony. Makieta używa prawdziwych konceptów
-    logo i teł z repozytorium, treści są skrótami z propozycji tekstów. Prostokąty
-    z napisami oznaczają miejsca na zdjęcia (nazwa pliku z projektu <b>www03</b>).</p>
+    logo i teł z repozytorium, prawdziwych zdjęć klubu z projektu <b>www03</b>
+    (<b>assets/zdjecia/</b>) oraz skrótów treści z propozycji tekstów.</p>
     <div class="controls" role="group" aria-label="Motywy">
       <b>Motyw strony:</b>
       <button class="tbtn" data-set-theme="ring" aria-pressed="true">Ring</button>
@@ -174,7 +177,7 @@
       <button class="tbtn" data-set-theme="paper" aria-pressed="false">Plakat</button>
     </div>
     <div class="legend">
-      <span class="chip">▦ pole zdjęcia — nazwa pliku = źródło z www03</span>
+      <span class="chip">▦ zdjęcia klubowe: assets/zdjecia/ (projekt www03)</span>
       <span class="chip">🔴 brak zdjęcia — do dogrania na sesji</span>
       <span class="chip">🟡 kadr organizatora — dopiero po zgodzie GROMDA/Fight Mode</span>
     </div>
@@ -204,7 +207,7 @@
               <div class="actions"><a class="btn" href="#">Zapisz się na zajęcia</a><a class="btn ghost" href="#">Poznaj trenerów</a></div>
               <div class="facts"><span>Licencjonowany klub PZKb</span><span>Skarszewy</span><span>Starogard Gdański</span><span>Grupy dziecięce</span></div>
             </div>
-            <div class="ph" style="min-height:300px">ZDJĘCIE HERO<small>hero-team.jpg · panel 4:5 · drużyna klubu</small></div>
+            <div class="cover" style="height:340px"><img class="foto" src="assets/zdjecia/hero-team.jpg" alt="Drużyna REKSIO Fight Team na sali treningowej"><span class="cap">hero-team.jpg · drużyna klubu</span></div>
           </div>
         </div>
         <div class="ticker">KICKBOXING PZKB • BOKS • FITNESS &amp; KETTLEBELL • GRUPY DZIECIĘCE • SKARSZEWY • STAROGARD GDAŃSKI •</div>
@@ -216,17 +219,17 @@
               <p><b>Licencjonowany klub PZKb.</b> Siedziba w Kokoszkowych, zajęcia w Skarszewach i Starogardzie Gdańskim.</p>
               <p>Trenerzy: Przemysław „Reksio” Rekowski i Marina Marzena Soczek. W 2023 r. klub współorganizował Puchar DFN w Skarszewach.</p>
             </div>
-            <div class="ph">ZDJĘCIE „O klubie”<small>druzyna-worki.jpg · 4:3</small></div>
+            <div class="cover" style="height:220px"><img class="foto" src="assets/zdjecia/druzyna-worki.jpg" alt="Trening przy workach w sali REKSIO"><span class="cap">druzyna-worki.jpg</span></div>
           </div>
         </section>
 
         <section class="sec soft"><div class="wrap">
           <div class="sec-head"><span class="no">02</span><h3>Dyscypliny i zajęcia</h3><p>Cztery rodzaje zajęć w dwóch oddziałach</p></div>
           <div class="cards">
-            <article class="card"><div class="ph">kickboxing<small>druzyna-worki.jpg</small></div><h4>Kickboxing PZKb</h4><p>Starty w formułach PZKb i DFN: Light Contact, Kick Light, Pointfighting, Full Contact.</p></article>
-            <article class="card"><div class="ph">🔴 BOKS<small>do dogrania: tarcze</small></div><h4>Boks</h4><p>Technika i praca na tarczach — od podstaw.</p></article>
-            <article class="card"><div class="ph">🔴 FITNESS<small>do dogrania: kobiety + kettlebell</small></div><h4>Fitness &amp; Kettlebell</h4><p>Zdrowy kręgosłup · BUP · Full Body Workout.</p></article>
-            <article class="card"><div class="ph">dzieci<small>galeria-dzieci.jpg</small></div><h4>Grupy dziecięce</h4><p>Technika i koordynacja dla najmłodszych.</p></article>
+            <article class="card"><img class="foto" style="height:110px;margin-bottom:12px" src="assets/zdjecia/druzyna-worki.jpg" alt="Trening kickboxingu przy workach"><h4>Kickboxing PZKb</h4><p>Starty w formułach PZKb i DFN: Light Contact, Kick Light, Pointfighting, Full Contact.</p></article>
+            <article class="card"><img class="foto" style="height:110px;margin-bottom:12px" src="assets/zdjecia/reksio-akcja-ring.jpg" alt="Akcja zawodnika klubu w ringu"><h4>Boks</h4><p>Technika i praca na tarczach — od podstaw.</p></article>
+            <article class="card"><img class="foto" style="height:110px;margin-bottom:12px" src="assets/zdjecia/galeria-druzyna.jpg" alt="Drużyna klubu podczas treningu"><h4>Fitness &amp; Kettlebell</h4><p>Zdrowy kręgosłup · BUP · Full Body Workout.</p></article>
+            <article class="card"><img class="foto" style="height:110px;margin-bottom:12px" src="assets/zdjecia/galeria-dzieci.jpg" alt="Zajęcia grupy dziecięcej klubu"><h4>Grupy dziecięce</h4><p>Technika i koordynacja dla najmłodszych.</p></article>
           </div>
         </div></section>
 
@@ -245,9 +248,9 @@
         <section class="sec soft"><div class="wrap">
           <div class="sec-head"><span class="no">04</span><h3>Trenerzy</h3><p>Zajęcia prowadzą trenerzy klubu</p></div>
           <div class="coaches">
-            <article class="coach"><div class="ph">PORTRET<small>reksio-profil.png · 3:4</small></div>
+            <article class="coach"><img class="foto" style="width:110px;height:150px;flex:none" src="assets/zdjecia/reksio-profil.png" alt="Portret trenera Przemysława Rekowskiego">
               <div><h4>Przemysław „Reksio” Rekowski</h4><p class="role">Trener</p><p>Brązowy medalista MŚ WAKO 2005 · ponad 150 walk w kickboxingu · zwycięzca turnieju GROMDA 9 (bilans 5–2) · wygrana walka na Fight Mode 2 (2026).</p></div></article>
-            <article class="coach"><div class="ph">🔴 PORTRET SOLO<small>do dogrania · 3:4</small></div>
+            <article class="coach"><img class="foto" style="width:110px;height:150px;flex:none" src="assets/zdjecia/trenerzy-reksio-marina.jpg" alt="Trenerzy Rekowski i Soczek na sali klubu">
               <div><h4>Marina Marzena Soczek</h4><p class="role">Trenerka</p><p>Prowadzi fitness kobiet oraz zajęcia dzieci i młodzieży; współprowadziła treningi w Starogardzie Gdańskim (2024).</p></div></article>
           </div>
         </div></section>
@@ -292,8 +295,8 @@
         <section class="sec wrap">
           <div class="sec-head"><span class="no">07</span><h3>Galeria</h3><p>Autentyczne zdjęcia klubu</p></div>
           <div class="gal">
-            <div class="ph">hero-team.jpg</div><div class="ph">druzyna-worki.jpg</div>
-            <div class="ph">galeria-dzieci.jpg</div><div class="ph">galeria-puchary-dfn.jpg</div>
+            <img class="foto" style="height:150px" src="assets/zdjecia/hero-team.jpg" alt="Drużyna REKSIO Fight Team"><img class="foto" style="height:150px" src="assets/zdjecia/druzyna-worki.jpg" alt="Trening przy workach">
+            <img class="foto" style="height:150px" src="assets/zdjecia/galeria-dzieci.jpg" alt="Grupa dziecięca klubu"><img class="foto" style="height:150px" src="assets/zdjecia/galeria-puchary-dfn.jpg" alt="Puchary klubu z turnieju DFN">
           </div>
         </section>
 
@@ -338,14 +341,14 @@
         <div><p class="eyebrow">Klub PZKb</p><h2>Trenuj kickboxing i boks</h2>
         <p class="lead">Licencjonowany klub PZKb · Skarszewy i Starogard Gdański.</p>
         <div class="actions"><a class="btn" href="#">Zapisz się</a><a class="btn ghost" href="#">Trenerzy</a></div></div>
-        <div class="ph" style="min-height:170px">hero-team.jpg<small>16:10</small></div>
+        <img class="foto" style="height:190px" src="assets/zdjecia/hero-team.jpg" alt="Drużyna REKSIO Fight Team">
       </div></div>
       <div class="ticker">KICKBOXING • BOKS • FITNESS •</div>
       <section class="sec wrap"><div class="sec-head"><span class="no">01</span><h3>O klubie</h3></div>
         <div class="txt"><p>Krótki tekst klubu i odnośniki do podstron poniżej.</p></div>
-        <div class="ph" style="min-height:110px;margin-top:12px">druzyna-worki.jpg</div></section>
+        <img class="foto" style="height:130px;margin-top:12px" src="assets/zdjecia/druzyna-worki.jpg" alt="Trening przy workach"></section>
       <section class="sec soft wrap"><div class="sec-head"><span class="no">04</span><h3>Trenerzy</h3></div>
-        <div class="coaches"><article class="coach"><div class="ph">reksio-profil.png</div><div><h4>Rekowski</h4><p class="role">Trener</p><p>Medalista MŚ WAKO 2005 · GROMDA 9.</p></div></article></div></section>
+        <div class="coaches"><article class="coach"><img class="foto" style="width:90px;height:120px;flex:none" src="assets/zdjecia/reksio-profil.png" alt="Portret trenera Przemysława Rekowskiego"><div><h4>Rekowski</h4><p class="role">Trener</p><p>Medalista MŚ WAKO 2005 · GROMDA 9.</p></div></article></div></section>
       <section class="sec wrap"><div class="sec-head"><span class="no">09</span><h3>Kontakt</h3></div>
         <a class="btn" href="#" style="display:block;text-align:center">Zapisz się na zajęcia</a></section>
     </div></div>
@@ -369,7 +372,7 @@
               <li><b>2022</b><p>Wygrany turniej GROMDA 9.</p></li>
               <li><b>2026</b><p>Wygrana walka Fight Mode 2 (TKO r.2).</p></li>
             </ul>
-            <div class="ph">🟡 galeria-gromda-win.jpg<small>tylko po zgodzie GROMDA</small></div>
+            <div class="cover" style="height:170px"><img class="foto" src="assets/zdjecia/reksio-puchar-gromda.jpg" alt="Przemysław Rekowski z pucharem po wygranej na GROMDA 9"><span class="cap">reksio-puchar-gromda.jpg</span></div>
           </div>
         </div>
       </article>
@@ -380,7 +383,7 @@
           <p class="crumbs">Wyniki / <b>Luzino 2026</b></p>
           <div class="subhead"><p class="eyebrow">4–5.12.2026 · PZKb</p><h3>Medale z Luzina</h3><p>Lead z wynikiem dnia i zdjęciem drużyny/pucharów.</p></div>
           <div class="subbody">
-            <div class="ph">galeria-puchary-dfn.jpg<small>zdjęcie nagłówkowe 16:9</small></div>
+            <div class="cover" style="height:150px"><img class="foto" src="assets/zdjecia/galeria-puchary-dfn.jpg" alt="Puchary klubu z turnieju DFN"><span class="cap">galeria-puchary-dfn.jpg · 16:9</span></div>
             <table class="rec"><tr><th>Zawodnik</th><th>Kategoria</th><th>Miejsce</th></tr>
             <tr><td>Oliwier Murmiło</td><td>Junior -74 kg LC</td><td>1.</td></tr>
             <tr><td>Daniel Bonk</td><td>Senior -94 kg KL</td><td>1.</td></tr></table>
