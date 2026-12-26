@@ -63,11 +63,11 @@ module.exports = (t) => {
   t.eq('hero: tytuł owinięty w 2 linie z maską wejścia', qa('.hero__line-inner').length, 2);
   t.eq('karta: numer ducha z data-index', qa('.card')[0].dataset.index, '01');
   t.eq('4 karty dyscyplin', qa('.card').length, 4);
-  t.eq('4 powody', qa('.why__item').length, 4);
+  t.eq('6 powodów', qa('.why__item').length, 6);
   t.eq('2 trenerzy', qa('.coach').length, 2);
   t.eq('2 zakładki miast', qa('#scheduleTabs .tab').length, 2);
-  t.eq('galeria: pusty stan (brak zdjęć)', qa('.gallery__item').length, 0);
-  t.eq('3 karty kontaktu', qa('[data-render="venues"] .venue').length, 3);
+  t.eq('galeria: 9 zdjęć z danych', qa('.gallery__item').length, 9);
+  t.eq('4 karty kontaktu', qa('[data-render="venues"] .venue').length, 4);
   t.eq('ticker ma treść', qa('.ticker__item').length >= 10, true);
   t.all(
     'wszystkie [data-field] wypełnione',
@@ -119,9 +119,9 @@ module.exports = (t) => {
   /* ======================= motywy + logo ======================= */
   const html = d.documentElement;
   t.eq('domyślny motyw', html.getAttribute('data-theme'), 'ring');
-  t.eq('domyślne logo', html.getAttribute('data-logo'), '01-tarcza');
+  t.eq('domyślne logo (oficjalne klubu)', html.getAttribute('data-logo'), '06-oficjalne');
   t.eq('6 kafelków motywów', qa('#themeOptions .swatch').length, 6);
-  t.eq('5 wariantów logo', qa('#logoOptions .logo-opt').length, 5);
+  t.eq('6 wariantów logo', qa('#logoOptions .logo-opt').length, 6);
   t.eq('panel wyglądu startowo ukryty', q('#studioPanel').hidden, true);
 
   const studioToggle = q('#studioToggle');
@@ -153,9 +153,22 @@ module.exports = (t) => {
   t.ok(
     'reset: wraca do domyślnych i czyści localStorage',
     html.getAttribute('data-theme') === 'ring' &&
-      html.getAttribute('data-logo') === '01-tarcza' &&
+      html.getAttribute('data-logo') === '06-oficjalne' &&
       window.localStorage.getItem('reksio:theme') === null
   );
+
+  // czcionka + układ (panel Wyglądu)
+  t.eq('czcionka: 4 opcje w panelu', qa('#fontOptions .opt-btn').length, 4);
+  const antonBtn = qa('#fontOptions .opt-btn').find((b) => b.dataset.id === 'anton');
+  antonBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  t.eq('czcionka: klik ustawia data-font', html.getAttribute('data-font'), 'anton');
+  t.eq('czcionka: zapis w localStorage', window.localStorage.getItem('reksio:font'), 'anton');
+  const wideBtn = qa('#layoutOptions .opt-btn').find((b) => b.dataset.id === 'wide');
+  wideBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  t.eq('układ: klik ustawia data-layout', html.getAttribute('data-layout'), 'wide');
+  t.ok('kariera: oś czasu (4) i tabela walk (nagłówek + 4)', qa('.career__item').length === 4 && qa('.career__table tr').length === 5);
+  t.eq('slider: 5 slajdów', qa('.gallery-slider__slide').length, 5);
+  t.eq('wyniki: 3 karty', qa('.result-card').length, 3);
 
   /* ======================= zapis przy starcie ======================= */
   const restored = makeDom('index.html', { storage: { 'reksio:theme': 'paper', 'reksio:logo': '04-blok' } });
@@ -177,8 +190,8 @@ module.exports = (t) => {
   const wz = makeDom('wzornik.html');
   const w = (sel) => Array.from(wz.document.querySelectorAll(sel));
   t.ok('wzornik: brak błędów JS', wz.errors.length === 0, wz.errors.join(' | '));
-  t.eq('wzornik: 5 kart logo', w('.wz-logo').length, 5);
-  t.eq('wzornik: każde logo na ciemnym i jasnym tle', w('.wz-logo__stage').length, 10);
+  t.eq('wzornik: 6 kart logo', w('.wz-logo').length, 6);
+  t.eq('wzornik: każde logo na ciemnym i jasnym tle', w('.wz-logo__stage').length, 12);
   t.eq('wzornik: 6 kart motywów', w('.wz-theme').length, 6);
   t.eq('wzornik: karty motywów mają data-theme', w('.wz-theme[data-theme]').length, 6);
   t.eq('wzornik: 6 kafelków tła', w('.wz-bg').length, 6);

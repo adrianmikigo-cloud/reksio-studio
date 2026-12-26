@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="ring" data-logo="01-tarcza">
+<html lang="pl" data-theme="ring" data-logo="06-oficjalne" data-font="oswald" data-layout="classic">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,7 +19,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/themes.css">
   <script>
@@ -32,8 +32,12 @@
         root.classList.add('js');
         var theme = localStorage.getItem("reksio:theme");
         var logo = localStorage.getItem("reksio:logo");
+        var font = localStorage.getItem("reksio:font");
+        var layout = localStorage.getItem("reksio:layout");
         if (theme) root.setAttribute("data-theme", theme);
         if (logo) root.setAttribute("data-logo", logo);
+        if (font) root.setAttribute("data-font", font);
+        if (layout) root.setAttribute("data-layout", layout);
       } catch (e) { /* tryb prywatny — zostają wartości domyślne */ }
     })();
   </script>
@@ -47,8 +51,8 @@
     <div class="nav__inner container">
       <a class="brand" href="#start" aria-label="REKSIO Fight Team — strona główna">
         <span class="logo-plate">
-          <img class="brand__logo" id="brandLogo" src="assets/logo/logo-01-tarcza.svg"
-               alt="REKSIO Fight Team" width="104" height="120">
+          <img class="brand__logo" id="brandLogo" src="assets/logo/logo-06-oficjalne.png"
+               alt="REKSIO Fight Team" width="126" height="112">
         </span>
         <span class="brand__text">
           <span class="brand__name">REKSIO</span>
@@ -60,6 +64,7 @@
         <a href="#o-klubie">O klubie</a>
         <a href="#dyscypliny">Dyscypliny</a>
         <a href="#trenerzy">Trenerzy</a>
+        <a href="#kariera">Kariera</a>
         <a href="#grafik">Grafik</a>
         <a href="#galeria">Galeria</a>
         <a href="#media">Media</a>
@@ -82,6 +87,7 @@
       <a href="#o-klubie">O klubie</a>
       <a href="#dyscypliny">Dyscypliny</a>
       <a href="#trenerzy">Trenerzy</a>
+      <a href="#kariera">Kariera</a>
       <a href="#grafik">Grafik</a>
       <a href="#galeria">Galeria</a>
       <a href="#media">Media</a>
@@ -95,14 +101,20 @@
       <div class="hero__glow" aria-hidden="true"></div>
       <span class="hero__ghost" aria-hidden="true">REKSIO</span>
       <div class="container hero__inner">
-        <p class="eyebrow hero-anim hero-anim--eyebrow" data-field="hero.eyebrow">Klub PZKb</p>
-        <h1 class="hero__title" data-field="hero.title">REKSIO Fight Team</h1>
-        <p class="hero__lead hero-anim hero-anim--lead" data-field="hero.lead"></p>
-        <div class="hero__actions hero-anim hero-anim--actions">
-          <a class="btn btn--primary" href="#grafik" data-field="hero.primaryCta">Zobacz grafik</a>
-          <a class="btn btn--ghost" href="#kontakt" data-field="hero.secondaryCta">Napisz do nas</a>
+        <div class="hero__text">
+          <p class="eyebrow hero-anim hero-anim--eyebrow" data-field="hero.eyebrow">Klub PZKb</p>
+          <h1 class="hero__title" data-field="hero.title">REKSIO Fight Team</h1>
+          <p class="hero__lead hero-anim hero-anim--lead" data-field="hero.lead"></p>
+          <div class="hero__actions hero-anim hero-anim--actions">
+            <a class="btn btn--primary" href="#kontakt" data-field="hero.primaryCta">Zapisz się na zajęcia</a>
+            <a class="btn btn--ghost" href="#trenerzy" data-field="hero.secondaryCta">Poznaj trenerów</a>
+          </div>
+          <ul class="hero__facts hero-anim hero-anim--facts" data-render="heroFacts" aria-label="Klub w skrócie"></ul>
         </div>
-        <ul class="hero__facts hero-anim hero-anim--facts" data-render="heroFacts" aria-label="Klub w skrócie"></ul>
+        <figure class="hero__photo hero-anim hero-anim--photo">
+          <img src="assets/zdjecia/hero-team.jpg" alt="Drużyna REKSIO Fight Team na sali treningowej" width="900" height="1125" fetchpriority="high">
+          <figcaption>Drużyna REKSIO Fight Team</figcaption>
+        </figure>
       </div>
 
       <div class="ticker" aria-hidden="true">
@@ -122,6 +134,9 @@
           <p data-field="about.text"></p>
           <p class="note" data-field="about.note"></p>
           <div class="pills" data-render="clubFacts" aria-label="Podstawowe informacje"></div>
+          <figure class="about__photo reveal">
+            <img src="assets/zdjecia/druzyna-worki.jpg" alt="Trening przy workach w sali REKSIO" loading="lazy" width="1000" height="750">
+          </figure>
         </div>
       </div>
     </section>
@@ -161,11 +176,23 @@
       </div>
     </section>
 
+    <!-- ============ KARIERA ============ -->
+    <section class="section" id="kariera">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__index">05</p>
+          <h2 class="section__title">Kariera</h2>
+          <p class="section__lead" data-field="career.lead"></p>
+        </div>
+        <div data-render="career"></div>
+      </div>
+    </section>
+
     <!-- ============ GRAFIK ============ -->
     <section class="section" id="grafik">
       <div class="container">
         <div class="section__head reveal">
-          <p class="section__index">05</p>
+          <p class="section__index">06</p>
           <h2 class="section__title">Grafik zajęć</h2>
           <p class="section__lead" data-field="schedule.note"></p>
         </div>
@@ -181,7 +208,7 @@
     <section class="section section--soft" id="galeria">
       <div class="container">
         <div class="section__head reveal">
-          <p class="section__index">06</p>
+          <p class="section__index">07</p>
           <h2 class="section__title">Galeria</h2>
           <p class="section__lead" data-field="gallery.note"></p>
         </div>
@@ -193,7 +220,7 @@
     <section class="section" id="media">
       <div class="container">
         <div class="section__head reveal">
-          <p class="section__index">07</p>
+          <p class="section__index">08</p>
           <h2 class="section__title">Turnieje i media</h2>
           <p class="section__lead" data-field="media.note"></p>
         </div>
@@ -208,6 +235,8 @@
             <ul class="social" data-render="social"></ul>
           </div>
         </div>
+        <h3 class="media__title results__title">Ostatnie wyniki</h3>
+        <div class="results reveal" data-render="results"></div>
       </div>
     </section>
 
@@ -215,7 +244,7 @@
     <section class="section section--soft" id="kontakt">
       <div class="container">
         <div class="section__head reveal">
-          <p class="section__index">08</p>
+          <p class="section__index">09</p>
           <h2 class="section__title">Zapisy i kontakt</h2>
           <p class="section__lead" data-field="contact.lead"></p>
         </div>
@@ -268,8 +297,8 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <span class="logo-plate">
-          <img class="footer__logo" id="footerLogo" src="assets/logo/logo-01-tarcza.svg"
-               alt="REKSIO Fight Team" width="104" height="120">
+          <img class="footer__logo" id="footerLogo" src="assets/logo/logo-06-oficjalne.png"
+               alt="REKSIO Fight Team" width="126" height="112">
         </span>
         <p class="footer__name" data-field="club.fullName"></p>
         <p class="footer__note" data-field="footer.note"></p>
@@ -277,6 +306,7 @@
       <nav class="footer__nav" aria-label="Nawigacja w stopce">
         <a href="#o-klubie">O klubie</a>
         <a href="#dyscypliny">Dyscypliny</a>
+        <a href="#kariera">Kariera</a>
         <a href="#grafik">Grafik</a>
         <a href="#galeria">Galeria</a>
         <a href="#media">Media</a>
@@ -288,7 +318,7 @@
           © <span id="year">2026</span> REKSIO Fight Team Skarszewy
         </p>
         <p class="footer__tbc">
-          Dane kontaktowe i grafik: do potwierdzenia z klubem.
+          Grafik zajęć i e-mail klubu: do potwierdzenia.
         </p>
       </div>
     </div>
@@ -321,10 +351,19 @@
         <p class="studio__label" id="logoLabel">Logo</p>
         <div class="logo-options" id="logoOptions" role="group" aria-labelledby="logoLabel"></div>
       </div>
+      <div class="studio__group">
+        <p class="studio__label" id="fontLabel">Czcionka nagłówków</p>
+        <div class="opt-list" id="fontOptions" role="group" aria-labelledby="fontLabel"></div>
+      </div>
+      <div class="studio__group">
+        <p class="studio__label" id="layoutLabel">Układ strony</p>
+        <div class="opt-list" id="layoutOptions" role="group" aria-labelledby="layoutLabel"></div>
+      </div>
       <button class="studio__reset" id="studioReset" type="button">Przywróć domyślne</button>
       <p class="studio__hint">
-        Wybór zapisuje się w tej przeglądarce (localStorage). Logo to koncepty
-        do zatwierdzenia przez klub — patrz <a href="wzornik.html">wzornik</a>.
+        Wybór zapisuje się w tej przeglądarce (localStorage). Domyślnie używamy
+        oficjalnego logo klubu; pozostałe znaki to koncepty — patrz
+        <a href="wzornik.html">wzornik</a>.
       </p>
     </div>
   </div>

@@ -6,8 +6,11 @@ jeszcze wgrany — patrz `skills/reksio-fight-team/references/FAKTY.md`, wiersz
 „Logo”. Do momentu zatwierdzenia żaden z plików poniżej **nie jest** znakiem
 oficjalnym i nie wolno podpisywać nim materiałów jako logo klubu.
 
+**Wyjątek:** plik `logo-06-oficjalne.png` to oficjalny znak klubu dostarczony przez właściciela (26.12.2026) — używany domyślnie na stronie. Koncepty SVG poniżej nadal NIE są oficjalnym znakiem.
+
 | Plik | Kształt | Do czego |
 | --- | --- | --- |
+| `logo-06-oficjalne.png` | oficjalny lockup klubu (tarcza, pięści, REKSIO FIGHT TEAM) | znak główny strony (domyślny), koszulki, plakaty |
 | `logo-01-tarcza.svg` | tarcza + monogram R | znak główny strony, koszulki, plakaty |
 | `logo-02-monogram.svg` | kwadrat (plate) + R | favicon, avatar, ikona aplikacji |
 | `logo-03-stempel.svg` | okrągły stempel + R | avatar FB/IG (kadr okrągły), pieczątki na plakatach |
