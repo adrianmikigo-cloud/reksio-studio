@@ -64,7 +64,7 @@ na stronie/treściach do czasu dopisania go ze źródłem.
 | Zrzutka klubu | https://zrzutka.pl/zrzutkarft — „Samochód dla drużyny Kick-Boxingu”, cel 60 000 zł na używany samochód drużyny; organizacja zweryfikowana (przelew/dowód/dokumenty) | zrzutka.pl, odczyt 26.12.2026 |
 | Logo na stronie | wyłącznie oficjalny znak klubu (`assets/logo/logo-06-oficjalne.png`, przezroczyste tło); koncepty 01–05 zdjęte ze strony i wzornika (pliki zostają w repo jako archiwum) | decyzja właściciela 26.12.2026 |
 | Domyślny wygląd strony | układ „Zdjęcie hero na górze” (`photo`) + Oswald 500 (cieńszy nagłówek) | decyzja właściciela 26.12.2026 |
-| Sponsorzy | IQ Recycling, Rekos (Patryk Rekowski — renowacja drewna), Baca, Sar Pol (usługi BHP i podwykonawcze) — loga na stronie, sekcja Sponsorzy | materiały (JPG) od właściciela klubu, 27.12.2026; SAR POL przycięty do znaku (bez stopki kontaktowej) |
+| Sponsorzy | IQ Recycling, Rekos (Patryk Rekowski — renowacja drewna), Baca, Sar Pol (usługi BHP i podwykonawcze) — oryginalne grafiki JPG na białych kartach, sekcja Sponsorzy | materiały od właściciela klubu, 27.12.2026 |
 
 ## Do potwierdzenia (NIE wymyślać)
 
@@ -74,8 +74,8 @@ na stronie/treściach do czasu dopisania go ze źródłem.
 - terminy i wyniki najbliższych turniejów, lista zawodników na starcie;
 - zasady użycia oficjalnego logo (brandbook: pola ochronne, wersje mono, dopuszczalne tła) — sam znak wgrany 26.12.2026 (patrz wyżej);
 - regulamin zapisów, zgody rodziców (grupy dziecięce), RODO formularza;
-- lepsze pliki logo sponsorów (PNG/SVG od firm) — na stronie wersje
-  przerobione z JPG od właściciela (27.12.2026);
+- lepsze pliki logo sponsorów (PNG/SVG od firm) — na stronie oryginały
+  JPG od właściciela (27.12.2026);
 - profil BuyCoffee / „postaw kawę” klubu — nie znaleziono w sieci (26.12.2026);
   przycisk „Postaw nam kawę” prowadzi na razie do zweryfikowanej Zrzutki.
 
