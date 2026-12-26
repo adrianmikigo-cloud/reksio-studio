@@ -167,7 +167,7 @@ module.exports = (t) => {
   t.ok('kariera: oś czasu (4) i tabela walk (nagłówek + 4)', qa('.career__item').length === 4 && qa('.career__table tr').length === 5);
   t.eq('slider: 5 slajdów', qa('.gallery-slider__slide').length, 5);
   t.eq('wyniki: 3 karty', qa('.result-card').length, 3);
-  t.eq('sponsorzy: miejsca na logo partnerów', qa('.sponsor-slot').length, 3);
+  t.eq('sponsorzy: karty partnerów z logo', qa('.sponsor-slot__img').length, 4);
   t.eq('stopka: akcje wsparcia (Zrzutka + kawa)', qa('.support-link').length, 2);
   t.ok('stopka: link do Zrzutki klubu', qa('.support-link').some((a) => a.getAttribute('href') === 'https://zrzutka.pl/zrzutkarft'));
   t.eq('stopka: banery social z logo klubu', qa('.footer .social__banner').length, 2);
