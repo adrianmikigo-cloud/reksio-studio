@@ -1096,11 +1096,18 @@
     const sections = Object.keys(byId)
       .map((id) => document.getElementById(id))
       .filter(Boolean);
+    // \u201eTrenerzy i kariera\u201d to jedna zakładka menu — sekcja Kariera
+    // podświetla ten sam link co sekcja Trenerzy.
+    const career = document.getElementById('kariera');
+    if (career && byId['trenerzy'] && byId['trenerzy'].length && !sections.includes(career)) {
+      sections.push(career);
+    }
     if (!sections.length) return;
 
     function setActive(id) {
+      const wanted = id === 'kariera' ? 'trenerzy' : id;
       Object.keys(byId).forEach((key) => {
-        byId[key].forEach((a) => a.classList.toggle('is-active', key === id));
+        byId[key].forEach((a) => a.classList.toggle('is-active', key === wanted));
       });
     }
 
