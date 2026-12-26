@@ -50,7 +50,7 @@
   --container: 1160px;
   --gutter: clamp(1.1rem, 4vw, 2.5rem);
   --section-y: clamp(4rem, 9vw, 7.5rem);
-  --nav-h: 86px;
+  --nav-h: 94px;
 
   /* --- TOKENY RUCHU (kanon: TOKENY-RUCHU.md — nie zmieniaj wartości) --- */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -1859,8 +1859,8 @@ html[data-layout="photo"] .hero__photo { order: -1; }
 
 /* Oficjalne logo klubu: lockup zawiera nazwę, więc chowamy tekst obok znaku */
 html[data-logo="06-oficjalne"] .brand__text { display: none; }
-html[data-logo="06-oficjalne"] .brand__logo { height: 70px; }
-html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
+html[data-logo="06-oficjalne"] .brand__logo { height: 78px; }
+html[data-logo="06-oficjalne"] .footer__logo { height: 92px; }
 
 /* Hero ze zdjęciem po prawej */
 .hero__photo {
@@ -2243,7 +2243,7 @@ html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
 
 @media (min-width: 1024px) {
   :root {
-    --nav-h: 90px;
+    --nav-h: 98px;
   }
 
   .hero__lead {
@@ -2633,10 +2633,11 @@ html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
 .sponsor-slot {
   display: grid;
   place-items: center;
-  min-height: 7.5rem;
-  padding: 1.25rem;
-  border: 1px dashed var(--line);
-  text-align: center;
+  min-height: 8rem;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
 }
 
 .sponsor-slot__label {
@@ -2650,7 +2651,7 @@ html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
 
 .sponsor-slot__img {
   max-width: 100%;
-  max-height: 7.5rem;
+  max-height: 8.5rem;
   width: auto;
   height: auto;
 }

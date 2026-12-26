@@ -197,12 +197,12 @@
         'albo złap trenera na sali \u2014 formy wsparcia ustalamy indywidualnie.',
       cta: { label: 'Zostań sponsorem \u2014 napisz do klubu', href: '#kontakt' },
       // Loga sponsorów (materiały od właściciela, 27.12.2026) —
-      // wersje PNG z przezroczystym tłem w assets/sponsorzy/.
+      // oryginalne grafiki JPG na białych kartach (assets/sponsorzy/).
       items: [
-        { src: 'assets/sponsorzy/iq-recycling.png', name: 'IQ Recycling' },
-        { src: 'assets/sponsorzy/rekos.png', name: 'Rekos \u2014 Patryk Rekowski, renowacja drewna' },
-        { src: 'assets/sponsorzy/baca.png', name: 'Baca' },
-        { src: 'assets/sponsorzy/sar-pol.png', name: 'Sar Pol \u2014 usługi BHP i podwykonawcze' },
+        { src: 'assets/sponsorzy/iq-recycling.jpg', name: 'IQ Recycling' },
+        { src: 'assets/sponsorzy/rekos.jpg', name: 'Rekos \u2014 Patryk Rekowski, renowacja drewna' },
+        { src: 'assets/sponsorzy/baca.jpg', name: 'Baca' },
+        { src: 'assets/sponsorzy/sar-pol.jpg', name: 'Sar Pol \u2014 usługi BHP i podwykonawcze' },
       ],
     },
 
