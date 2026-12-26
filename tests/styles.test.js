@@ -125,14 +125,10 @@ module.exports = (t) => {
     t.ok(`kontrast ${id}: akcent/bg ≥ 3`, contrast(accent, bg) >= 3, contrast(accent, bg).toFixed(2) + ':1');
     t.ok(`kontrast ${id}: ostrzeżenie (tekst/tło ostrzeżenia) ≥ 4.5`, Number.isFinite(contrast(warn, warnBg)) ? contrast(warn, warnBg) >= 4.5 : false, contrast(warn, warnBg).toFixed(2) + ':1');
     t.ok(`kontrast ${id}: tekst na pasku nawigacji ≥ 4.5`, contrast(text, navBg) >= 4.5, contrast(text, navBg).toFixed(2) + ':1');
-    // widoczność logo: biel znaku na tle motywu (albo na ciemnej płytce)
-    const plate = tokens['--logo-plate'];
-    const plateColor = plate && plate !== 'transparent' ? parseColor(plate) : bg;
-    t.ok(
-      `logo ${id}: biel znaku widoczna na tle/płytce ≥ 4.5`,
-      contrast({ r: 244, g: 244, b: 245, a: 1 }, plateColor) >= 4.5,
-      contrast({ r: 244, g: 244, b: 245, a: 1 }, plateColor).toFixed(2) + ':1'
-    );
+    // logo klubu zawsze na przezroczystym tle — żadnej czarnej płytki,
+    // także w jasnym motywie paper (decyzja właściciela 2026-12-26);
+    // czarna tarcza znaku sama zapewnia kontrast na jasnym tle.
+    t.eq(`logo ${id}: płytka logo przezroczysta`, tokens['--logo-plate'], 'transparent');
 
     const strong = parseColor(tokens['--accent-strong']);
     t.ok(

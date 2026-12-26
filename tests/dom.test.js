@@ -120,8 +120,10 @@ module.exports = (t) => {
   const html = d.documentElement;
   t.eq('domyślny motyw', html.getAttribute('data-theme'), 'ring');
   t.eq('domyślne logo (oficjalne klubu)', html.getAttribute('data-logo'), '06-oficjalne');
+  t.eq('domyślny układ (zdjęcie hero na górze)', html.getAttribute('data-layout'), 'photo');
+  t.eq('domyślna czcionka (Oswald)', html.getAttribute('data-font'), 'oswald');
   t.eq('6 kafelków motywów', qa('#themeOptions .swatch').length, 6);
-  t.eq('6 wariantów logo', qa('#logoOptions .logo-opt').length, 6);
+  t.eq('brak wyboru logo w panelu (tylko oficjalny znak klubu)', qa('#logoOptions .logo-opt').length, 0);
   t.eq('panel wyglądu startowo ukryty', q('#studioPanel').hidden, true);
 
   const studioToggle = q('#studioToggle');
@@ -139,13 +141,9 @@ module.exports = (t) => {
   t.eq('motyw: aria-pressed na wybranym', reelsSwatch.getAttribute('aria-pressed'), 'true');
   t.eq('motyw: tylko jeden wybrany', qa('#themeOptions .swatch[aria-pressed="true"]').length, 1);
 
-  // wybór logo
-  const stempel = qa('#logoOptions .logo-opt').find((b) => b.dataset.id === '03-stempel');
-  stempel.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-  t.eq('logo: klik ustawia data-logo', html.getAttribute('data-logo'), '03-stempel');
-  t.eq('logo: zapis w localStorage', window.localStorage.getItem('reksio:logo'), '03-stempel');
-  t.ok('logo: nawigacja podmieniona', q('#brandLogo').getAttribute('src') === 'assets/logo/logo-03-stempel.svg', q('#brandLogo').getAttribute('src'));
-  t.ok('logo: stopka podmieniona', q('#footerLogo').getAttribute('src') === 'assets/logo/logo-03-stempel.svg', q('#footerLogo').getAttribute('src'));
+  // logo: wyłącznie oficjalny znak klubu — ten sam w nawigacji i w stopce
+  t.ok('logo: nawigacja używa oficjalnego znaku', q('#brandLogo').getAttribute('src').endsWith('logo-06-oficjalne.png'), q('#brandLogo').getAttribute('src'));
+  t.ok('logo: stopka używa oficjalnego znaku', q('#footerLogo').getAttribute('src').endsWith('logo-06-oficjalne.png'), q('#footerLogo').getAttribute('src'));
   t.ok('logo: alt opisany', /REKSIO/.test(q('#brandLogo').getAttribute('alt')), q('#brandLogo').getAttribute('alt'));
 
   // reset
@@ -169,20 +167,24 @@ module.exports = (t) => {
   t.ok('kariera: oś czasu (4) i tabela walk (nagłówek + 4)', qa('.career__item').length === 4 && qa('.career__table tr').length === 5);
   t.eq('slider: 5 slajdów', qa('.gallery-slider__slide').length, 5);
   t.eq('wyniki: 3 karty', qa('.result-card').length, 3);
+  t.eq('sponsorzy: miejsca na logo partnerów', qa('.sponsor-slot').length, 3);
+  t.eq('stopka: akcje wsparcia (Zrzutka + kawa)', qa('.support-link').length, 2);
+  t.ok('stopka: link do Zrzutki klubu', qa('.support-link').some((a) => a.getAttribute('href') === 'https://zrzutka.pl/zrzutkarft'));
+  t.eq('stopka: banery social z logo klubu', qa('.footer .social__banner').length, 2);
 
   /* ======================= zapis przy starcie ======================= */
   const restored = makeDom('index.html', { storage: { 'reksio:theme': 'paper', 'reksio:logo': '04-blok' } });
   t.eq('start: motyw z localStorage', restored.document.documentElement.getAttribute('data-theme'), 'paper');
   t.ok(
-    'start: logo z localStorage',
-    restored.document.querySelector('#brandLogo').getAttribute('src') === 'assets/logo/logo-04-blok.svg',
+    'start: logo zawsze oficjalne (stary zapis logo ignorowany)',
+    restored.document.querySelector('#brandLogo').getAttribute('src').endsWith('logo-06-oficjalne.png'),
     restored.document.querySelector('#brandLogo').getAttribute('src')
   );
 
-  /* ======================= linki ?theme= / ?logo= ======================= */
+  /* ======================= linki ?theme= ======================= */
   const fromLink = makeDom('index.html', { query: '?theme=tatami&logo=05-pion' });
   t.eq('link: ?theme=tatami działa', fromLink.document.documentElement.getAttribute('data-theme'), 'tatami');
-  t.eq('link: ?logo=05-pion działa', fromLink.document.documentElement.getAttribute('data-logo'), '05-pion');
+  t.eq('link: ?logo= ignorowane (zawsze oficjalny znak klubu)', fromLink.document.documentElement.getAttribute('data-logo'), '06-oficjalne');
   const badLink = makeDom('index.html', { query: '?theme=nie-ma&logo=xxx' });
   t.eq('link: nieznany motyw ignorowany', badLink.document.documentElement.getAttribute('data-theme'), 'ring');
 
@@ -190,8 +192,8 @@ module.exports = (t) => {
   const wz = makeDom('wzornik.html');
   const w = (sel) => Array.from(wz.document.querySelectorAll(sel));
   t.ok('wzornik: brak błędów JS', wz.errors.length === 0, wz.errors.join(' | '));
-  t.eq('wzornik: 6 kart logo', w('.wz-logo').length, 6);
-  t.eq('wzornik: każde logo na ciemnym i jasnym tle', w('.wz-logo__stage').length, 12);
+  t.eq('wzornik: tylko karta oficjalnego logo klubu', w('.wz-logo').length, 1);
+  t.eq('wzornik: logo na ciemnym i jasnym tle', w('.wz-logo__stage').length, 2);
   t.eq('wzornik: 6 kart motywów', w('.wz-theme').length, 6);
   t.eq('wzornik: karty motywów mają data-theme', w('.wz-theme[data-theme]').length, 6);
   t.eq('wzornik: 6 kafelków tła', w('.wz-bg').length, 6);

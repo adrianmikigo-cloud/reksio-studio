@@ -50,12 +50,23 @@ module.exports = (t) => {
   const clubData = require('../site/js/data/club-data.js');
   const appearance = clubData.appearance;
   t.eq('wygląd: 6 motywów w danych', appearance.themes.length, 6);
-  t.eq('wygląd: 6 logo w danych (oficjalne + koncepty)', appearance.logos.length, 6);
+  t.eq('wygląd: tylko oficjalne logo klubu w danych', appearance.logos.length, 1);
   t.ok(
     'wygląd: domyślne motyw i logo istnieją',
     appearance.themes.some((x) => x.id === appearance.defaultTheme) && appearance.logos.some((x) => x.id === appearance.defaultLogo)
   );
   t.all('wygląd: pliki logo istnieją', appearance.logos, (logo) => exists('site/' + logo.src));
+  t.eq('wygląd: domyślny układ to zdjęcie hero na górze', appearance.defaultLayout, 'photo');
+  t.eq('wygląd: domyślna czcionka to Oswald', appearance.defaultFont, 'oswald');
+  t.all('social: pliki bannerów istnieją', clubData.media.social, (x) => Boolean(x.banner) && exists('site/' + x.banner));
+  t.ok(
+    'dane: sponsorzy bez wymyślonych nazw i logo',
+    clubData.sponsors.items.length > 0 && clubData.sponsors.items.every((i) => !i.src && /miejsce/i.test(i.label || ''))
+  );
+  t.ok(
+    'dane: link do Zrzutki klubu',
+    clubData.supportLinks.some((l) => l.url === 'https://zrzutka.pl/zrzutkarft')
+  );
   t.all(
     'wygląd: id logo zgadza się z nazwą pliku',
     appearance.logos,
