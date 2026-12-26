@@ -40,12 +40,13 @@
 
   /* --- typografia --- */
   --font-head: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --headweight: 500; /* cieńsze nagłówki; panel Wygląd nadpisuje wg data-font */
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* --- geometria --- */
   --radius: 14px;
   --radius-sm: 8px;
-  --radius-pill: 999px;
+  --radius-pill: 0; /* finalnie: przyciski bez zaokrągleń (decyzja właściciela, 26.12.2026) */
   --container: 1160px;
   --gutter: clamp(1.1rem, 4vw, 2.5rem);
   --section-y: clamp(4rem, 9vw, 7.5rem);
@@ -118,7 +119,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-head);
-  font-weight: 600;
+  font-weight: var(--headweight);
   line-height: 1.06;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -128,6 +129,8 @@ h3 {
 
 p {
   margin: 0;
+  text-align: justify;
+  hyphens: auto;
 }
 
 ul {
@@ -535,6 +538,7 @@ ul {
    Konturujemy literę zamiast wypełniać ją kolorem — kontrast tekstu treści
    zostaje nietknięty, a hero dostaje głębię bez żadnego zdjęcia. */
 .hero__ghost {
+  display: none;
   position: absolute;
   right: -0.06em;
   top: 50%;
@@ -630,11 +634,17 @@ ul {
 }
 
 .hero__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.hero__text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.35rem;
-  padding-bottom: clamp(3rem, 7vw, 5rem);
 }
 
 .eyebrow {
@@ -645,7 +655,7 @@ ul {
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--warn-text);
+  color: var(--accent);
 }
 
 .eyebrow::before {
@@ -657,7 +667,7 @@ ul {
 
 .hero__title {
   font-size: clamp(2.6rem, 8.2vw, 6rem);
-  font-weight: 700;
+  font-weight: var(--headweight);
   line-height: 0.94;
   letter-spacing: -0.01em;
 }
@@ -871,14 +881,15 @@ ul {
 .badge {
   display: inline-block;
   padding: 0.1rem 0.45rem;
-  border: 1px dashed var(--warn-line);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-strong);
+  border-radius: 0;
+  background: var(--accent-strong);
   font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--warn-text);
+  color: #fff;
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -1820,7 +1831,310 @@ ul {
 
 .noscript {
   padding-block: 1rem;
-  color: var(--warn-text);
+  color: #fff;
+}
+
+
+/* --------------------------------------------------------------------------
+   Finalny układ (26.12.2026): panel czcionek/układów, hero ze zdjęciem,
+   kariera, wyniki, slider + galeria przewijana. Kolory czcionek: biel +
+   czerwień; przyciski kwadratowe (token --radius-pill: 0).
+   -------------------------------------------------------------------------- */
+
+/* Kroje nagłówków i waga (panel Wygląd: data-font na <html>) */
+html[data-font="anton"] { --font-head: "Anton", Impact, sans-serif; --headweight: 400; }
+html[data-font="bebas"] { --font-head: "Bebas Neue", Impact, sans-serif; --headweight: 400; }
+html[data-font="archivo"] { --font-head: "Archivo Black", sans-serif; --headweight: 400; }
+html[data-font="oswald"] { --font-head: "Oswald", "Arial Narrow", Impact, sans-serif; --headweight: 500; }
+.hero__title-accent { color: var(--accent); }
+
+/* Układy strony (panel Wygląd: data-layout) — zmiana od samej góry */
+html[data-layout="wide"] { --container: 1320px; }
+html[data-layout="wide"] .hero__title { font-size: clamp(3.2rem, 9vw, 7.2rem); }
+html[data-layout="compact"] { --section-y: 2.6rem; }
+html[data-layout="photo"] .hero__photo { order: -1; }
+@media (min-width: 900px) {
+  html[data-layout="photo"] .hero__inner { grid-template-columns: 1fr; }
+}
+
+/* Oficjalne logo klubu: lockup zawiera nazwę, więc chowamy tekst obok znaku */
+html[data-logo="06-oficjalne"] .brand__text { display: none; }
+html[data-logo="06-oficjalne"] .brand__logo { height: 52px; }
+html[data-logo="06-oficjalne"] .footer__logo { height: 76px; }
+
+/* Hero ze zdjęciem po prawej */
+.hero__photo {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-card);
+}
+.hero__photo img { width: 100%; height: 260px; object-fit: cover; }
+.hero__photo figcaption {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  background: var(--overlay-bg);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.4rem 0.7rem;
+}
+@media (min-width: 900px) {
+  .hero__inner { grid-template-columns: 1.12fr 0.88fr; align-items: center; }
+  .hero__photo img { height: 440px; }
+}
+
+/* Zdjęcie w sekcji O klubie */
+.about__photo { margin: 1.5rem 0 0; }
+.about__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Zdjęcia w kartach dyscyplin i trenerów */
+.card__photo {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+  background: var(--bg-card);
+}
+.coach__photo {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  transition: transform var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .coach:hover .coach__photo { transform: scale(1.06); border-color: var(--accent); }
+}
+
+/* Kariera: oś czasu + karta najnowszej walki + tabela */
+.career { display: grid; gap: 1.25rem; }
+.career__timeline {
+  list-style: none;
+  border-left: 2px solid var(--line-strong);
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 1.1rem;
+}
+.career__item { position: relative; }
+.career__item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.4rem - 7px);
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.career__date {
+  font-family: var(--font-head);
+  font-weight: var(--headweight);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.career__text { color: var(--text-muted); font-size: 0.95rem; }
+.career-card {
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  padding: 1.25rem;
+  height: 100%;
+}
+.career-card h3 { font-size: 1.05rem; margin-bottom: 0.8rem; }
+.career-card dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 0.9rem; font-size: 0.92rem; }
+.career-card dt { color: var(--text-muted); }
+.career-card dd { margin: 0; }
+.career__table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 1.25rem; }
+.career__table th,
+.career__table td { border: 1px solid var(--line); padding: 0.65rem 0.8rem; text-align: left; }
+.career__table th {
+  background: var(--bg-card);
+  font-family: var(--font-head);
+  font-weight: var(--headweight);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+.career__note { color: var(--text-dim); font-size: 0.85rem; margin-top: 0.8rem; }
+@media (min-width: 900px) {
+  .career { grid-template-columns: 1.5fr 0.8fr; }
+}
+
+/* Wyniki (sekcja Turnieje i media) */
+.results {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  margin-top: 1rem;
+}
+.results__title { margin-top: 2rem; }
+.result-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  padding: 1.25rem;
+}
+.result__date {
+  display: inline-block;
+  background: var(--accent-strong);
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: var(--headweight);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  margin-bottom: 0.7rem;
+  border-radius: 0;
+}
+.result-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+.result-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* Galerie: slider + pasek przewijany + siatka (#gallery jest obudową) */
+.gallery { display: block; }
+.gallery__grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+.gal-label {
+  font-family: var(--font-head);
+  font-weight: var(--headweight);
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 1.4rem 0 0.7rem;
+}
+.gallery-slider {
+  position: relative;
+  height: min(56vw, 360px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  margin-bottom: 1rem;
+}
+.gallery-slider__slide {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-image) var(--ease-out);
+}
+.gallery-slider__slide.is-on { opacity: 1; pointer-events: auto; }
+.gallery-slider__slide img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-slider__cap {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  background: var(--overlay-bg);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.7rem;
+}
+.gallery-slider__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--overlay-bg);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.gallery-slider__btn--prev { left: 0.6rem; }
+.gallery-slider__btn--next { right: 0.6rem; }
+@media (hover: hover) and (pointer: fine) {
+  .gallery-slider__btn:hover { background: var(--accent-strong); }
+}
+.gallery-slider__dots { position: absolute; right: 0.75rem; bottom: 0.75rem; display: flex; gap: 0.4rem; }
+.gallery-slider__dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.gallery-slider__dot.is-on { background: var(--accent); }
+.gallery-marquee {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  padding: 0.6rem 0;
+  margin-bottom: 1rem;
+}
+.gallery-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: gallery-marquee var(--dur-marquee) linear infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gallery-marquee:hover .gallery-marquee__track { animation-play-state: paused; }
+}
+.gallery-marquee__half { display: flex; gap: 0.75rem; padding-right: 0.75rem; }
+.gallery-marquee__half img {
+  width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex: 0 0 auto;
+}
+@keyframes gallery-marquee { to { transform: translateX(-50%); } }
+
+/* Panel Wygląd: przyciski czcionek i układów */
+.opt-list { display: grid; gap: 0.45rem; }
+.opt-btn {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out);
+}
+.opt-btn[aria-pressed="true"] {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .opt-btn:hover { border-color: var(--accent-line); }
 }
 
 /* --------------------------------------------------------------------------
@@ -2277,6 +2591,10 @@ ul {
   .ticker {
     overflow-x: auto;
   }
+
+  .gallery-marquee { overflow-x: auto; }
+  .gallery-marquee__track { animation: none; }
+  .gallery-slider__slide { transition: none; }
 
   .card:hover,
   .gallery__item:hover,

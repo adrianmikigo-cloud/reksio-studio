@@ -156,7 +156,16 @@
           .split('\n')
           .forEach((line) => {
             const lineEl = el('span', 'hero__line');
-            lineEl.appendChild(el('span', 'hero__line-inner', line));
+            const inner = el('span', 'hero__line-inner');
+            const accentAt = line.toLowerCase().indexOf('kickboxing');
+            if (accentAt >= 0) {
+              inner.appendChild(document.createTextNode(line.slice(0, accentAt)));
+              inner.appendChild(el('span', 'hero__title-accent', line.slice(accentAt, accentAt + 'kickboxing'.length)));
+              inner.appendChild(document.createTextNode(line.slice(accentAt + 'kickboxing'.length)));
+            } else {
+              inner.textContent = line;
+            }
+            lineEl.appendChild(inner);
             node.appendChild(lineEl);
           });
         return;
@@ -219,6 +228,14 @@
       const card = el('article', 'card reveal');
       card.dataset.index = String(i + 1).padStart(2, '0');
       card.appendChild(el('p', 'card__index', String(i + 1).padStart(2, '0')));
+      if (item.photo) {
+        const photo = el('img', 'card__photo');
+        photo.src = item.photo;
+        photo.alt = item.photoAlt || '';
+        photo.loading = 'lazy';
+        photo.decoding = 'async';
+        card.appendChild(photo);
+      }
       card.appendChild(el('h3', 'card__title', item.name));
       if (item.lead) card.appendChild(el('p', 'card__lead', item.lead));
       card.appendChild(el('p', 'card__text', item.text));
@@ -256,7 +273,16 @@
     if (!box) return;
     data.coaches.forEach((coach) => {
       const card = el('article', 'coach reveal');
-      card.appendChild(el('div', 'coach__mono', monogram(coach.name)));
+      if (coach.photo) {
+        const photo = el('img', 'coach__photo');
+        photo.src = coach.photo;
+        photo.alt = coach.photoAlt || '';
+        photo.loading = 'lazy';
+        photo.decoding = 'async';
+        card.appendChild(photo);
+      } else {
+        card.appendChild(el('div', 'coach__mono', monogram(coach.name)));
+      }
       const body = el('div', 'coach__body');
       body.appendChild(el('h3', 'coach__name', coach.name));
       body.appendChild(el('p', 'coach__role', coach.role));
@@ -270,6 +296,50 @@
       card.appendChild(body);
       box.appendChild(card);
     });
+  }
+
+  /* ---------------- kariera ---------------- */
+
+  function renderCareer() {
+    const box = qs('[data-render="career"]');
+    if (!box || !data.career) return;
+
+    const grid = el('div', 'career reveal');
+    const list = el('ul', 'career__timeline');
+    data.career.timeline.forEach((item) => {
+      const li = el('li', 'career__item');
+      li.appendChild(el('p', 'career__date', item.date));
+      li.appendChild(el('p', 'career__text', item.text));
+      list.appendChild(li);
+    });
+    grid.appendChild(list);
+
+    const card = el('aside', 'career-card');
+    card.appendChild(el('h3', null, data.career.latest.title));
+    const dl = el('dl');
+    data.career.latest.rows.forEach((row) => {
+      dl.appendChild(el('dt', null, row[0]));
+      dl.appendChild(el('dd', null, row[1]));
+    });
+    card.appendChild(dl);
+    grid.appendChild(card);
+    box.appendChild(grid);
+
+    const table = el('table', 'career__table');
+    const headRow = el('tr');
+    ['Data', 'Gala', 'Przeciwnik', 'Wynik'].forEach((head) => {
+      headRow.appendChild(el('th', null, head));
+    });
+    table.appendChild(headRow);
+    data.career.fights.forEach((fight) => {
+      const tr = el('tr');
+      [fight.date, fight.event, fight.opponent, fight.result].forEach((value) => {
+        tr.appendChild(el('td', null, value));
+      });
+      table.appendChild(tr);
+    });
+    box.appendChild(table);
+    if (data.career.note) box.appendChild(el('p', 'career__note', data.career.note));
   }
 
   /* ---------------- grafik ---------------- */
@@ -391,6 +461,68 @@
       return;
     }
 
+    /* Slider zdjęć: fade + autoplay co 5 s, pauza po najechaniu. */
+    const sliderItems = items.slice(0, 5);
+    const slider = el('div', 'gallery-slider reveal');
+    sliderItems.forEach((item, i) => {
+      const slide = el('button', 'gallery-slider__slide' + (i === 0 ? ' is-on' : ''));
+      slide.type = 'button';
+      slide.dataset.index = String(i);
+      slide.setAttribute(
+        'aria-label',
+        'Powiększ zdjęcie: ' + (item.caption || item.alt || 'zdjęcie ' + (i + 1))
+      );
+      const img = el('img');
+      img.src = item.src;
+      img.alt = item.alt || '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      slide.appendChild(img);
+      if (item.caption) slide.appendChild(el('span', 'gallery-slider__cap', item.caption));
+      slider.appendChild(slide);
+    });
+    const prevBtn = el('button', 'gallery-slider__btn gallery-slider__btn--prev', '‹');
+    prevBtn.type = 'button';
+    prevBtn.setAttribute('aria-label', 'Poprzednie zdjęcie');
+    const nextBtn = el('button', 'gallery-slider__btn gallery-slider__btn--next', '›');
+    nextBtn.type = 'button';
+    nextBtn.setAttribute('aria-label', 'Następne zdjęcie');
+    const dotsBox = el('div', 'gallery-slider__dots');
+    sliderItems.forEach((item, i) => {
+      const dot = el('button', 'gallery-slider__dot' + (i === 0 ? ' is-on' : ''));
+      dot.type = 'button';
+      dot.dataset.index = String(i);
+      dot.setAttribute('aria-label', 'Zdjęcie ' + (i + 1) + ' z ' + sliderItems.length);
+      dotsBox.appendChild(dot);
+    });
+    slider.appendChild(prevBtn);
+    slider.appendChild(nextBtn);
+    slider.appendChild(dotsBox);
+    box.appendChild(el('p', 'gal-label', 'Slider zdjęć'));
+    box.appendChild(slider);
+
+    /* Galeria przewijana: pasek marquee (druga połowa dekoracyjna). */
+    const marquee = el('div', 'gallery-marquee reveal');
+    const track = el('div', 'gallery-marquee__track');
+    [0, 1].forEach((copy) => {
+      const half = el('div', 'gallery-marquee__half');
+      if (copy === 1) half.setAttribute('aria-hidden', 'true');
+      items.forEach((item) => {
+        const img = el('img');
+        img.src = item.src;
+        img.alt = copy === 0 ? item.alt || '' : '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        half.appendChild(img);
+      });
+      track.appendChild(half);
+    });
+    marquee.appendChild(track);
+    box.appendChild(el('p', 'gal-label', 'Galeria przewijana'));
+    box.appendChild(marquee);
+
+    /* Galeria normalna: siatka miniaturek z lightboxem. */
+    const grid = el('div', 'gallery__grid');
     items.forEach((item, i) => {
       const btn = el('button', 'gallery__item reveal');
       btn.type = 'button';
@@ -402,10 +534,43 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       btn.appendChild(img);
-      box.appendChild(btn);
+      grid.appendChild(btn);
     });
+    box.appendChild(el('p', 'gal-label', 'Galeria normalna'));
+    box.appendChild(grid);
 
-    initLightbox(items);
+    const lightbox = initLightbox(items);
+
+    /* Slider: strzałki i kropki zmieniają slajd, klik otwiera lightbox. */
+    let slideIndex = 0;
+    let slideTimer = null;
+    const slideEls = qsa('.gallery-slider__slide', slider);
+    const dotEls = qsa('.gallery-slider__dot', slider);
+    function showSlide(i) {
+      slideIndex = ((i % slideEls.length) + slideEls.length) % slideEls.length;
+      slideEls.forEach((slideEl, k) => slideEl.classList.toggle('is-on', k === slideIndex));
+      dotEls.forEach((dotEl, k) => dotEl.classList.toggle('is-on', k === slideIndex));
+    }
+    prevBtn.addEventListener('click', () => showSlide(slideIndex - 1));
+    nextBtn.addEventListener('click', () => showSlide(slideIndex + 1));
+    slideEls.forEach((slideEl) => {
+      slideEl.addEventListener('click', () => {
+        if (lightbox) lightbox.open(Number(slideEl.dataset.index) || 0);
+      });
+    });
+    dotEls.forEach((dotEl) => {
+      dotEl.addEventListener('click', () => showSlide(Number(dotEl.dataset.index) || 0));
+    });
+    function playSlides() {
+      if (prefersReducedMotion()) return;
+      slideTimer = window.setInterval(() => showSlide(slideIndex + 1), 5000);
+    }
+    slider.addEventListener('mouseenter', () => {
+      if (slideTimer) window.clearInterval(slideTimer);
+    });
+    slider.addEventListener('mouseleave', playSlides);
+    showSlide(0);
+    playSlides();
   }
 
   /* ---------------- lightbox ---------------- */
@@ -506,6 +671,8 @@
       fadeSurface: true,
       onDismiss: close,
     });
+
+    return { open };
   }
 
   /* ---------------- turnieje i media ---------------- */
@@ -514,6 +681,18 @@
     const list = qs('[data-render="tournaments"]');
     if (!list) return;
     data.media.tournaments.forEach((t) => list.appendChild(el('li', 'chip', t.name)));
+  }
+
+  function renderResults() {
+    const box = qs('[data-render="results"]');
+    if (!box) return;
+    (data.media.results || []).forEach((result) => {
+      const card = el('article', 'result-card reveal');
+      card.appendChild(el('span', 'result__date', result.date));
+      card.appendChild(el('h3', null, result.title));
+      card.appendChild(el('p', null, result.text));
+      box.appendChild(card);
+    });
   }
 
   function socialItem(item) {
@@ -652,6 +831,8 @@
 
   const STORE_THEME = 'reksio:theme';
   const STORE_LOGO = 'reksio:logo';
+  const STORE_FONT = 'reksio:font';
+  const STORE_LAYOUT = 'reksio:layout';
 
   function readStore(key) {
     try {
@@ -711,6 +892,40 @@
     syncPressed();
   }
 
+  function findFont(id) {
+    const list = data.appearance.fonts || [];
+    return list.find((f) => f.id === id) || list.find((f) => f.id === data.appearance.defaultFont);
+  }
+
+  function findLayout(id) {
+    const list = data.appearance.layouts || [];
+    return list.find((l) => l.id === id) || list.find((l) => l.id === data.appearance.defaultLayout);
+  }
+
+  function currentFontId() {
+    return document.documentElement.getAttribute('data-font') || data.appearance.defaultFont;
+  }
+
+  function currentLayoutId() {
+    return document.documentElement.getAttribute('data-layout') || data.appearance.defaultLayout;
+  }
+
+  function applyFont(id, persist) {
+    const font = findFont(id);
+    if (!font) return;
+    document.documentElement.setAttribute('data-font', font.id);
+    if (persist) writeStore(STORE_FONT, font.id);
+    syncPressed();
+  }
+
+  function applyLayout(id, persist) {
+    const layout = findLayout(id);
+    if (!layout) return;
+    document.documentElement.setAttribute('data-layout', layout.id);
+    if (persist) writeStore(STORE_LAYOUT, layout.id);
+    syncPressed();
+  }
+
   function syncPressed() {
     const theme = currentThemeId();
     const logo = currentLogoId();
@@ -719,6 +934,14 @@
     });
     qsa('#logoOptions .logo-opt').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.id === logo ? 'true' : 'false');
+    });
+    const font = currentFontId();
+    qsa('#fontOptions .opt-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.id === font ? 'true' : 'false');
+    });
+    const layout = currentLayoutId();
+    qsa('#layoutOptions .opt-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.id === layout ? 'true' : 'false');
     });
   }
 
@@ -764,6 +987,30 @@
         logosBox.appendChild(btn);
       });
     }
+
+    const fontsBox = qs('#fontOptions');
+    if (fontsBox && data.appearance.fonts) {
+      data.appearance.fonts.forEach((font) => {
+        const btn = el('button', 'opt-btn', font.name);
+        btn.type = 'button';
+        btn.dataset.id = font.id;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.addEventListener('click', () => applyFont(font.id, true));
+        fontsBox.appendChild(btn);
+      });
+    }
+
+    const layoutsBox = qs('#layoutOptions');
+    if (layoutsBox && data.appearance.layouts) {
+      data.appearance.layouts.forEach((layout) => {
+        const btn = el('button', 'opt-btn', layout.name);
+        btn.type = 'button';
+        btn.dataset.id = layout.id;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.addEventListener('click', () => applyLayout(layout.id, true));
+        layoutsBox.appendChild(btn);
+      });
+    }
   }
 
   function initStudio() {
@@ -782,6 +1029,14 @@
       if (wantedLogo && data.appearance.logos.some((l) => l.id === wantedLogo)) {
         applyLogo(wantedLogo, true);
       }
+      const wantedFont = params.get('font');
+      const wantedLayout = params.get('layout');
+      if (wantedFont && (data.appearance.fonts || []).some((f) => f.id === wantedFont)) {
+        applyFont(wantedFont, true);
+      }
+      if (wantedLayout && (data.appearance.layouts || []).some((l) => l.id === wantedLayout)) {
+        applyLayout(wantedLayout, true);
+      }
     } catch (e) {
       /* brak URLSearchParams — pomijamy */
     }
@@ -791,6 +1046,8 @@
     applyLogo(currentLogoId(), false);
     applyTheme(readStore(STORE_THEME) || currentThemeId(), false);
     applyLogo(readStore(STORE_LOGO) || currentLogoId(), false);
+    applyFont(readStore(STORE_FONT) || currentFontId(), false);
+    applyLayout(readStore(STORE_LAYOUT) || currentLayoutId(), false);
 
     renderStudio();
     syncPressed();
@@ -824,8 +1081,12 @@
       reset.addEventListener('click', () => {
         writeStore(STORE_THEME, null);
         writeStore(STORE_LOGO, null);
+        writeStore(STORE_FONT, null);
+        writeStore(STORE_LAYOUT, null);
         applyTheme(data.appearance.defaultTheme, false);
         applyLogo(data.appearance.defaultLogo, false);
+        applyFont(data.appearance.defaultFont, false);
+        applyLayout(data.appearance.defaultLayout, false);
       });
     }
   }
@@ -971,9 +1232,11 @@
     renderDisciplines();
     renderWhyUs();
     renderCoaches();
+    renderCareer();
     renderScheduleTabs();
     renderGallery();
     renderTournaments();
+    renderResults();
     renderSocial();
     renderVenues();
     renderActivityOptions();

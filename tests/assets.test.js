@@ -50,7 +50,7 @@ module.exports = (t) => {
   const clubData = require('../site/js/data/club-data.js');
   const appearance = clubData.appearance;
   t.eq('wygląd: 6 motywów w danych', appearance.themes.length, 6);
-  t.eq('wygląd: 5 logo w danych', appearance.logos.length, 5);
+  t.eq('wygląd: 6 logo w danych (oficjalne + koncepty)', appearance.logos.length, 6);
   t.ok(
     'wygląd: domyślne motyw i logo istnieją',
     appearance.themes.some((x) => x.id === appearance.defaultTheme) && appearance.logos.some((x) => x.id === appearance.defaultLogo)
@@ -59,7 +59,7 @@ module.exports = (t) => {
   t.all(
     'wygląd: id logo zgadza się z nazwą pliku',
     appearance.logos,
-    (logo) => logo.src.endsWith('logo-' + logo.id + '.svg')
+    (logo) => logo.src.endsWith('logo-' + logo.id + '.svg') || logo.src.endsWith('logo-' + logo.id + '.png')
   );
   t.eq('wygląd: każdy motyw ma 3 próbki kolorów', appearance.themes.filter((x) => x.chips.length === 3).length, 6);
   t.all(
@@ -71,7 +71,7 @@ module.exports = (t) => {
   /* ---------------- warianty mono + tła rolek ---------------- */
   t.all(
     'logo: każdy koncept ma wersje mono white i mono black',
-    appearance.logos.flatMap((logo) => ['white', 'black'].map((variant) => ({ id: logo.id, variant }))),
+    appearance.logos.filter((logo) => logo.src.endsWith('.svg')).flatMap((logo) => ['white', 'black'].map((variant) => ({ id: logo.id, variant }))),
     (x) => exists(`site/assets/logo/logo-${x.id}-mono-${x.variant}.svg`)
   );
 
@@ -160,11 +160,11 @@ module.exports = (t) => {
 
   /* ---------------- czerwone linie danych ---------------- */
   const c = clubData.contact;
-  t.ok('dane: brak wymyślonego telefonu przy statusie tbc', c.phone === null, String(c.phone));
+  t.ok('dane: telefon klubu z rejestru PZKb', c.phone === '507 730 970', String(c.phone));
   t.ok('dane: brak wymyślonego e-maila', c.email === null, String(c.email));
   t.all('dane: sale bez adresu = do potwierdzenia', c.venues, (v) => v.address === null || typeof v.address === 'string');
   t.ok('dane: grafik bez wpisów, dopóki niepotwierdzony', clubData.schedule.cities.every((city) => city.entries.length === 0), 'wpisy w grafiku bez potwierdzenia');
-  t.ok('dane: galeria bez zdjęć, dopóki brak materiału', clubData.gallery.items.length === 0);
+  t.ok('dane: galeria ze zdjęciami klubowymi', clubData.gallery.items.length > 0);
   t.eq('dane: formularz jawnie demo', c.form.status, 'demo');
 
   /* ---------------- dokumentacja ---------------- */

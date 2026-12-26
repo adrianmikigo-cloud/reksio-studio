@@ -12,6 +12,10 @@ na stronie/treściach do czasu dopisania go ze źródłem.
 | Status | licencjonowany klub PZKb | www31 |
 | Oddziały | Skarszewy, Starogard Gdański | www03, www31 |
 | Kontakt (www03) | Skarszewskie Centrum Sportu | www03 |
+| Siedziba | ul. Druha Grzybka 2, 83-207 Kokoszkowy | rejestr klubów PZKb, research 24.12.2026 |
+| Telefon klubu | 507 730 970 | rejestr klubów PZKb, research 24.12.2026 |
+| Sala Skarszewy | Skarszewskie Centrum Sportu, ul. Kościerska 11D | PZKb SOI 377 (Puchar DFN Skarszewy 2023) |
+| Sala Starogard Gdański | CPP „Więź”, ul. Wodna 4 | centrumwiez.pl, 27.01.2024 (zajęcia od II 2024; makietę z tym adresem zatwierdził właściciel 26.12.2026) |
 
 ## Ludzie i zajęcia
 
@@ -20,6 +24,8 @@ na stronie/treściach do czasu dopisania go ze źródłem.
 | Trener | Przemysław „Reksio” Rekowski | www03, www31 |
 | Trenerka | Marina Marzena Soczek | www03, www31 |
 | Dyscypliny/zajęcia | Kickboxing PZKb, Boks, Fitness & Kettlebell, Grupy Dziecięce | www03 |
+| Rekowski — osiągnięcia | brąz MŚ WAKO 2005 (Szeged, LC −57 kg); ponad 150 walk KB; GROMDA 9 wygrany turniej 10.06.2022, bilans GROMDA 5–2; Fight Mode 2 (3.10.2026, Arena Legionowo) wygrana przed czasem w 2. rundzie z Erykiem Wosiem, kat. 110 kg | research 24.12.2026 (Wikipedia, bokser.org, strefamma.pl, tapology/combatreg, mmarocks.pl) |
+| Soczek — zajęcia | fitness kobiet oraz zajęcia dzieci i młodzieży; współprowadzenie treningów w Starogardzie Gdańskim (2024) | centrumwiez.pl, 27.01.2024 |
 
 ## Media i materiały
 
@@ -28,7 +34,7 @@ na stronie/treściach do czasu dopisania go ze źródłem.
 | Facebook (oficjalny) | facebook.com/profile.php?id=100095186708608 | www03 |
 | Instagram | @reksio_fight_team | www03 |
 | Zdjęcia klubowe | 15 oryginalnych fotografii (z www03; 0 grafik AI) | www03, www31 |
-| Logo | znak dostarczony przez klub: czarno-czerwona tarcza z napisem REKSIO — plik **do wgrania** do `media/grafika/logo/zatwierdzone/RTLogo.jpg` (katalogu jeszcze nie ma) | użytkownik, 2026-12-19 |
+| Logo | **oficjalny znak klubu wgrany**: `site/assets/logo/logo-06-oficjalne.png` (tarcza, pięści, napis REKSIO FIGHT TEAM); domyślny na stronie od 26.12.2026. Koncepty SVG 01–05 pozostają propozycjami w panelu Wygląd | właściciel klubu, 26.12.2026 |
 | Wzmiankowane turnieje/wyniki w materiałach | DFN, MP PZKb, Fight Mode 2, GROMDA | www03 |
 
 ## Historia wersji strony (kontekst, nie dane na stronę)
@@ -41,13 +47,23 @@ na stronie/treściach do czasu dopisania go ze źródłem.
   + `BLACK & RED`), panelem *Studio Wyglądu* w `localStorage`, GSAP + ScrollTrigger
   + Lenis, `prefers-reduced-motion`.
 
+## Wyniki i kariera (potwierdzone — research 24.12.2026)
+
+| Fakt | Wartość | Źródło |
+| --- | --- | --- |
+| WAKO Worlds 2005 | brąz, light contact −57 kg (Szeged) | wikipedia — W.A.K.O. World Championships 2005 |
+| GROMDA | bilans 5–2; wygrany turniej GROMDA 9 (10.06.2022); wygrana superwalka GROMDA 12; porażka GROMDA 14 | bokser.org, strefamma.pl, tapology, combatreg |
+| Fight Mode 2 | 3.10.2026, Arena Legionowo: wygrana przed czasem (runda 2) z Erykiem Wosiem, kat. 110 kg | mmarocks.pl, fightmode.tv |
+| Organizacja | współorganizator Pucharu DFN w Skarszewach (15–16.09.2023) | pzkickboxing.pl/soi/377 |
+| Luzino 4–5.12.2026 | PP Juniorów LC: Murmiło 1. (i najlepszy zawodnik), Cwajda 2. (−74 kg); Puchar DFN: Bonk 1. (−94 kg KL), medale też Ząbek, Papka, Miszkier, Szufler | fighter.pl; protokoły PZKb (wyniki/771, /772) |
+
 ## Do potwierdzenia (NIE wymyślać)
 
-- dokładne adresy sal w Skarszewach i Starogardzie Gdańskim, telefony, e-mail klubu;
+- e-mail klubu; aktualność grafiku w Starogardzie Gdańskim (CPP „Więź” — źródło z I 2024);
 - aktualny grafik: dni/godziny poszczególnych zajęć w obu miastach;
 - ceny: wstęp/jednorazowo/karnety, zniżki, pakiety;
 - terminy i wyniki najbliższych turniejów, lista zawodników na starcie;
-- kolory marki i zasady użycia logo w brandbooku (sam znak dostarczony — patrz wyżej; warianty www31 to motywy strony, niekoniecznie brandbook);
+- zasady użycia oficjalnego logo (brandbook: pola ochronne, wersje mono, dopuszczalne tła) — sam znak wgrany 26.12.2026 (patrz wyżej);
 - regulamin zapisów, zgody rodziców (grupy dziecięce), RODO formularza.
 
 Każde potwierdzenie dopisz do tabel powyżej (fakt + źródło + data) — dopiero potem
